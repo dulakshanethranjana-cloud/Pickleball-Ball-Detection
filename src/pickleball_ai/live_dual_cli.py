@@ -138,10 +138,14 @@ class DualLiveLineCaller(DualCameraProcessor):
         return code
 
     def _set_origins(self, live: bool) -> None:
-        origin = time.monotonic() if live else 0.0
-        for pipe in self.pipelines.values():
-            pipe.time_origin = origin
-            pipe.record_in_process = not live
+        # Each pipeline uses its own origin: live frames are relative to the
+        # moment capture started, while file frames keep their media timeline.
+        now = time.monotonic()
+        specs = {spec.camera_id: spec for spec in self.config.camera_specs()}
+        for camera_id, pipe in self.pipelines.items():
+            is_live = bool(live and specs[camera_id].is_live)
+            pipe.time_origin = now if is_live else 0.0
+            pipe.record_in_process = not is_live
 
     def _process_frame(
         self, camera_id: str, frame: np.ndarray, index: int, timestamp: float, now: float
