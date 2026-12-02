@@ -5,12 +5,13 @@
 > [`docs/README_pickleball_live.md`](docs/README_pickleball_live.md) for controls,
 > validation numbers and the physical acceptance checklist.
 
-A headless (no GUI) Python system that watches a pickleball court through two
-calibrated cameras, detects the ball with the trained YOLO model, finds every
-ball/ground contact (bounce), estimates the landing point in court feet,
-and issues a technical **IN / OUT / ON LINE** classification plus the official
-ruling (**ON LINE counts as IN**). Every bounce is written to a JSON history and
-gets annotated stills from both cameras plus a slow-motion replay.
+A Python system that watches a pickleball court through two calibrated cameras,
+detects the ball with the trained YOLO model, finds every ball/ground contact
+(bounce), estimates the landing point in court feet, and issues a technical
+**IN / OUT / ON LINE** classification plus the official ruling (**ON LINE counts
+as IN**). Every bounce is written to a JSON history and gets annotated stills
+from both cameras plus a slow-motion replay. The same pipeline runs headless
+(`main.py`) or in a dual-feed live window (`run_live_dual.py`).
 
 ```
 video/camera 1 ─► YOLO ball detection ─► tracking ─► bounce candidate ─┐
@@ -55,7 +56,7 @@ Implemented:
   tool that measures detection precision/recall, landing error and
   classification accuracy.
 
-Deliberately out of scope: GUI, player detection/tracking, shot analysis,
+Deliberately out of scope: player detection/tracking, shot analysis,
 training another ball model, and detecting court objects other than boundary
 lines.
 
@@ -68,6 +69,8 @@ lines.
 | Base broadcast-only copy of the deployment family | `models/pickleball_yolov8n_broadcast.pt` |
 | Two-camera application | `src/pickleball_ai/` |
 | CLI entry point | `main.py` |
+| Dual-camera live window | `src/pickleball_ai/live_dual_cli.py`, `run_live_dual.py` |
+| Dual-camera live window docs | `docs/live_dual_line_caller.md` |
 | Settings | `config/settings.yaml` |
 | Calibration tools | `tools/calibrate_intrinsics.py`, `tools/calibrate_court.py` |
 | Synthetic data generator / E2E check | `tools/synth_court_video.py`, `tools/run_synthetic_e2e.py` |
@@ -177,8 +180,18 @@ Useful flags:
 Everything in `config/settings.yaml` can also be set there instead of on the
 command line.
 
-The two-camera CLI above is the main workflow. For a single-camera live window
-with IN/OUT/ON overlay, evidence stills and replays, see
+The two-camera CLI above is the main headless workflow. For the real-time
+dual-feed window with one unified decision, both live images, sync/confidence
+status, evidence stills and slow-motion replays, run:
+
+```bash
+python run_live_dual.py --camera1 0 --camera2 1 \
+  --cal1 calib/court_cam1.json --cal2 calib/court_cam2.json \
+  --intrinsics1 calib/intr_cam1.json --intrinsics2 calib/intr_cam2.json
+```
+
+See [docs/live_dual_line_caller.md](docs/live_dual_line_caller.md). For a
+single-camera live window see
 [docs/live_line_caller.md](docs/live_line_caller.md).
 
 ## Camera configuration
@@ -351,7 +364,8 @@ python -m pytest tests/ai -q
 The AI suite covers court geometry and ON LINE rules, calibration round trips,
 bounce detection (including occlusion), binocular contact accuracy, decision
 fusion, evidence/history files, model loading, a full synthetic two-camera
-end-to-end run, and the court-line tooling: label validation, leakage-safe
+end-to-end run, the headless dual-camera live window (both feeds, one fused
+call, both stills and both replays), and the court-line tooling: label validation, leakage-safe
 splitting, synthetic homography recovery from masks, reliability gating,
 segmentation-calibration voting and pipeline adoption. The court-line tests do
 not require trained court-line weights.

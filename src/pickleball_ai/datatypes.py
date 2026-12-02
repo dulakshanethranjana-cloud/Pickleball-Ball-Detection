@@ -122,6 +122,17 @@ class BounceCandidate:
             "uncertainty_ft": round(float(self.uncertainty_ft), 3),
             "calibration_source": self.calibration_source,
             "notes": list(self.notes),
+            "trajectory_px": [
+                [
+                    round(float(sample.timestamp), 4),
+                    round(float(sample.cx), 2),
+                    round(float(sample.cy), 2),
+                    round(float(sample.radius_px), 2),
+                    round(float(sample.conf), 3),
+                    bool(sample.detected),
+                ]
+                for sample in self.samples
+            ],
         }
 
 

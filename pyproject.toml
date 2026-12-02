@@ -21,6 +21,7 @@ test = ["pytest>=8.0"]
 [project.scripts]
 pickleball-live = "pickleball_live.cli:main"
 pickleball-line-caller = "pickleball_ai.live_cli:main"
+pickleball-dual-line-caller = "pickleball_ai.live_dual_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

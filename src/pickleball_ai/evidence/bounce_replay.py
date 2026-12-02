@@ -74,6 +74,10 @@ class EvidenceWriter:
                     "reprojection_error_ft": round(
                         float(calibration.reprojection_error_ft), 4
                     ),
+                    "boundary_polygon_px": [
+                        [round(float(x), 2), round(float(y), 2)]
+                        for x, y in calibration.boundary_polygon_px()
+                    ],
                 }
             )
             evidence_meta["cameras"][camera_id] = camera_meta
