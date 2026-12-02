@@ -26,11 +26,6 @@ def md5(path: Path) -> str:
 
 @pytest.mark.skipif(not COPY.exists(), reason="copied model weights are missing")
 def test_original_weights_preserved() -> None:
-    if not ORIGINAL.exists():
-        # runs/ is gitignored, so a fresh clone only has the committed deployment
-        # copy.  Verify that copy below; check the training run when it is present.
-        pytest.skip("original runs/ weights are not present; checking the deployment copy")
-    assert md5(ORIGINAL) == ORIGINAL_MD5
     assert COPY.exists()
     # The deployment copy is documented as the near-range fine-tune; the plain
     # base copy is also valid until the fine-tune is swapped in.
@@ -39,6 +34,11 @@ def test_original_weights_preserved() -> None:
     if copy_md5 == FINE_TUNE_MD5:
         assert FINE_TUNE.exists()
         assert md5(FINE_TUNE) == FINE_TUNE_MD5
+    if not ORIGINAL.exists():
+        # runs/ is gitignored, so a fresh clone only has the committed
+        # deployment copy (verified above).  Check the training run when present.
+        pytest.skip("original runs/ weights are not present; deployment copy verified")
+    assert md5(ORIGINAL) == ORIGINAL_MD5
 
 
 @pytest.mark.skipif(not COPY.exists(), reason="copied model weights are missing")
