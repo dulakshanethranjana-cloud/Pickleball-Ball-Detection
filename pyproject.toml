@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pickleball-live"
+version = "1.0.0"
+description = "Real-time Pickleball detection from webcams and USB cameras with YOLO"
+requires-python = ">=3.9"
+dependencies = [
+    "ultralytics>=8.1",
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "torch>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+pickleball-live = "pickleball_live.cli:main"
+pickleball-line-caller = "pickleball_ai.live_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

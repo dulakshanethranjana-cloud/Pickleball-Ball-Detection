@@ -1,0 +1,144 @@
+# Two-camera Pickleball AI configuration.
+# All relative paths are resolved against the project root (the parent of config/).
+
+model:
+  # Copy of the trained weights from runs/pickleball_v1/weights/best.pt.
+  path: models/pickleball_yolov8n.pt
+  imgsz: 512
+  conf: 0.35
+  # Weak boxes in [recovery_conf, conf) can extend an already-confirmed track
+  # through brief confidence drops at ground contact. They never start tracks.
+  recovery_conf: 0.10
+  iou: 0.45
+  device: auto          # auto | cpu | cuda:0 | mps
+  max_det: 20
+
+cameras:
+  camera1:
+    source: 0           # USB camera index, RTSP URL, or video file path
+    width: 1280
+    height: 720
+    fps: 30
+    backend: auto       # auto | dshow | msmf | gstreamer | ffmpeg
+    loop: false
+    # Court calibration produced by tools/calibrate_court.py.  When null the
+    # boundary is detected automatically from the video.
+    calibration: null
+    # Pin-hole intrinsics produced by tools/calibrate_intrinsics.py.  With
+    # intrinsics + four court corners the camera pose is solved, which removes
+    # the ball-camera parallax from the ground-contact estimate.
+    intrinsics: null
+    time_offset_s: 0.0  # add to this camera's timestamps to align the two feeds
+
+  camera2:
+    source: 1
+    width: 1280
+    height: 720
+    fps: 30
+    backend: auto
+    loop: false
+    calibration: null
+    intrinsics: null
+    time_offset_s: 0.0
+
+court:
+  length_ft: 44.0
+  width_ft: 20.0
+  line_width_ft: 0.1666667   # 2 inches, painted inside the 20 x 44 ft rectangle
+  ball_radius_ft: 0.12
+  auto_detect: true
+  auto_detect_every: 3
+  auto_min_score: 0.45
+  auto_required_hits: 4
+  max_off_court_ft: 20.0
+
+# Optional YOLO court-line segmentation used to build the court calibration.
+# The model must produce the five classes described in docs/court_line_dataset.md.
+# When it is disabled, missing, or reports an unreliable geometry, the pipeline
+# falls back to the classical white-line auto-calibration above.
+court_segmentation:
+  enabled: false
+  path: models/court_lines_best.pt
+  imgsz: 640
+  conf: 0.25
+  iou: 0.7
+  device: auto
+  max_det: 40
+  every_n_frames: 30      # try segmentation at most this often ...
+  min_interval_s: 2.0     # ... and no more than once per wall-clock interval
+  required_hits: 2        # stable frames needed before the calibration is cached
+  max_corner_jitter_px: 20.0
+  min_line_confidence: 0.35
+  max_alignment_fraction: 0.025   # line deviation allowed, fraction of image diagonal
+  max_internal_error_ft: 1.0      # kitchen/centre line consistency
+  require_internal: true          # refuse geometry that only sees the outer boundary
+
+tracking:
+  min_hits: 2
+  max_coast: 8
+  gate_px: 80.0
+  gate_radius_factor: 5.0
+  max_speed_px_s: 5000.0
+  meas_var: 4.0
+  accel_var: 500.0
+  # Tight gate used only for weak recovery matches on confirmed tracks.
+  recovery_gate_px: 90.0
+
+bounce:
+  peak_window: 3
+  slope_window: 4
+  lookahead: 2
+  # Vertical speed at contact is near zero; the falling/rising shape and
+  # travel carry the decision, with this only as a sanity floor.
+  min_pre_speed_px_s: 25.0
+  min_post_speed_px_s: 35.0
+  min_vertical_travel_px: 7.0
+  min_interval_s: 0.30
+  max_fit_residual_px: 10.0
+  max_energy_ratio: 5.0
+  history: 40
+  # Tolerate one or two missed detections near contact, but never bridge a
+  # long occlusion with a polynomial fit.
+  max_sample_gap_s: 0.15
+  max_vertex_offset_s: 0.12
+  # A longer dropout can only be bridged if the fitted apex falls inside the
+  # gap and below every observed sample.
+  max_bridge_gap_s: 0.25
+  bridge_vertex_margin_px: 1.0
+  travel_radius_factor: 0.6
+  min_travel_floor_px: 3.0
+  max_rejection_log: 200
+
+decision:
+  min_detection_conf: 0.25
+  min_support: 5
+  support_full: 7
+  fit_residual_scale_px: 4.0
+  min_evidence_score: 0.35
+  max_uncertainty_ft: 1.5
+  max_inconsistency_ft: 4.0
+  agreement_scale_ft: 1.5
+  max_sync_gap_s: 0.30
+  max_pair_distance_ft: 6.0
+  pair_wait_s: 0.75
+  pixel_sigma_px: 2.0
+
+evidence:
+  enabled: true
+  output_dir: output
+  record_seconds: 8.0
+  record_max_frames: 240
+  replay_before_s: 1.5
+  replay_after_s: 1.5
+  slowmo_factor: 3.0
+  max_frames: 300
+  jpeg_quality: 80
+  max_width: 0
+
+processing:
+  threaded: null        # null = auto (live -> threaded, video files -> synchronous)
+  process_stride: 1
+  max_process_fps: 0.0
+  max_frames: 0
+  sync_tolerance_s: 0.05
+  quiet: false

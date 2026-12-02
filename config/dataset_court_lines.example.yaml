@@ -1,0 +1,17 @@
+# Copy to dataset.yaml inside your split directory (or let
+# tools/prepare_court_line_dataset.py generate it) and set `path` to the
+# directory that contains images/ and labels/.
+#
+# The class ids are fixed; do not reorder them.
+
+path: /content/drive/MyDrive/pickleball/court_lines_split
+train: images/train
+val: images/val
+test: images/test
+nc: 5
+names:
+  0: baseline
+  1: sideline
+  2: kitchen_line
+  3: centerline
+  4: other_court_line
