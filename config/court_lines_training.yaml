@@ -1,0 +1,100 @@
+# Court-line segmentation training configuration (YOLO11-seg).
+# This is an experiment configuration. It does not change config/settings.yaml
+# and does not enable segmentation in production.
+
+experiment: court_lines_yolo11m_seg
+dataset_yaml: data/court_lines/split/dataset.yaml
+classes:
+  0: baseline
+  1: sideline
+  2: kitchen_line
+  3: centerline
+  4: other_court_line
+
+# Stage 1 is a fast baseline; stage 2 is the production *candidate*.
+# Cross-variant weights are not transferable, so yolo11m-seg trains from its own
+# COCO-pretrained checkpoint. Never describe this as fine-tuning yolo11s into m.
+stages:
+  baseline:
+    model: yolo11s-seg.pt
+    imgsz: 960
+    epochs: 120
+  candidate:
+    model: yolo11m-seg.pt
+    imgsz: 960
+    epochs: 120
+
+train:
+  imgsz: 960
+  epochs: 120
+  patience: 30
+  optimizer: AdamW
+  lr0: 0.001
+  cos_lr: true
+  mosaic: 0.2
+  close_mosaic: 15
+  mask_ratio: 2
+  overlap_mask: true
+  fliplr: 0.5
+  flipud: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  seed: 42
+  deterministic: true
+  amp: true
+  workers: 4
+  cache: false
+  pretrained: true
+  val: true
+  plots: true
+  save_period: 10
+
+batch:
+  # The notebook chooses the batch size from measured free GPU memory.
+  mode: auto
+  candidates: [4, 6, 8, 12, 16, 24, 32]
+  target_memory_fraction: 0.82
+  fallback: 4
+
+smoke_test:
+  images: 20
+  epochs: 1
+  imgsz: 960
+  purpose: "catch CUDA/AMP/mask errors and measure step time before full training"
+
+gates:
+  dataset:
+    min_images: 300
+    min_reviewed: 300
+    min_class_instances: 25
+    min_courts: 3
+    max_invalid: 0
+    max_missing_labels: 0
+    min_test_images: 20
+  model:
+    min_mask_map50: 0.60
+    min_mask_map50_95: 0.30
+    min_class_recall: 0.40
+    min_geometry_reliability: 0.80
+    max_corner_error_fraction: 0.03
+    max_kitchen_error_ft: 1.0
+    max_geometry_failure_rate: 0.10
+  safety:
+    allow_unknown_license: false
+    require_manual_review: true
+    keep_classical_fallback: true
+    production_enabled: false
+
+paths:
+  runs: runs/court_lines
+  evaluation: output/court_lines_eval
+  geometry_benchmark: output/court_lines_geometry_benchmark
+  experiments: models/experiments/court_lines
+
+provenance:
+  base_weights: yolo11s-seg.pt
+  candidate_weights: yolo11m-seg.pt
+  expected_licenses: "per-image, recorded in data/court_lines/raw/dataset_manifest.json"
+  note: >-
+    Promotion requires the dataset quality gate, the model evaluation report and
+    the geometry benchmark report. Mask mAP alone is not sufficient.

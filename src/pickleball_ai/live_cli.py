@@ -31,7 +31,7 @@ from .calibration.court_calibration import CourtCalibration
 from .config import SystemConfig, load_config
 from .datatypes import BounceCandidate, BounceDecision
 from .decision.landing_decision import DecisionContext, LandingDecisionEngine
-from .detection.ball_detector import BallDetector, ColourThresholdBallDetector
+from .detection.ball_detector import BallDetector, ColourThresholdBallDetector, describe_device
 from .evidence.bounce_replay import EvidenceWriter
 from .evidence.decision_history import DecisionHistory, format_timestamp
 from .processing.dual_camera_processor import CameraPipeline
@@ -92,7 +92,9 @@ class LiveLineCaller:
 
         if detector_name == "color":
             detector = ColourThresholdBallDetector()
+            print("[device] ball detector: colour threshold (no neural weights)", flush=True)
         else:
+            print(f"[device] ball detector: {describe_device(config.model.device)}", flush=True)
             detector = BallDetector(
                 config.model_path,
                 imgsz=config.model.imgsz,

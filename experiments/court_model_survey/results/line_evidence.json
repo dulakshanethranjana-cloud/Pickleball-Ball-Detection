@@ -1,0 +1,2379 @@
+{
+  "settings": {
+    "hit_fraction_threshold": 0.45,
+    "median_contrast_threshold": 10.0
+  },
+  "pickleball_yolopose": [
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "box_conf": 0.4482,
+      "valid_keypoints": 1,
+      "geometry_reliable": false,
+      "samples": 532,
+      "hit_fraction": 0.0865,
+      "median_contrast": 1.98,
+      "per_class_hit_fraction": {
+        "baseline": 0.0552,
+        "sideline": 0.1043,
+        "kitchen_line": 0.1512,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+      "box_conf": 0.1199,
+      "valid_keypoints": 3,
+      "geometry_reliable": false,
+      "samples": 453,
+      "hit_fraction": 0.5629,
+      "median_contrast": 23.94,
+      "per_class_hit_fraction": {
+        "baseline": 0.8621,
+        "sideline": 0.3976,
+        "kitchen_line": 0.541,
+        "centerline": 0.48
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "box_conf": 0.3127,
+      "valid_keypoints": 5,
+      "geometry_reliable": false,
+      "samples": 574,
+      "hit_fraction": 0.122,
+      "median_contrast": 2.17,
+      "per_class_hit_fraction": {
+        "baseline": 0.21,
+        "sideline": 0.1207,
+        "kitchen_line": 0.05,
+        "centerline": 0.18
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+      "box_conf": 0.0617,
+      "valid_keypoints": 2,
+      "geometry_reliable": false,
+      "samples": 475,
+      "hit_fraction": 0.1284,
+      "median_contrast": 2.91,
+      "per_class_hit_fraction": {
+        "baseline": 0.1302,
+        "sideline": 0.1687,
+        "kitchen_line": 0.11
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+      "box_conf": 0.1726,
+      "valid_keypoints": 5,
+      "geometry_reliable": false,
+      "samples": 531,
+      "hit_fraction": 0.5518,
+      "median_contrast": 14.3,
+      "per_class_hit_fraction": {
+        "baseline": 0.5412,
+        "sideline": 0.5,
+        "kitchen_line": 0.603
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+      "box_conf": 0.7745,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 682,
+      "hit_fraction": 0.2639,
+      "median_contrast": 5.74,
+      "per_class_hit_fraction": {
+        "baseline": 0.1882,
+        "sideline": 0.3214,
+        "kitchen_line": 0.255,
+        "centerline": 0.31
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Court_Rules.jpg",
+      "box_conf": 0.0577,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 508,
+      "hit_fraction": 0.3858,
+      "median_contrast": 7.11,
+      "per_class_hit_fraction": {
+        "baseline": 0.402,
+        "sideline": 0.4528,
+        "kitchen_line": 0.33,
+        "centerline": 0.41
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+      "box_conf": 0.0606,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.8357,
+      "median_contrast": 118.66,
+      "per_class_hit_fraction": {
+        "baseline": 0.705,
+        "sideline": 0.8,
+        "kitchen_line": 1.0,
+        "centerline": 0.84
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+      "box_conf": 0.1739,
+      "valid_keypoints": 2,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.6614,
+      "median_contrast": 37.98,
+      "per_class_hit_fraction": {
+        "baseline": 0.505,
+        "sideline": 0.46,
+        "kitchen_line": 0.965,
+        "centerline": 0.77
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_East.jpg",
+      "box_conf": 0.6243,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 492,
+      "hit_fraction": 0.4451,
+      "median_contrast": 13.01,
+      "per_class_hit_fraction": {
+        "baseline": 0.4474,
+        "sideline": 0.6818,
+        "kitchen_line": 0.405,
+        "centerline": 0.16
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_West.jpg",
+      "box_conf": 0.7367,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 573,
+      "hit_fraction": 0.2897,
+      "median_contrast": 2.4,
+      "per_class_hit_fraction": {
+        "baseline": 0.2929,
+        "sideline": 0.4598,
+        "kitchen_line": 0.26,
+        "centerline": 0.05
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+      "box_conf": 0.1826,
+      "valid_keypoints": 5,
+      "geometry_reliable": false,
+      "samples": 481,
+      "hit_fraction": 0.4865,
+      "median_contrast": 19.33,
+      "per_class_hit_fraction": {
+        "baseline": 0.6,
+        "sideline": 0.7253,
+        "kitchen_line": 0.3,
+        "centerline": 0.54
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_05.jpg",
+      "box_conf": 0.3752,
+      "valid_keypoints": 4,
+      "geometry_reliable": false,
+      "samples": 490,
+      "hit_fraction": 0.2388,
+      "median_contrast": 2.53,
+      "per_class_hit_fraction": {
+        "baseline": 0.1606,
+        "sideline": 0.3402,
+        "kitchen_line": 0.265
+      }
+    },
+    {
+      "image": "wikimedia__Jones_Beach_West_Games_Area_2021a.jpg",
+      "box_conf": 0.0641,
+      "valid_keypoints": 3,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.15,
+      "median_contrast": 0.75,
+      "per_class_hit_fraction": {
+        "baseline": 0.12,
+        "sideline": 0.05,
+        "kitchen_line": 0.28,
+        "centerline": 0.15
+      }
+    },
+    {
+      "image": "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+      "box_conf": 0.0575,
+      "valid_keypoints": 5,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.4229,
+      "median_contrast": 8.49,
+      "per_class_hit_fraction": {
+        "baseline": 0.38,
+        "sideline": 0.435,
+        "kitchen_line": 0.53,
+        "centerline": 0.27
+      }
+    },
+    {
+      "image": "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+      "box_conf": 0.652,
+      "valid_keypoints": 7,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1443,
+      "median_contrast": 2.17,
+      "per_class_hit_fraction": {
+        "baseline": 0.02,
+        "sideline": 0.225,
+        "kitchen_line": 0.26,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Newport_Beach_Doubles_Shootout_Amateur_Play.jpg",
+      "box_conf": 0.4939,
+      "valid_keypoints": 4,
+      "geometry_reliable": false,
+      "samples": 429,
+      "hit_fraction": 0.2005,
+      "median_contrast": 3.59,
+      "per_class_hit_fraction": {
+        "baseline": 0.1104,
+        "sideline": 0.4722,
+        "kitchen_line": 0.1753
+      }
+    },
+    {
+      "image": "wikimedia__Opelika_Sportsplex_Pickleball_Court.jpg",
+      "box_conf": 0.8292,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 336,
+      "hit_fraction": 0.0744,
+      "median_contrast": 1.82,
+      "per_class_hit_fraction": {
+        "baseline": 0.087,
+        "sideline": 0.0,
+        "kitchen_line": 0.0761,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_blue_white_pickleball_court_nets_temporary2.jpg",
+      "box_conf": 0.6503,
+      "valid_keypoints": 7,
+      "geometry_reliable": false,
+      "samples": 627,
+      "hit_fraction": 0.2887,
+      "median_contrast": 4.09,
+      "per_class_hit_fraction": {
+        "baseline": 0.5163,
+        "sideline": 0.1736,
+        "kitchen_line": 0.2211,
+        "centerline": 0.17
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+      "box_conf": 0.1202,
+      "valid_keypoints": 2,
+      "geometry_reliable": false,
+      "samples": 640,
+      "hit_fraction": 0.2469,
+      "median_contrast": 2.35,
+      "per_class_hit_fraction": {
+        "baseline": 0.105,
+        "sideline": 0.435,
+        "kitchen_line": 0.1857,
+        "centerline": 0.24
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_temporary_pickleball_court_nets5.jpg",
+      "box_conf": 0.0746,
+      "valid_keypoints": 8,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1,
+      "median_contrast": 3.21,
+      "per_class_hit_fraction": {
+        "baseline": 0.035,
+        "sideline": 0.07,
+        "kitchen_line": 0.2,
+        "centerline": 0.09
+      }
+    },
+    {
+      "image": "wikimedia__Parc_du_Pr_-Vert_terrains_de_pickleball.jpg",
+      "box_conf": 0.1843,
+      "valid_keypoints": 7,
+      "geometry_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1329,
+      "median_contrast": 1.7,
+      "per_class_hit_fraction": {
+        "baseline": 0.305,
+        "sideline": 0.095,
+        "kitchen_line": 0.065,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_01.jpg",
+      "box_conf": 0.0701,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 614,
+      "hit_fraction": 0.373,
+      "median_contrast": 4.51,
+      "per_class_hit_fraction": {
+        "baseline": 0.34,
+        "sideline": 0.44,
+        "kitchen_line": 0.4211,
+        "centerline": 0.25
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+      "box_conf": 0.7491,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 481,
+      "hit_fraction": 0.553,
+      "median_contrast": 35.54,
+      "per_class_hit_fraction": {
+        "baseline": 0.5246,
+        "sideline": 0.4921,
+        "kitchen_line": 0.5979,
+        "centerline": 0.56
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+      "box_conf": 0.3098,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 520,
+      "hit_fraction": 0.6365,
+      "median_contrast": 29.01,
+      "per_class_hit_fraction": {
+        "baseline": 0.9596,
+        "sideline": 0.5372,
+        "kitchen_line": 0.62,
+        "centerline": 0.47
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Pros.jpg",
+      "box_conf": 0.2318,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 469,
+      "hit_fraction": 0.1642,
+      "median_contrast": 3.55,
+      "per_class_hit_fraction": {
+        "baseline": 0.1698,
+        "sideline": 0.2773,
+        "kitchen_line": 0.1523,
+        "centerline": 0.05
+      }
+    },
+    {
+      "image": "wikimedia__Pickleballs_on_Court.jpg",
+      "box_conf": 0.729,
+      "valid_keypoints": 4,
+      "geometry_reliable": false,
+      "samples": 471,
+      "hit_fraction": 0.1189,
+      "median_contrast": 1.77,
+      "per_class_hit_fraction": {
+        "baseline": 0.0984,
+        "sideline": 0.3187,
+        "kitchen_line": 0.0457
+      }
+    },
+    {
+      "image": "wikimedia__Short_mat_bowls_in_Pickleball_room.jpg",
+      "box_conf": 0.6219,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 623,
+      "hit_fraction": 0.1862,
+      "median_contrast": 2.12,
+      "per_class_hit_fraction": {
+        "baseline": 0.0276,
+        "sideline": 0.169,
+        "kitchen_line": 0.325,
+        "centerline": 0.22
+      }
+    },
+    {
+      "image": "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg",
+      "box_conf": 0.3404,
+      "valid_keypoints": 4,
+      "geometry_reliable": false,
+      "samples": 431,
+      "hit_fraction": 0.2436,
+      "median_contrast": 2.21,
+      "per_class_hit_fraction": {
+        "baseline": 0.2222,
+        "sideline": 0.3889,
+        "kitchen_line": 0.2081
+      }
+    },
+    {
+      "image": "wikimedia__Starr-170615-0195-Ficus_benjamina-view_courts_set_for_pickleball_gym-Midway_Gym_Town_Sand_Island-Midway_Atoll_3596354330.jpg",
+      "box_conf": 0.2763,
+      "valid_keypoints": 2,
+      "geometry_reliable": false,
+      "samples": 411,
+      "hit_fraction": 0.0097,
+      "median_contrast": 2.25,
+      "per_class_hit_fraction": {
+        "baseline": 0.02,
+        "sideline": 0.0145,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__t_k_s_labda.jpg",
+      "box_conf": 0.4396,
+      "valid_keypoints": 4,
+      "geometry_reliable": false,
+      "samples": 347,
+      "hit_fraction": 0.1671,
+      "median_contrast": 1.67,
+      "per_class_hit_fraction": {
+        "baseline": 0.0794,
+        "sideline": 0.1905,
+        "kitchen_line": 0.22
+      }
+    },
+    {
+      "image": "wikimedia__Wollman_Rink_CityPickle_2023_jeh.jpg",
+      "box_conf": 0.7218,
+      "valid_keypoints": 6,
+      "geometry_reliable": false,
+      "samples": 168,
+      "hit_fraction": 0.4107,
+      "median_contrast": 26.93,
+      "per_class_hit_fraction": {
+        "sideline": 0.1667,
+        "kitchen_line": 0.4565,
+        "centerline": 0.3906
+      }
+    }
+  ],
+  "tennis_transfer": [
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.31,
+      "median_contrast": 3.3,
+      "per_class_hit_fraction": {
+        "baseline": 0.285,
+        "sideline": 0.33,
+        "kitchen_line": 0.465,
+        "centerline": 0.01
+      }
+    },
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3214,
+      "median_contrast": 3.32,
+      "per_class_hit_fraction": {
+        "baseline": 0.3,
+        "sideline": 0.345,
+        "kitchen_line": 0.475,
+        "centerline": 0.01
+      }
+    },
+    {
+      "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2743,
+      "median_contrast": 3.45,
+      "per_class_hit_fraction": {
+        "baseline": 0.065,
+        "sideline": 0.255,
+        "kitchen_line": 0.425,
+        "centerline": 0.43
+      }
+    },
+    {
+      "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3457,
+      "median_contrast": 9.69,
+      "per_class_hit_fraction": {
+        "baseline": 0.24,
+        "sideline": 0.195,
+        "kitchen_line": 0.415,
+        "centerline": 0.72
+      }
+    },
+    {
+      "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3171,
+      "median_contrast": 5.48,
+      "per_class_hit_fraction": {
+        "baseline": 0.345,
+        "sideline": 0.305,
+        "kitchen_line": 0.39,
+        "centerline": 0.14
+      }
+    },
+    {
+      "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4214,
+      "median_contrast": 9.62,
+      "per_class_hit_fraction": {
+        "baseline": 0.325,
+        "sideline": 0.41,
+        "kitchen_line": 0.5,
+        "centerline": 0.48
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4414,
+      "median_contrast": 8.23,
+      "per_class_hit_fraction": {
+        "baseline": 0.755,
+        "sideline": 0.45,
+        "kitchen_line": 0.235,
+        "centerline": 0.21
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.38,
+      "median_contrast": 6.72,
+      "per_class_hit_fraction": {
+        "baseline": 0.555,
+        "sideline": 0.365,
+        "kitchen_line": 0.245,
+        "centerline": 0.33
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.29,
+      "median_contrast": 1.93,
+      "per_class_hit_fraction": {
+        "baseline": 0.22,
+        "sideline": 0.385,
+        "kitchen_line": 0.23,
+        "centerline": 0.36
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2929,
+      "median_contrast": 1.87,
+      "per_class_hit_fraction": {
+        "baseline": 0.19,
+        "sideline": 0.39,
+        "kitchen_line": 0.255,
+        "centerline": 0.38
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2243,
+      "median_contrast": 2.12,
+      "per_class_hit_fraction": {
+        "baseline": 0.265,
+        "sideline": 0.12,
+        "kitchen_line": 0.38,
+        "centerline": 0.04
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1171,
+      "median_contrast": 0.92,
+      "per_class_hit_fraction": {
+        "baseline": 0.075,
+        "sideline": 0.15,
+        "kitchen_line": 0.18,
+        "centerline": 0.01
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1271,
+      "median_contrast": 1.31,
+      "per_class_hit_fraction": {
+        "baseline": 0.245,
+        "sideline": 0.085,
+        "kitchen_line": 0.095,
+        "centerline": 0.04
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1043,
+      "median_contrast": 1.36,
+      "per_class_hit_fraction": {
+        "baseline": 0.205,
+        "sideline": 0.09,
+        "kitchen_line": 0.055,
+        "centerline": 0.03
+      }
+    },
+    {
+      "image": "wikimedia__Clara_Lauterbach_Park_Bartonville_20231115_0003.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1586,
+      "median_contrast": 9.97,
+      "per_class_hit_fraction": {
+        "baseline": 0.03,
+        "sideline": 0.15,
+        "kitchen_line": 0.23,
+        "centerline": 0.29
+      }
+    },
+    {
+      "image": "wikimedia__Clara_Lauterbach_Park_Bartonville_20231115_0003.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.13,
+      "median_contrast": 10.65,
+      "per_class_hit_fraction": {
+        "baseline": 0.125,
+        "sideline": 0.075,
+        "kitchen_line": 0.255,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.47,
+      "median_contrast": 10.34,
+      "per_class_hit_fraction": {
+        "baseline": 0.345,
+        "sideline": 0.44,
+        "kitchen_line": 0.7,
+        "centerline": 0.32
+      }
+    },
+    {
+      "image": "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4586,
+      "median_contrast": 9.4,
+      "per_class_hit_fraction": {
+        "baseline": 0.42,
+        "sideline": 0.445,
+        "kitchen_line": 0.59,
+        "centerline": 0.3
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1086,
+      "median_contrast": 0.96,
+      "per_class_hit_fraction": {
+        "baseline": 0.17,
+        "sideline": 0.21,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1114,
+      "median_contrast": 0.97,
+      "per_class_hit_fraction": {
+        "baseline": 0.135,
+        "sideline": 0.25,
+        "kitchen_line": 0.005,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5443,
+      "median_contrast": 30.26,
+      "per_class_hit_fraction": {
+        "baseline": 0.485,
+        "sideline": 0.7,
+        "kitchen_line": 0.52,
+        "centerline": 0.4
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5586,
+      "median_contrast": 34.68,
+      "per_class_hit_fraction": {
+        "baseline": 0.575,
+        "sideline": 0.62,
+        "kitchen_line": 0.49,
+        "centerline": 0.54
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Court_Rules.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4071,
+      "median_contrast": 6.11,
+      "per_class_hit_fraction": {
+        "baseline": 0.685,
+        "sideline": 0.35,
+        "kitchen_line": 0.39,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Court_Rules.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.37,
+      "median_contrast": 3.2,
+      "per_class_hit_fraction": {
+        "baseline": 0.57,
+        "sideline": 0.255,
+        "kitchen_line": 0.24,
+        "centerline": 0.46
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2486,
+      "median_contrast": 2.84,
+      "per_class_hit_fraction": {
+        "baseline": 0.29,
+        "sideline": 0.215,
+        "kitchen_line": 0.325,
+        "centerline": 0.08
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2271,
+      "median_contrast": 2.5,
+      "per_class_hit_fraction": {
+        "baseline": 0.305,
+        "sideline": 0.23,
+        "kitchen_line": 0.245,
+        "centerline": 0.03
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2771,
+      "median_contrast": 2.03,
+      "per_class_hit_fraction": {
+        "baseline": 0.375,
+        "sideline": 0.3,
+        "kitchen_line": 0.27,
+        "centerline": 0.05
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2929,
+      "median_contrast": 2.36,
+      "per_class_hit_fraction": {
+        "baseline": 0.415,
+        "sideline": 0.315,
+        "kitchen_line": 0.27,
+        "centerline": 0.05
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg",
+      "model": "tennis_court_detector",
+      "mode": "full14",
+      "valid_keypoints": 6,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0686,
+      "median_contrast": 1.0,
+      "per_class_hit_fraction": {
+        "baseline": 0.155,
+        "sideline": 0.06,
+        "kitchen_line": 0.025,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2729,
+      "median_contrast": 1.46,
+      "per_class_hit_fraction": {
+        "baseline": 0.4,
+        "sideline": 0.3,
+        "kitchen_line": 0.255,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2771,
+      "median_contrast": 2.0,
+      "per_class_hit_fraction": {
+        "baseline": 0.345,
+        "sideline": 0.28,
+        "kitchen_line": 0.345,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2229,
+      "median_contrast": 3.14,
+      "per_class_hit_fraction": {
+        "baseline": 0.285,
+        "sideline": 0.32,
+        "kitchen_line": 0.125,
+        "centerline": 0.1
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2414,
+      "median_contrast": 3.88,
+      "per_class_hit_fraction": {
+        "baseline": 0.285,
+        "sideline": 0.345,
+        "kitchen_line": 0.125,
+        "centerline": 0.18
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_East.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2629,
+      "median_contrast": 1.72,
+      "per_class_hit_fraction": {
+        "baseline": 0.265,
+        "sideline": 0.355,
+        "kitchen_line": 0.27,
+        "centerline": 0.06
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_East.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2486,
+      "median_contrast": 1.63,
+      "per_class_hit_fraction": {
+        "baseline": 0.24,
+        "sideline": 0.355,
+        "kitchen_line": 0.265,
+        "centerline": 0.02
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_West.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.23,
+      "median_contrast": 1.65,
+      "per_class_hit_fraction": {
+        "baseline": 0.255,
+        "sideline": 0.26,
+        "kitchen_line": 0.29,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_West.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1357,
+      "median_contrast": 1.91,
+      "per_class_hit_fraction": {
+        "baseline": 0.075,
+        "sideline": 0.345,
+        "kitchen_line": 0.055,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4243,
+      "median_contrast": 12.68,
+      "per_class_hit_fraction": {
+        "baseline": 0.435,
+        "sideline": 0.415,
+        "kitchen_line": 0.45,
+        "centerline": 0.37
+      }
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4357,
+      "median_contrast": 12.77,
+      "per_class_hit_fraction": {
+        "baseline": 0.3,
+        "sideline": 0.465,
+        "kitchen_line": 0.455,
+        "centerline": 0.61
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_04.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1614,
+      "median_contrast": 3.21,
+      "per_class_hit_fraction": {
+        "baseline": 0.245,
+        "sideline": 0.165,
+        "kitchen_line": 0.15,
+        "centerline": 0.01
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_04.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1386,
+      "median_contrast": 3.21,
+      "per_class_hit_fraction": {
+        "baseline": 0.135,
+        "sideline": 0.155,
+        "kitchen_line": 0.18,
+        "centerline": 0.03
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_05.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2029,
+      "median_contrast": 10.12,
+      "per_class_hit_fraction": {
+        "baseline": 0.23,
+        "sideline": 0.195,
+        "kitchen_line": 0.185,
+        "centerline": 0.2
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_05.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2143,
+      "median_contrast": 10.21,
+      "per_class_hit_fraction": {
+        "baseline": 0.22,
+        "sideline": 0.21,
+        "kitchen_line": 0.185,
+        "centerline": 0.27
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_06.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0471,
+      "median_contrast": 1.83,
+      "per_class_hit_fraction": {
+        "baseline": 0.01,
+        "sideline": 0.035,
+        "kitchen_line": 0.12,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_06.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.05,
+      "median_contrast": 1.94,
+      "per_class_hit_fraction": {
+        "baseline": 0.02,
+        "sideline": 0.03,
+        "kitchen_line": 0.125,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Jones_Beach_West_Games_Area_2021a.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.0057,
+      "median_contrast": 1.62,
+      "per_class_hit_fraction": {
+        "baseline": 0.0,
+        "sideline": 0.02,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Jones_Beach_West_Games_Area_2021a.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.0357,
+      "median_contrast": 0.98,
+      "per_class_hit_fraction": {
+        "baseline": 0.0,
+        "sideline": 0.07,
+        "kitchen_line": 0.055,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Jones_Beach_West_Games_Area_2021b.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.02,
+      "median_contrast": 1.02,
+      "per_class_hit_fraction": {
+        "baseline": 0.04,
+        "sideline": 0.03,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Jones_Beach_West_Games_Area_2021b.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.0171,
+      "median_contrast": 0.99,
+      "per_class_hit_fraction": {
+        "baseline": 0.045,
+        "sideline": 0.01,
+        "kitchen_line": 0.005,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__McKey_Park_pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.31,
+      "median_contrast": 9.93,
+      "per_class_hit_fraction": {
+        "baseline": 0.445,
+        "sideline": 0.26,
+        "kitchen_line": 0.155,
+        "centerline": 0.45
+      }
+    },
+    {
+      "image": "wikimedia__McKey_Park_pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2443,
+      "median_contrast": 8.23,
+      "per_class_hit_fraction": {
+        "baseline": 0.345,
+        "sideline": 0.29,
+        "kitchen_line": 0.18,
+        "centerline": 0.08
+      }
+    },
+    {
+      "image": "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4457,
+      "median_contrast": 15.25,
+      "per_class_hit_fraction": {
+        "baseline": 0.41,
+        "sideline": 0.465,
+        "kitchen_line": 0.555,
+        "centerline": 0.26
+      }
+    },
+    {
+      "image": "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4686,
+      "median_contrast": 17.16,
+      "per_class_hit_fraction": {
+        "baseline": 0.455,
+        "sideline": 0.31,
+        "kitchen_line": 0.525,
+        "centerline": 0.7
+      }
+    },
+    {
+      "image": "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.54,
+      "median_contrast": 16.68,
+      "per_class_hit_fraction": {
+        "baseline": 0.47,
+        "sideline": 0.4,
+        "kitchen_line": 0.52,
+        "centerline": 1.0
+      }
+    },
+    {
+      "image": "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4929,
+      "median_contrast": 12.06,
+      "per_class_hit_fraction": {
+        "baseline": 0.46,
+        "sideline": 0.315,
+        "kitchen_line": 0.45,
+        "centerline": 1.0
+      }
+    },
+    {
+      "image": "wikimedia__Newport_Beach_Doubles_Shootout_Amateur_Play.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2514,
+      "median_contrast": 1.26,
+      "per_class_hit_fraction": {
+        "baseline": 0.315,
+        "sideline": 0.275,
+        "kitchen_line": 0.29,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Newport_Beach_Doubles_Shootout_Amateur_Play.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2429,
+      "median_contrast": 1.18,
+      "per_class_hit_fraction": {
+        "baseline": 0.285,
+        "sideline": 0.265,
+        "kitchen_line": 0.3,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Opelika_Sportsplex_Pickleball_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2071,
+      "median_contrast": 0.61,
+      "per_class_hit_fraction": {
+        "baseline": 0.235,
+        "sideline": 0.205,
+        "kitchen_line": 0.155,
+        "centerline": 0.26
+      }
+    },
+    {
+      "image": "wikimedia__Opelika_Sportsplex_Pickleball_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1957,
+      "median_contrast": 0.94,
+      "per_class_hit_fraction": {
+        "baseline": 0.23,
+        "sideline": 0.175,
+        "kitchen_line": 0.145,
+        "centerline": 0.27
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_blue_pickleball_court_brown_nets3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.3729,
+      "median_contrast": 7.99,
+      "per_class_hit_fraction": {
+        "baseline": 0.435,
+        "sideline": 0.35,
+        "kitchen_line": 0.34,
+        "centerline": 0.36
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_blue_pickleball_court_brown_nets3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.3214,
+      "median_contrast": 5.9,
+      "per_class_hit_fraction": {
+        "baseline": 0.29,
+        "sideline": 0.39,
+        "kitchen_line": 0.35,
+        "centerline": 0.19
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_blue_white_pickleball_court_nets_temporary2.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.3,
+      "median_contrast": 4.58,
+      "per_class_hit_fraction": {
+        "baseline": 0.28,
+        "sideline": 0.315,
+        "kitchen_line": 0.365,
+        "centerline": 0.18
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_blue_white_pickleball_court_nets_temporary2.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.3214,
+      "median_contrast": 4.37,
+      "per_class_hit_fraction": {
+        "baseline": 0.245,
+        "sideline": 0.275,
+        "kitchen_line": 0.375,
+        "centerline": 0.46
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.28,
+      "median_contrast": 6.66,
+      "per_class_hit_fraction": {
+        "baseline": 0.235,
+        "sideline": 0.41,
+        "kitchen_line": 0.275,
+        "centerline": 0.12
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2743,
+      "median_contrast": 6.09,
+      "per_class_hit_fraction": {
+        "baseline": 0.275,
+        "sideline": 0.31,
+        "kitchen_line": 0.3,
+        "centerline": 0.15
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_temporary_pickleball_court_nets5.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0971,
+      "median_contrast": 2.48,
+      "per_class_hit_fraction": {
+        "baseline": 0.11,
+        "sideline": 0.11,
+        "kitchen_line": 0.09,
+        "centerline": 0.06
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_temporary_pickleball_court_nets5.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0914,
+      "median_contrast": 2.43,
+      "per_class_hit_fraction": {
+        "baseline": 0.095,
+        "sideline": 0.11,
+        "kitchen_line": 0.09,
+        "centerline": 0.05
+      }
+    },
+    {
+      "image": "wikimedia__Parc_du_Pr_-Vert_terrains_de_pickleball.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4171,
+      "median_contrast": 9.03,
+      "per_class_hit_fraction": {
+        "baseline": 0.24,
+        "sideline": 0.525,
+        "kitchen_line": 0.52,
+        "centerline": 0.35
+      }
+    },
+    {
+      "image": "wikimedia__Parc_du_Pr_-Vert_terrains_de_pickleball.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4386,
+      "median_contrast": 9.85,
+      "per_class_hit_fraction": {
+        "baseline": 0.355,
+        "sideline": 0.475,
+        "kitchen_line": 0.535,
+        "centerline": 0.34
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_01.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.36,
+      "median_contrast": 8.33,
+      "per_class_hit_fraction": {
+        "baseline": 0.41,
+        "sideline": 0.41,
+        "kitchen_line": 0.37,
+        "centerline": 0.14
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_01.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4,
+      "median_contrast": 7.31,
+      "per_class_hit_fraction": {
+        "baseline": 0.52,
+        "sideline": 0.415,
+        "kitchen_line": 0.39,
+        "centerline": 0.15
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_02.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.3429,
+      "median_contrast": 8.1,
+      "per_class_hit_fraction": {
+        "baseline": 0.305,
+        "sideline": 0.43,
+        "kitchen_line": 0.345,
+        "centerline": 0.24
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_02.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3971,
+      "median_contrast": 8.93,
+      "per_class_hit_fraction": {
+        "baseline": 0.435,
+        "sideline": 0.42,
+        "kitchen_line": 0.34,
+        "centerline": 0.39
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_1.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0457,
+      "median_contrast": 1.23,
+      "per_class_hit_fraction": {
+        "baseline": 0.015,
+        "sideline": 0.045,
+        "kitchen_line": 0.065,
+        "centerline": 0.07
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_1.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0429,
+      "median_contrast": 1.22,
+      "per_class_hit_fraction": {
+        "baseline": 0.025,
+        "sideline": 0.04,
+        "kitchen_line": 0.055,
+        "centerline": 0.06
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_2.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.0457,
+      "median_contrast": 2.89,
+      "per_class_hit_fraction": {
+        "baseline": 0.065,
+        "sideline": 0.075,
+        "kitchen_line": 0.01,
+        "centerline": 0.02
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_2.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.0514,
+      "median_contrast": 2.87,
+      "per_class_hit_fraction": {
+        "baseline": 0.06,
+        "sideline": 0.1,
+        "kitchen_line": 0.01,
+        "centerline": 0.02
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.58,
+      "median_contrast": 18.89,
+      "per_class_hit_fraction": {
+        "baseline": 0.295,
+        "sideline": 0.62,
+        "kitchen_line": 0.645,
+        "centerline": 0.94
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5071,
+      "median_contrast": 13.13,
+      "per_class_hit_fraction": {
+        "baseline": 0.45,
+        "sideline": 0.605,
+        "kitchen_line": 0.525,
+        "centerline": 0.39
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_at_Airline_Hwy.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2186,
+      "median_contrast": 3.05,
+      "per_class_hit_fraction": {
+        "baseline": 0.265,
+        "sideline": 0.29,
+        "kitchen_line": 0.16,
+        "centerline": 0.1
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_at_Airline_Hwy.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1814,
+      "median_contrast": 1.47,
+      "per_class_hit_fraction": {
+        "baseline": 0.18,
+        "sideline": 0.23,
+        "kitchen_line": 0.225,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.11,
+      "median_contrast": 0.7,
+      "per_class_hit_fraction": {
+        "baseline": 0.14,
+        "sideline": 0.12,
+        "kitchen_line": 0.125,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2171,
+      "median_contrast": 1.89,
+      "per_class_hit_fraction": {
+        "baseline": 0.2,
+        "sideline": 0.155,
+        "kitchen_line": 0.045,
+        "centerline": 0.72
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4386,
+      "median_contrast": 8.69,
+      "per_class_hit_fraction": {
+        "baseline": 0.25,
+        "sideline": 0.375,
+        "kitchen_line": 0.76,
+        "centerline": 0.3
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4557,
+      "median_contrast": 10.62,
+      "per_class_hit_fraction": {
+        "baseline": 0.71,
+        "sideline": 0.405,
+        "kitchen_line": 0.43,
+        "centerline": 0.1
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Pros.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5043,
+      "median_contrast": 24.91,
+      "per_class_hit_fraction": {
+        "baseline": 0.485,
+        "sideline": 0.46,
+        "kitchen_line": 0.495,
+        "centerline": 0.65
+      }
+    },
+    {
+      "image": "wikimedia__Pickleball_Pros.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5171,
+      "median_contrast": 29.5,
+      "per_class_hit_fraction": {
+        "baseline": 0.505,
+        "sideline": 0.525,
+        "kitchen_line": 0.47,
+        "centerline": 0.62
+      }
+    },
+    {
+      "image": "wikimedia__Pickleballs_on_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.55,
+      "median_contrast": 14.16,
+      "per_class_hit_fraction": {
+        "baseline": 0.555,
+        "sideline": 0.54,
+        "kitchen_line": 0.59,
+        "centerline": 0.48
+      }
+    },
+    {
+      "image": "wikimedia__Pickleballs_on_Court.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.59,
+      "median_contrast": 14.85,
+      "per_class_hit_fraction": {
+        "baseline": 0.58,
+        "sideline": 0.555,
+        "kitchen_line": 0.585,
+        "centerline": 0.69
+      }
+    },
+    {
+      "image": "wikimedia__Queanbeyan_Park_Tennis_and_Pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0,
+      "median_contrast": 0.93,
+      "per_class_hit_fraction": {
+        "baseline": 0.0,
+        "sideline": 0.0,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Queanbeyan_Park_Tennis_and_Pickleball_courts.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.0,
+      "median_contrast": 0.96,
+      "per_class_hit_fraction": {
+        "baseline": 0.0,
+        "sideline": 0.0,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_01.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.2129,
+      "median_contrast": 11.76,
+      "per_class_hit_fraction": {
+        "baseline": 0.595,
+        "sideline": 0.135,
+        "kitchen_line": 0.015,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_01.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.07,
+      "median_contrast": 6.24,
+      "per_class_hit_fraction": {
+        "baseline": 0.145,
+        "sideline": 0.1,
+        "kitchen_line": 0.0,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_02.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3914,
+      "median_contrast": 16.29,
+      "per_class_hit_fraction": {
+        "baseline": 0.38,
+        "sideline": 0.39,
+        "kitchen_line": 0.335,
+        "centerline": 0.53
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_02.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2357,
+      "median_contrast": 14.06,
+      "per_class_hit_fraction": {
+        "baseline": 0.39,
+        "sideline": 0.215,
+        "kitchen_line": 0.125,
+        "centerline": 0.19
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_03.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3543,
+      "median_contrast": 12.35,
+      "per_class_hit_fraction": {
+        "baseline": 0.635,
+        "sideline": 0.435,
+        "kitchen_line": 0.17,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_03.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.3757,
+      "median_contrast": 11.92,
+      "per_class_hit_fraction": {
+        "baseline": 0.465,
+        "sideline": 0.48,
+        "kitchen_line": 0.145,
+        "centerline": 0.45
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.6057,
+      "median_contrast": 21.95,
+      "per_class_hit_fraction": {
+        "baseline": 0.71,
+        "sideline": 0.58,
+        "kitchen_line": 0.61,
+        "centerline": 0.44
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5671,
+      "median_contrast": 16.11,
+      "per_class_hit_fraction": {
+        "baseline": 0.775,
+        "sideline": 0.45,
+        "kitchen_line": 0.58,
+        "centerline": 0.36
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_05.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2543,
+      "median_contrast": 5.5,
+      "per_class_hit_fraction": {
+        "baseline": 0.055,
+        "sideline": 0.32,
+        "kitchen_line": 0.445,
+        "centerline": 0.14
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_05.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4443,
+      "median_contrast": 13.34,
+      "per_class_hit_fraction": {
+        "baseline": 0.445,
+        "sideline": 0.36,
+        "kitchen_line": 0.4,
+        "centerline": 0.7
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.5643,
+      "median_contrast": 22.56,
+      "per_class_hit_fraction": {
+        "baseline": 0.5,
+        "sideline": 0.63,
+        "kitchen_line": 0.595,
+        "centerline": 0.5
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.47,
+      "median_contrast": 20.1,
+      "per_class_hit_fraction": {
+        "baseline": 0.525,
+        "sideline": 0.62,
+        "kitchen_line": 0.425,
+        "centerline": 0.15
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.6486,
+      "median_contrast": 29.96,
+      "per_class_hit_fraction": {
+        "baseline": 0.665,
+        "sideline": 0.66,
+        "kitchen_line": 0.59,
+        "centerline": 0.71
+      }
+    },
+    {
+      "image": "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.6929,
+      "median_contrast": 30.19,
+      "per_class_hit_fraction": {
+        "baseline": 0.645,
+        "sideline": 0.73,
+        "kitchen_line": 0.665,
+        "centerline": 0.77
+      }
+    },
+    {
+      "image": "wikimedia__Short_mat_bowls_in_Pickleball_room.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2829,
+      "median_contrast": 2.4,
+      "per_class_hit_fraction": {
+        "baseline": 0.42,
+        "sideline": 0.115,
+        "kitchen_line": 0.455,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Short_mat_bowls_in_Pickleball_room.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.1329,
+      "median_contrast": 1.13,
+      "per_class_hit_fraction": {
+        "baseline": 0.12,
+        "sideline": 0.09,
+        "kitchen_line": 0.005,
+        "centerline": 0.5
+      }
+    },
+    {
+      "image": "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.6114,
+      "median_contrast": 35.41,
+      "per_class_hit_fraction": {
+        "baseline": 0.725,
+        "sideline": 0.615,
+        "kitchen_line": 0.35,
+        "centerline": 0.9
+      }
+    },
+    {
+      "image": "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.4886,
+      "median_contrast": 19.74,
+      "per_class_hit_fraction": {
+        "baseline": 0.38,
+        "sideline": 0.625,
+        "kitchen_line": 0.58,
+        "centerline": 0.25
+      }
+    },
+    {
+      "image": "wikimedia__Starr-170615-0195-Ficus_benjamina-view_courts_set_for_pickleball_gym-Midway_Gym_Town_Sand_Island-Midway_Atoll_3596354330.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1729,
+      "median_contrast": 6.83,
+      "per_class_hit_fraction": {
+        "baseline": 0.225,
+        "sideline": 0.165,
+        "kitchen_line": 0.115,
+        "centerline": 0.2
+      }
+    },
+    {
+      "image": "wikimedia__Starr-170615-0195-Ficus_benjamina-view_courts_set_for_pickleball_gym-Midway_Gym_Town_Sand_Island-Midway_Atoll_3596354330.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": false,
+      "samples": 700,
+      "hit_fraction": 0.1257,
+      "median_contrast": 5.18,
+      "per_class_hit_fraction": {
+        "baseline": 0.215,
+        "sideline": 0.115,
+        "kitchen_line": 0.105,
+        "centerline": 0.01
+      }
+    },
+    {
+      "image": "wikimedia__t_k_s_labda.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2343,
+      "median_contrast": 1.92,
+      "per_class_hit_fraction": {
+        "baseline": 0.11,
+        "sideline": 0.235,
+        "kitchen_line": 0.365,
+        "centerline": 0.22
+      }
+    },
+    {
+      "image": "wikimedia__t_k_s_labda.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2214,
+      "median_contrast": 1.88,
+      "per_class_hit_fraction": {
+        "baseline": 0.105,
+        "sideline": 0.23,
+        "kitchen_line": 0.35,
+        "centerline": 0.18
+      }
+    },
+    {
+      "image": "wikimedia__Wollman_Rink_CityPickle_2023_jeh.jpg",
+      "model": "tennis_resnet50",
+      "mode": "full14",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.25,
+      "median_contrast": 1.3,
+      "per_class_hit_fraction": {
+        "baseline": 0.43,
+        "sideline": 0.38,
+        "kitchen_line": 0.065,
+        "centerline": 0.0
+      }
+    },
+    {
+      "image": "wikimedia__Wollman_Rink_CityPickle_2023_jeh.jpg",
+      "model": "tennis_resnet50",
+      "mode": "corners4",
+      "valid_keypoints": 14,
+      "geometry_only_reliable": true,
+      "samples": 700,
+      "hit_fraction": 0.2729,
+      "median_contrast": 4.14,
+      "per_class_hit_fraction": {
+        "baseline": 0.355,
+        "sideline": 0.345,
+        "kitchen_line": 0.12,
+        "centerline": 0.27
+      }
+    }
+  ],
+  "summary": {
+    "pickleball_yolopose": {
+      "label": "pickleball YOLOv8-pose",
+      "evaluated": 32,
+      "supported": 7,
+      "supported_images": [
+        "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+        "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+        "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg"
+      ],
+      "median_hit_fraction": 0.2453,
+      "median_median_contrast": 3.38
+    },
+    "tennis_resnet50_full14": {
+      "label": "tennis ResNet50 full14",
+      "evaluated": 57,
+      "supported": 10,
+      "supported_images": [
+        "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+        "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+        "wikimedia__Pickleball_Pros.jpg",
+        "wikimedia__Pickleballs_on_Court.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+        "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg"
+      ],
+      "median_hit_fraction": 0.2771,
+      "median_median_contrast": 5.48
+    },
+    "tennis_resnet50_corners4": {
+      "label": "tennis ResNet50 corners4",
+      "evaluated": 57,
+      "supported": 11,
+      "supported_images": [
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+        "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+        "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+        "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+        "wikimedia__Pickleball_Pros.jpg",
+        "wikimedia__Pickleballs_on_Court.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+        "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg"
+      ],
+      "median_hit_fraction": 0.2743,
+      "median_median_contrast": 5.18
+    }
+  }
+}

@@ -11,6 +11,8 @@ from typing import Callable, Optional, Union
 
 import cv2
 
+from .feed_validation import StreamWatchdog
+
 SourceType = Union[int, str]
 NetworkPrefixes = ("rtsp://", "rtmp://", "http://", "https://", "udp://", "tcp://")
 
@@ -101,6 +103,7 @@ class VideoSource:
         self._last_ts = -1.0
         self._closed = False
         self._primed = None
+        self.on_reconnect: Optional[Callable[[], None]] = None
 
     # -- lifecycle ---------------------------------------------------------
     def open(self) -> bool:
@@ -232,6 +235,11 @@ class VideoSource:
                 self.status.error = "stream lost; reconnecting"
                 self.status.reconnects += 1
                 self.close_capture()
+                if self.on_reconnect is not None:
+                    try:
+                        self.on_reconnect()
+                    except Exception:
+                        pass
                 time.sleep(self.reconnect_interval)
             else:
                 time.sleep(0.02)
@@ -275,6 +283,8 @@ class CameraStream:
         pace_fps: Optional[float] = None,
         on_frame: Optional[Callable[[object, int, float], None]] = None,
         source_factory: Optional[Callable[[], VideoSource]] = None,
+        watchdog: Optional[StreamWatchdog] = None,
+        watchdog_probe_frames: int = 8,
     ) -> None:
         self.source = source
         self._factory = source_factory or (
@@ -289,14 +299,38 @@ class CameraStream:
         self._latest: Optional[tuple[object, int, float]] = None
         self._eof = False
         self._error = ""
+        self._own_reconnects = 0
+        self._needs_probe = False
+        self._watchdog = watchdog
+        if self._watchdog is None and self._source.is_live:
+            self._watchdog = StreamWatchdog()
+        self._watchdog_probe_frames = max(2, int(watchdog_probe_frames))
+        self._source.on_reconnect = self._mark_reconnect
+
+    def _mark_reconnect(self) -> None:
+        self._own_reconnects += 1
+        self._needs_probe = True
 
     def start(self) -> bool:
         if not self._source.open():
             self._error = self._source.status.error
             return False
+        if self._watchdog is not None:
+            self._watchdog.begin_probe(self._watchdog_probe_frames)
         self._thread = threading.Thread(target=self._run, name="camera-stream", daemon=True)
         self._thread.start()
         return True
+
+    def _watchdog_failed(self, reason: str) -> None:
+        with self._lock:
+            self._error = reason
+        self._source.status.error = reason
+        self._source.status.connected = False
+        self._own_reconnects += 1
+        if self._watchdog is not None:
+            self._watchdog.begin_probe(self._watchdog_probe_frames)
+        self._source.close_capture()
+        self._stop.wait(0.2)
 
     def _run(self) -> None:
         next_time = time.monotonic()
@@ -312,9 +346,20 @@ class CameraStream:
                 time.sleep(0.05)
                 continue
             frame, index, ts = item
+            if self._watchdog is not None:
+                if self._needs_probe:
+                    self._watchdog.begin_probe(self._watchdog_probe_frames)
+                    self._needs_probe = False
+                reason = self._watchdog.observe(frame)
+                if reason:
+                    self._watchdog_failed(reason)
+                    continue
+                if not self._watchdog.probing:
+                    with self._lock:
+                        self._error = ""
             with self._lock:
                 self._latest = (frame, index, ts)
-                self._error = self._source.status.error if not self._source.status.connected else ""
+                self._error = self._source.status.error if not self._source.status.connected else self._error
             if self.on_frame is not None:
                 try:
                     self.on_frame(frame, index, ts)
@@ -358,7 +403,7 @@ class CameraStream:
 
     @property
     def reconnects(self) -> int:
-        return self._source.status.reconnects
+        return self._source.status.reconnects + self._own_reconnects
 
     @property
     def frames_read(self) -> int:
@@ -369,9 +414,14 @@ class CameraStream:
         return self._source.resolution
 
 
-def list_cameras(max_index: int = 6, backend: str = "auto") -> list[tuple[int, int, int, str]]:
+def list_cameras(
+    max_index: int = 6, backend: str = "auto", skip: Iterable[int] = ()
+) -> list[tuple[int, int, int, str]]:
+    skipped = {int(index) for index in skip}
     probes: list[tuple[int, int, int, str]] = []
     for index in range(max_index + 1):
+        if index in skipped:
+            continue
         source = VideoSource(index, backend=backend, warmup_reads=1)
         if source.open():
             w, h = source.resolution

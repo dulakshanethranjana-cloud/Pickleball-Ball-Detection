@@ -39,6 +39,11 @@ class CameraConfig:
     calibration: Optional[str] = None
     intrinsics: Optional[str] = None
     time_offset_s: float = 0.0
+    # Surveyed height of a fixed mount above the court.  With intrinsics and
+    # the painted target line this lets the app calibrate itself from the one
+    # line it judges; without it (and without four visible corners) the metric
+    # scale is underdetermined.
+    mount_height_ft: Optional[float] = None
 
 
 @dataclass

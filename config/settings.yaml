@@ -29,6 +29,10 @@ cameras:
     # the ball-camera parallax from the ground-contact estimate.
     intrinsics: null
     time_offset_s: 0.0  # add to this camera's timestamps to align the two feeds
+    # Surveyed height of a fixed mount (feet).  With intrinsics + the painted
+    # target line the referee can calibrate itself from that one line.  Leave
+    # null when four court corners are visible to the classical detector.
+    mount_height_ft: null
 
   camera2:
     source: 1
@@ -40,6 +44,7 @@ cameras:
     calibration: null
     intrinsics: null
     time_offset_s: 0.0
+    mount_height_ft: null
 
 court:
   length_ft: 44.0

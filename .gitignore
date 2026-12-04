@@ -11,3 +11,16 @@ data/
 *.log
 .DS_Store
 Thumbs.db
+
+# Generated experiment outputs
+experiments/**/overlays/
+experiments/**/overlays_*/
+experiments/**/weights/
+experiments/**/__pycache__/
+
+# Temporary files
+tmp/
+
+# Experiment model weights
+experiments/**/*.pt
+experiments/**/*.pth

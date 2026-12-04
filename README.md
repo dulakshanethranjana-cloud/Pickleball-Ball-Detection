@@ -143,7 +143,13 @@ Warm-up inference: 3063.5 ms
 ## Quick start
 
 ```bash
-# Two USB cameras (indexes from --list-cameras)
+# Automatic selection: connect 0, 1 or 2 USB cameras and launch.
+# CASE 1 (no USB): built-in webcam, single-camera diagnostic (UNDETERMINED).
+# CASE 2 (one USB): camera1 = built-in webcam, camera2 = USB camera.
+# CASE 3 (two+ USB): both USB cameras; the built-in webcam is not opened.
+python main.py
+
+# Force capture indexes when names and indexes are swapped
 python main.py --camera1 0 --camera2 1
 
 # Two prerecorded videos

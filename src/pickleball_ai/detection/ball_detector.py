@@ -25,6 +25,24 @@ def resolve_device(device: str) -> str:
     return value
 
 
+def describe_device(device: str) -> str:
+    """Human-readable report of the device actually used for inference."""
+    resolved = resolve_device(device)
+    if resolved.startswith("cuda"):
+        try:
+            index = int(resolved.split(":")[-1]) if ":" in resolved else 0
+            name = torch.cuda.get_device_name(index)
+        except Exception:  # pragma: no cover - driver dependent
+            name = "CUDA device"
+        detail = f"{name}, CUDA {torch.version.cuda}"
+    elif resolved == "mps":
+        detail = "Apple Metal (MPS)"
+    else:
+        reason = "CUDA unavailable" if not torch.cuda.is_available() else "requested CPU"
+        detail = f"{reason}; torch threads={torch.get_num_threads()}"
+    return f"{device or 'auto'} -> {resolved} [{detail}]"
+
+
 def _ball_class_ids(names: dict[int, str]) -> list[int]:
     pickle_ids = [i for i, n in names.items() if "pickle" in str(n).lower()]
     if pickle_ids:

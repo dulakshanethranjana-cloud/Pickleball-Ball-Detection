@@ -1,0 +1,2021 @@
+{
+  "tool": "CourtBoundaryDetector (classical OpenCV/Hough)",
+  "images_dir": "data\\court_lines\\pseudo_demo\\images",
+  "timing": {
+    "n": 53,
+    "mean_ms": 1018.33,
+    "p50_ms": 940.54,
+    "p95_ms": 1688.1,
+    "min_ms": 311.92,
+    "max_ms": 1775.06
+  },
+  "summary": {
+    "total": 53,
+    "success": 52,
+    "success_rate": 0.9811,
+    "failures": 1
+  },
+  "by_method": {
+    "line-family": 52,
+    "no-valid-court": 1
+  },
+  "records": [
+    {
+      "image": "demo1_f0000.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8911,
+      "line_segments": 213,
+      "line_pixel_fraction": 0.05692,
+      "edge_support": 0.9621,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2823,
+      "candidate_count": 39,
+      "corners_px": [
+        [
+          443.4,
+          177.0
+        ],
+        [
+          822.57,
+          177.0
+        ],
+        [
+          1159.13,
+          607.0
+        ],
+        [
+          142.4,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3256,
+      "convex": true,
+      "latency_ms": 520.24,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0015.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8972,
+      "line_segments": 225,
+      "line_pixel_fraction": 0.0574,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2703,
+      "candidate_count": 48,
+      "corners_px": [
+        [
+          442.39,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3253,
+      "convex": true,
+      "latency_ms": 311.92,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0030.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8835,
+      "line_segments": 226,
+      "line_pixel_fraction": 0.05687,
+      "edge_support": 0.947,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2506,
+      "candidate_count": 38,
+      "corners_px": [
+        [
+          442.4,
+          177.0
+        ],
+        [
+          827.8,
+          177.0
+        ],
+        [
+          1150.49,
+          605.0
+        ],
+        [
+          142.7,
+          605.0
+        ]
+      ],
+      "area_fraction": 0.3235,
+      "convex": true,
+      "latency_ms": 482.4,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0045.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8737,
+      "line_segments": 232,
+      "line_pixel_fraction": 0.05583,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9333,
+      "containment": 0.2329,
+      "candidate_count": 33,
+      "corners_px": [
+        [
+          442.4,
+          177.0
+        ],
+        [
+          825.8,
+          177.0
+        ],
+        [
+          1148.51,
+          605.0
+        ],
+        [
+          142.7,
+          605.0
+        ]
+      ],
+      "area_fraction": 0.3226,
+      "convex": true,
+      "latency_ms": 543.54,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0060.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8955,
+      "line_segments": 214,
+      "line_pixel_fraction": 0.05704,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.288,
+      "candidate_count": 58,
+      "corners_px": [
+        [
+          442.4,
+          177.0
+        ],
+        [
+          825.81,
+          177.0
+        ],
+        [
+          1151.77,
+          609.0
+        ],
+        [
+          139.9,
+          609.0
+        ]
+      ],
+      "area_fraction": 0.327,
+      "convex": true,
+      "latency_ms": 1151.84,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0075.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.892,
+      "line_segments": 201,
+      "line_pixel_fraction": 0.05792,
+      "edge_support": 0.9545,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3054,
+      "candidate_count": 61,
+      "corners_px": [
+        [
+          443.39,
+          177.0
+        ],
+        [
+          822.31,
+          177.0
+        ],
+        [
+          1159.12,
+          609.0
+        ],
+        [
+          140.21,
+          609.0
+        ]
+      ],
+      "area_fraction": 0.3276,
+      "convex": true,
+      "latency_ms": 933.15,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0090.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8599,
+      "line_segments": 223,
+      "line_pixel_fraction": 0.05672,
+      "edge_support": 0.9242,
+      "centerline_alignment": 0.9,
+      "containment": 0.3234,
+      "candidate_count": 67,
+      "corners_px": [
+        [
+          442.39,
+          177.0
+        ],
+        [
+          827.77,
+          177.0
+        ],
+        [
+          1154.53,
+          610.0
+        ],
+        [
+          139.2,
+          610.0
+        ]
+      ],
+      "area_fraction": 0.3291,
+      "convex": true,
+      "latency_ms": 1720.12,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0105.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8992,
+      "line_segments": 221,
+      "line_pixel_fraction": 0.05812,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.287,
+      "candidate_count": 65,
+      "corners_px": [
+        [
+          442.2,
+          177.0
+        ],
+        [
+          827.76,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3256,
+      "convex": true,
+      "latency_ms": 1346.56,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0120.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8921,
+      "line_segments": 219,
+      "line_pixel_fraction": 0.05784,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2748,
+      "candidate_count": 34,
+      "corners_px": [
+        [
+          444.19,
+          177.0
+        ],
+        [
+          826.77,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          142.53,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3246,
+      "convex": true,
+      "latency_ms": 1306.57,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0135.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8974,
+      "line_segments": 210,
+      "line_pixel_fraction": 0.05765,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.272,
+      "candidate_count": 49,
+      "corners_px": [
+        [
+          443.5,
+          177.0
+        ],
+        [
+          826.77,
+          177.0
+        ],
+        [
+          1151.02,
+          607.0
+        ],
+        [
+          142.6,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3247,
+      "convex": true,
+      "latency_ms": 1105.04,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0150.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8974,
+      "line_segments": 206,
+      "line_pixel_fraction": 0.0581,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.272,
+      "candidate_count": 45,
+      "corners_px": [
+        [
+          443.2,
+          177.0
+        ],
+        [
+          826.76,
+          177.0
+        ],
+        [
+          1150.26,
+          607.0
+        ],
+        [
+          142.59,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3246,
+      "convex": true,
+      "latency_ms": 1177.46,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0165.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8732,
+      "line_segments": 219,
+      "line_pixel_fraction": 0.05619,
+      "edge_support": 0.9318,
+      "centerline_alignment": 0.9333,
+      "containment": 0.3078,
+      "candidate_count": 41,
+      "corners_px": [
+        [
+          442.19,
+          177.0
+        ],
+        [
+          826.77,
+          177.0
+        ],
+        [
+          1153.01,
+          610.0
+        ],
+        [
+          138.21,
+          610.0
+        ]
+      ],
+      "area_fraction": 0.3287,
+      "convex": true,
+      "latency_ms": 1436.45,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0180.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.666,
+      "line_segments": 224,
+      "line_pixel_fraction": 0.05788,
+      "edge_support": 0.6667,
+      "centerline_alignment": 0.7,
+      "containment": 0.3276,
+      "candidate_count": 61,
+      "corners_px": [
+        [
+          498.18,
+          97.0
+        ],
+        [
+          766.45,
+          97.0
+        ],
+        [
+          1152.51,
+          609.0
+        ],
+        [
+          139.9,
+          609.0
+        ]
+      ],
+      "area_fraction": 0.3558,
+      "convex": true,
+      "latency_ms": 959.92,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0195.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8592,
+      "line_segments": 197,
+      "line_pixel_fraction": 0.05615,
+      "edge_support": 0.947,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2563,
+      "candidate_count": 41,
+      "corners_px": [
+        [
+          442.19,
+          177.0
+        ],
+        [
+          825.01,
+          177.0
+        ],
+        [
+          1148.61,
+          607.0
+        ],
+        [
+          140.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3245,
+      "convex": true,
+      "latency_ms": 1735.04,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0210.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8769,
+      "line_segments": 231,
+      "line_pixel_fraction": 0.05706,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9333,
+      "containment": 0.2596,
+      "candidate_count": 41,
+      "corners_px": [
+        [
+          443.46,
+          175.19
+        ],
+        [
+          830.22,
+          181.57
+        ],
+        [
+          1151.02,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3247,
+      "convex": true,
+      "latency_ms": 827.13,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo1_f0225.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8857,
+      "line_segments": 213,
+      "line_pixel_fraction": 0.05587,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9333,
+      "containment": 0.2693,
+      "candidate_count": 44,
+      "corners_px": [
+        [
+          441.79,
+          178.0
+        ],
+        [
+          827.77,
+          178.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3248,
+      "convex": true,
+      "latency_ms": 1337.56,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo2_f0000.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8985,
+      "line_segments": 194,
+      "line_pixel_fraction": 0.05666,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3126,
+      "candidate_count": 58,
+      "corners_px": [
+        [
+          376.19,
+          170.0
+        ],
+        [
+          764.77,
+          170.0
+        ],
+        [
+          1094.26,
+          607.0
+        ],
+        [
+          69.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.375,
+      "convex": true,
+      "latency_ms": 1417.89,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0015.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9007,
+      "line_segments": 182,
+      "line_pixel_fraction": 0.0553,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3309,
+      "candidate_count": 47,
+      "corners_px": [
+        [
+          374.2,
+          170.0
+        ],
+        [
+          766.77,
+          170.0
+        ],
+        [
+          1096.26,
+          607.0
+        ],
+        [
+          68.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3768,
+      "convex": true,
+      "latency_ms": 836.05,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0030.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9089,
+      "line_segments": 169,
+      "line_pixel_fraction": 0.05301,
+      "edge_support": 0.9773,
+      "centerline_alignment": 1.0,
+      "containment": 0.2886,
+      "candidate_count": 46,
+      "corners_px": [
+        [
+          375.2,
+          170.0
+        ],
+        [
+          765.77,
+          170.0
+        ],
+        [
+          1095.51,
+          607.0
+        ],
+        [
+          69.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3758,
+      "convex": true,
+      "latency_ms": 885.47,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0045.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8979,
+      "line_segments": 184,
+      "line_pixel_fraction": 0.05404,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3076,
+      "candidate_count": 46,
+      "corners_px": [
+        [
+          376.19,
+          170.0
+        ],
+        [
+          766.76,
+          170.0
+        ],
+        [
+          1095.5,
+          607.0
+        ],
+        [
+          69.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3758,
+      "convex": true,
+      "latency_ms": 804.34,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0060.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8965,
+      "line_segments": 181,
+      "line_pixel_fraction": 0.05429,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3119,
+      "candidate_count": 48,
+      "corners_px": [
+        [
+          376.2,
+          170.0
+        ],
+        [
+          761.91,
+          170.0
+        ],
+        [
+          1102.34,
+          607.0
+        ],
+        [
+          70.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3761,
+      "convex": true,
+      "latency_ms": 550.22,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0075.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8969,
+      "line_segments": 178,
+      "line_pixel_fraction": 0.05449,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2993,
+      "candidate_count": 45,
+      "corners_px": [
+        [
+          375.2,
+          170.0
+        ],
+        [
+          764.77,
+          170.0
+        ],
+        [
+          1094.51,
+          607.0
+        ],
+        [
+          69.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3753,
+      "convex": true,
+      "latency_ms": 961.65,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0090.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8961,
+      "line_segments": 173,
+      "line_pixel_fraction": 0.05343,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2926,
+      "candidate_count": 51,
+      "corners_px": [
+        [
+          375.2,
+          170.0
+        ],
+        [
+          765.76,
+          170.0
+        ],
+        [
+          1094.5,
+          607.0
+        ],
+        [
+          69.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3756,
+      "convex": true,
+      "latency_ms": 1246.81,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0105.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8948,
+      "line_segments": 179,
+      "line_pixel_fraction": 0.05426,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2979,
+      "candidate_count": 53,
+      "corners_px": [
+        [
+          376.2,
+          170.0
+        ],
+        [
+          765.76,
+          170.0
+        ],
+        [
+          1094.5,
+          607.0
+        ],
+        [
+          70.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.375,
+      "convex": true,
+      "latency_ms": 634.9,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0120.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8966,
+      "line_segments": 199,
+      "line_pixel_fraction": 0.05422,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3127,
+      "candidate_count": 51,
+      "corners_px": [
+        [
+          374.2,
+          170.0
+        ],
+        [
+          766.77,
+          170.0
+        ],
+        [
+          1096.01,
+          607.0
+        ],
+        [
+          68.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3768,
+      "convex": true,
+      "latency_ms": 931.77,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0135.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8962,
+      "line_segments": 193,
+      "line_pixel_fraction": 0.05417,
+      "edge_support": 0.9773,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2938,
+      "candidate_count": 47,
+      "corners_px": [
+        [
+          376.19,
+          170.0
+        ],
+        [
+          765.77,
+          170.0
+        ],
+        [
+          1095.51,
+          607.0
+        ],
+        [
+          69.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3756,
+      "convex": true,
+      "latency_ms": 676.44,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo2_f0150.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9,
+      "line_segments": 185,
+      "line_pixel_fraction": 0.05388,
+      "edge_support": 0.9848,
+      "centerline_alignment": 0.9667,
+      "containment": 0.3093,
+      "candidate_count": 50,
+      "corners_px": [
+        [
+          375.19,
+          170.0
+        ],
+        [
+          766.77,
+          170.0
+        ],
+        [
+          1096.01,
+          607.0
+        ],
+        [
+          68.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3765,
+      "convex": true,
+      "latency_ms": 615.23,
+      "image_shape": [
+        720,
+        1144
+      ]
+    },
+    {
+      "image": "demo_f0000.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8967,
+      "line_segments": 206,
+      "line_pixel_fraction": 0.05623,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2657,
+      "candidate_count": 30,
+      "corners_px": [
+        [
+          443.19,
+          177.0
+        ],
+        [
+          825.01,
+          177.0
+        ],
+        [
+          1149.01,
+          607.0
+        ],
+        [
+          141.32,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3242,
+      "convex": true,
+      "latency_ms": 710.24,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0015.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8942,
+      "line_segments": 215,
+      "line_pixel_fraction": 0.05631,
+      "edge_support": 0.9848,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2613,
+      "candidate_count": 40,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          825.02,
+          177.0
+        ],
+        [
+          1150.02,
+          607.0
+        ],
+        [
+          141.31,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3245,
+      "convex": true,
+      "latency_ms": 940.54,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0030.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8927,
+      "line_segments": 209,
+      "line_pixel_fraction": 0.05558,
+      "edge_support": 0.9697,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2802,
+      "candidate_count": 42,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          827.02,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          141.31,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3252,
+      "convex": true,
+      "latency_ms": 1027.73,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0045.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.881,
+      "line_segments": 196,
+      "line_pixel_fraction": 0.05524,
+      "edge_support": 0.9318,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2614,
+      "candidate_count": 30,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1150.26,
+          606.0
+        ],
+        [
+          142.01,
+          606.0
+        ]
+      ],
+      "area_fraction": 0.3241,
+      "convex": true,
+      "latency_ms": 1341.56,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0060.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8857,
+      "line_segments": 193,
+      "line_pixel_fraction": 0.05618,
+      "edge_support": 0.9545,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2537,
+      "candidate_count": 37,
+      "corners_px": [
+        [
+          444.9,
+          177.0
+        ],
+        [
+          827.02,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          143.65,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3242,
+      "convex": true,
+      "latency_ms": 1250.76,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0075.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.894,
+      "line_segments": 211,
+      "line_pixel_fraction": 0.05649,
+      "edge_support": 0.9621,
+      "centerline_alignment": 0.9667,
+      "containment": 0.307,
+      "candidate_count": 64,
+      "corners_px": [
+        [
+          442.53,
+          177.0
+        ],
+        [
+          822.7,
+          177.0
+        ],
+        [
+          1158.34,
+          607.0
+        ],
+        [
+          140.33,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3262,
+      "convex": true,
+      "latency_ms": 1392.7,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0090.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9,
+      "line_segments": 214,
+      "line_pixel_fraction": 0.05577,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2779,
+      "candidate_count": 37,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3251,
+      "convex": true,
+      "latency_ms": 994.71,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0105.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9125,
+      "line_segments": 176,
+      "line_pixel_fraction": 0.05376,
+      "edge_support": 1.0,
+      "centerline_alignment": 1.0,
+      "containment": 0.2707,
+      "candidate_count": 39,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          827.27,
+          177.0
+        ],
+        [
+          1152.02,
+          607.0
+        ],
+        [
+          142.59,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3252,
+      "convex": true,
+      "latency_ms": 749.58,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0120.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8998,
+      "line_segments": 196,
+      "line_pixel_fraction": 0.05492,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2763,
+      "candidate_count": 47,
+      "corners_px": [
+        [
+          443.9,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          142.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3246,
+      "convex": true,
+      "latency_ms": 882.89,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0135.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8979,
+      "line_segments": 199,
+      "line_pixel_fraction": 0.05503,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2757,
+      "candidate_count": 31,
+      "corners_px": [
+        [
+          444.39,
+          177.0
+        ],
+        [
+          827.02,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          142.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3246,
+      "convex": true,
+      "latency_ms": 813.38,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0150.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8996,
+      "line_segments": 208,
+      "line_pixel_fraction": 0.05506,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2742,
+      "candidate_count": 42,
+      "corners_px": [
+        [
+          443.4,
+          177.0
+        ],
+        [
+          826.02,
+          177.0
+        ],
+        [
+          1150.26,
+          607.0
+        ],
+        [
+          142.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3244,
+      "convex": true,
+      "latency_ms": 715.84,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0165.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9096,
+      "line_segments": 175,
+      "line_pixel_fraction": 0.05382,
+      "edge_support": 0.9848,
+      "centerline_alignment": 1.0,
+      "containment": 0.2779,
+      "candidate_count": 35,
+      "corners_px": [
+        [
+          444.39,
+          177.0
+        ],
+        [
+          822.7,
+          177.0
+        ],
+        [
+          1158.34,
+          607.0
+        ],
+        [
+          142.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3252,
+      "convex": true,
+      "latency_ms": 637.49,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0180.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8989,
+      "line_segments": 192,
+      "line_pixel_fraction": 0.05526,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2686,
+      "candidate_count": 43,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          825.02,
+          177.0
+        ],
+        [
+          1149.26,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3242,
+      "convex": true,
+      "latency_ms": 861.58,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0195.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8982,
+      "line_segments": 188,
+      "line_pixel_fraction": 0.05505,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2787,
+      "candidate_count": 54,
+      "corners_px": [
+        [
+          443.4,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          142.6,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3247,
+      "convex": true,
+      "latency_ms": 1193.89,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0210.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8977,
+      "line_segments": 202,
+      "line_pixel_fraction": 0.05462,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2741,
+      "candidate_count": 44,
+      "corners_px": [
+        [
+          442.4,
+          177.0
+        ],
+        [
+          826.02,
+          177.0
+        ],
+        [
+          1150.26,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3249,
+      "convex": true,
+      "latency_ms": 691.22,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0225.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9009,
+      "line_segments": 205,
+      "line_pixel_fraction": 0.05498,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.285,
+      "candidate_count": 35,
+      "corners_px": [
+        [
+          442.4,
+          177.0
+        ],
+        [
+          826.01,
+          177.0
+        ],
+        [
+          1150.01,
+          607.0
+        ],
+        [
+          141.3,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3248,
+      "convex": true,
+      "latency_ms": 920.15,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0240.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8999,
+      "line_segments": 201,
+      "line_pixel_fraction": 0.05477,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2769,
+      "candidate_count": 41,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          826.01,
+          177.0
+        ],
+        [
+          1150.01,
+          607.0
+        ],
+        [
+          141.31,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3247,
+      "convex": true,
+      "latency_ms": 683.88,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0255.jpg",
+      "ok": true,
+      "found": false,
+      "method": "no-valid-court",
+      "score": 0.0,
+      "line_segments": 174,
+      "line_pixel_fraction": 0.05392,
+      "edge_support": 0.0,
+      "centerline_alignment": 0.0,
+      "containment": 0.0,
+      "candidate_count": 33,
+      "corners_px": null,
+      "area_fraction": 0.0,
+      "convex": false,
+      "latency_ms": 1158.17,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0270.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9004,
+      "line_segments": 186,
+      "line_pixel_fraction": 0.05451,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2811,
+      "candidate_count": 35,
+      "corners_px": [
+        [
+          442.6,
+          177.0
+        ],
+        [
+          827.02,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          141.31,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3253,
+      "convex": true,
+      "latency_ms": 1390.22,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0285.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8965,
+      "line_segments": 180,
+      "line_pixel_fraction": 0.05387,
+      "edge_support": 0.9848,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2806,
+      "candidate_count": 38,
+      "corners_px": [
+        [
+          443.9,
+          177.0
+        ],
+        [
+          822.56,
+          177.0
+        ],
+        [
+          1158.12,
+          607.0
+        ],
+        [
+          142.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3252,
+      "convex": true,
+      "latency_ms": 813.72,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0300.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8941,
+      "line_segments": 197,
+      "line_pixel_fraction": 0.05403,
+      "edge_support": 0.9848,
+      "centerline_alignment": 0.9667,
+      "containment": 0.26,
+      "candidate_count": 34,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          825.01,
+          177.0
+        ],
+        [
+          1149.01,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3242,
+      "convex": true,
+      "latency_ms": 697.82,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0315.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8954,
+      "line_segments": 181,
+      "line_pixel_fraction": 0.05373,
+      "edge_support": 0.9848,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2714,
+      "candidate_count": 26,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          827.02,
+          177.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3252,
+      "convex": true,
+      "latency_ms": 1232.65,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0330.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.7096,
+      "line_segments": 193,
+      "line_pixel_fraction": 0.0535,
+      "edge_support": 0.7121,
+      "centerline_alignment": 0.8,
+      "containment": 0.2634,
+      "candidate_count": 37,
+      "corners_px": [
+        [
+          489.04,
+          114.0
+        ],
+        [
+          779.51,
+          114.0
+        ],
+        [
+          1151.26,
+          607.0
+        ],
+        [
+          143.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3472,
+      "convex": true,
+      "latency_ms": 1775.06,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0345.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8964,
+      "line_segments": 200,
+      "line_pixel_fraction": 0.05393,
+      "edge_support": 0.9924,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2634,
+      "candidate_count": 40,
+      "corners_px": [
+        [
+          444.9,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          143.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3242,
+      "convex": true,
+      "latency_ms": 1387.15,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0360.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.8984,
+      "line_segments": 196,
+      "line_pixel_fraction": 0.05516,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2648,
+      "candidate_count": 35,
+      "corners_px": [
+        [
+          442.9,
+          177.0
+        ],
+        [
+          826.01,
+          177.0
+        ],
+        [
+          1149.26,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.3245,
+      "convex": true,
+      "latency_ms": 1666.76,
+      "image_shape": [
+        720,
+        1280
+      ]
+    },
+    {
+      "image": "demo_f0375.jpg",
+      "ok": true,
+      "found": true,
+      "method": "line-family",
+      "score": 0.9012,
+      "line_segments": 209,
+      "line_pixel_fraction": 0.05462,
+      "edge_support": 1.0,
+      "centerline_alignment": 0.9667,
+      "containment": 0.2882,
+      "candidate_count": 36,
+      "corners_px": [
+        [
+          443.39,
+          177.0
+        ],
+        [
+          827.01,
+          177.0
+        ],
+        [
+          1151.01,
+          607.0
+        ],
+        [
+          141.61,
+          607.0
+        ]
+      ],
+      "area_fraction": 0.325,
+      "convex": true,
+      "latency_ms": 1586.01,
+      "image_shape": [
+        720,
+        1280
+      ]
+    }
+  ]
+}

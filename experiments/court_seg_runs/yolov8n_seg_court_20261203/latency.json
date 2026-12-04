@@ -1,0 +1,141 @@
+{
+  "model": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\experiments\\court_seg_runs\\yolov8n_seg_court_20261203\\weights\\best.pt",
+  "note": "latency only; accuracy must be measured on the labelled test split",
+  "results": [
+    {
+      "imgsz": 480,
+      "device": "cpu",
+      "frames": 8,
+      "repeats": 3,
+      "median_ms": 182.22,
+      "mean_ms": 189.18,
+      "p95_ms": 226.57,
+      "max_fps_single_camera": 5.49,
+      "reliable_first_pass": 0,
+      "per_image": [
+        {
+          "detections": 2,
+          "reliable": false
+        },
+        {
+          "detections": 2,
+          "reliable": false
+        },
+        {
+          "detections": 3,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        },
+        {
+          "detections": 3,
+          "reliable": false
+        },
+        {
+          "detections": 3,
+          "reliable": false
+        },
+        {
+          "detections": 3,
+          "reliable": false
+        },
+        {
+          "detections": 2,
+          "reliable": false
+        }
+      ]
+    },
+    {
+      "imgsz": 640,
+      "device": "cpu",
+      "frames": 8,
+      "repeats": 3,
+      "median_ms": 235.55,
+      "mean_ms": 238.72,
+      "p95_ms": 264.75,
+      "max_fps_single_camera": 4.25,
+      "reliable_first_pass": 0,
+      "per_image": [
+        {
+          "detections": 2,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        },
+        {
+          "detections": 5,
+          "reliable": false
+        },
+        {
+          "detections": 5,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        },
+        {
+          "detections": 4,
+          "reliable": false
+        }
+      ]
+    },
+    {
+      "imgsz": 960,
+      "device": "cpu",
+      "frames": 8,
+      "repeats": 3,
+      "median_ms": 503.19,
+      "mean_ms": 512.92,
+      "p95_ms": 612.95,
+      "max_fps_single_camera": 1.99,
+      "reliable_first_pass": 0,
+      "per_image": [
+        {
+          "detections": 6,
+          "reliable": false
+        },
+        {
+          "detections": 8,
+          "reliable": false
+        },
+        {
+          "detections": 7,
+          "reliable": false
+        },
+        {
+          "detections": 7,
+          "reliable": false
+        },
+        {
+          "detections": 8,
+          "reliable": false
+        },
+        {
+          "detections": 8,
+          "reliable": false
+        },
+        {
+          "detections": 6,
+          "reliable": false
+        },
+        {
+          "detections": 6,
+          "reliable": false
+        }
+      ]
+    }
+  ]
+}

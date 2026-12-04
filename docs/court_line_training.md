@@ -1,8 +1,18 @@
 # Training the court-line segmentation model
 
-Canonical path: `notebooks/court_line_segmentation_colab.ipynb` (Google Colab,
-GPU runtime). It is self-contained and refuses to train when the dataset is
-empty, invalid, or missing a class.
+> Start with the end-to-end guide: [`court_line_pipeline.md`](court_line_pipeline.md).
+
+Two notebooks exist:
+
+* `notebooks/court_line_segmentation_colab.ipynb` — original YOLOv8n workflow.
+* `notebooks/court_line_segmentation_yolo11m_colab.ipynb` — **current
+  recommended path** (YOLO11-seg, generated from
+  `tools/build_colab_notebook.py`, configuration in
+  `config/court_lines_training.yaml`). It trains `yolo11s-seg.pt` as a quick
+  baseline and `yolo11m-seg.pt` as the production *candidate*.
+
+Both are Google Colab GPU notebooks. They are self-contained and refuse to train
+when the dataset is empty, invalid, or missing a class.
 
 This project does **not** ship a trained court-line model. Everything below
 becomes applicable only after real annotations exist (see
@@ -42,6 +52,27 @@ Parameter choice implemented in the notebook:
 The notebook uses 100 epochs with `patience=30`, `mosaic=0.5`, no vertical flip
 and no mixup. With fewer than ~100 reviewed images, reduce epochs and rely on
 early stopping; do not expect a production model.
+
+### Current YOLO11 notebook (recommended)
+
+`notebooks/court_line_segmentation_yolo11m_colab.ipynb` uses the fixed
+hyperparameters from `config/court_lines_training.yaml`:
+
+`imgsz=960`, `epochs=120`, `patience=30`, `optimizer=AdamW`, `lr0=0.001`,
+`cos_lr=true`, `mosaic=0.2`, `close_mosaic=15`, `mask_ratio=2`,
+`overlap_mask=true`, `fliplr=0.5`, `flipud=0.0`, `mixup=0.0`,
+`copy_paste=0.0`, `seed=42`.
+
+It also chooses the batch size from measured GPU memory, runs a real short
+one-epoch smoke test (catches CUDA/AMP/mask errors and measures step time and
+peak memory) before full training, resumes from `weights/last.pt` if a run was
+interrupted, writes validation previews for every test image, and copies the
+checkpoint plus `training_provenance.json` to Drive. Cross-variant weights are
+not transferable: `yolo11m-seg.pt` trains from its own COCO checkpoint, not from
+the `yolo11s` run.
+
+Do not claim training or metrics unless the notebook actually completed on real
+reviewed annotations.
 
 ## Local training (alternative)
 

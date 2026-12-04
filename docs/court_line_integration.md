@@ -1,5 +1,7 @@
 # Court-line segmentation integration
 
+> Start with the end-to-end guide: [`court_line_pipeline.md`](court_line_pipeline.md).
+
 The segmentation model is an **optional calibration source**, not a replacement
 for the ball model or the IN/OUT logic. When enabled and a camera has no saved
 calibration, the pipeline runs the court-line segmenter until it has enough
@@ -24,11 +26,31 @@ frame ─► CourtLineSegmenter ─► masks (5 classes)
 
 ## Enabling it
 
-1. Train and export `court_lines_best.pt` (see
-   [`court_line_training.md`](court_line_training.md)).
-2. Copy it to `models/court_lines_best.pt`.
-3. In `config/settings.yaml` set `court_segmentation.enabled: true`.
-4. Leave the camera `calibration` values as `null` so the segmenter is allowed
+1. Train and evaluate a candidate (see
+   [`court_line_training.md`](court_line_training.md) and
+   [`court_line_evaluation.md`](court_line_evaluation.md)).
+2. Package it with the promotion gate, which copies the checkpoint to a separate
+   experiment folder and refuses to create the candidate unless both the model
+   evaluation and geometry benchmark pass:
+
+   ```bash
+   python tools/promote_court_line_model.py \
+       --checkpoint runs/segment/court_lines/weights/best.pt \
+       --eval-report output/court_lines_eval/model_eval_report.json \
+       --geometry-report output/court_lines_geometry_benchmark/geometry_benchmark.json \
+       --dataset-manifest data/court_lines/raw/dataset_manifest.json \
+       --config config/court_lines_training.yaml \
+       --name yolo11m_seg_v1
+   ```
+
+   The tool writes `provenance.json`, `PROMOTION.md` and checksums under
+   `models/experiments/court_lines/<name>/candidate/`. It never edits
+   `config/settings.yaml`, never touches the ball detector, and does not enable
+   production.
+3. After **separate explicit approval**, copy the approved candidate to
+   `models/court_lines_best.pt`.
+4. In `config/settings.yaml` set `court_segmentation.enabled: true`.
+5. Leave the camera `calibration` values as `null` so the segmenter is allowed
    to run. A camera with a saved calibration JSON never runs segmentation.
 
 ```yaml
@@ -140,13 +162,29 @@ Offline checks:
 python tools/predict_court_lines.py --model models/court_lines_best.pt \
   --source path/to/frames --out output/court_lines --limit 20
 
+python tools/evaluate_court_line_model.py \
+  --model models/court_lines_best.pt \
+  --data data/court_lines/split/dataset.yaml --split test \
+  --out output/court_lines_eval
+
+python tools/benchmark_court_geometry_pipeline.py \
+  --model models/court_lines_best.pt \
+  --data data/court_lines/split/dataset.yaml \
+  --raw data/court_lines/raw \
+  --out output/court_lines_geometry_benchmark
+
 python tools/benchmark_court_segmentation.py --model models/court_lines_best.pt \
   --images path/to/frames --imgsz 480 640 960 --out output/court_seg_bench.json
 ```
 
-The benchmark reports latency only. Accuracy (per-class mask mAP, false
-detections, missed lines) must come from the labelled test split in the Colab
-notebook; neither tool substitutes for that.
+`evaluate_court_line_model.py` reports per-class mask P/R/mAP50/mAP50-95,
+confusion matrix, failed predictions, thin-line recall buckets, latency, GPU peak
+memory and an overlay for every test image.
+`benchmark_court_geometry_pipeline.py` measures corner error, corner jitter,
+line-to-paint alignment, kitchen/centre consistency, internal error, failure rate
+and latency for segmentation **and** the classical fallback on the same images.
+`benchmark_court_segmentation.py` reports latency only. None of these substitutes
+for the held-out evaluation and geometry benchmark together.
 
 ## Troubleshooting
 

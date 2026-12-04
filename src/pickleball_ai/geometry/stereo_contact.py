@@ -22,6 +22,7 @@ import numpy as np
 
 from ..calibration.court_calibration import CourtCalibration
 from ..datatypes import ContactEstimate, TrackSample
+from .monocular_contact import monocular_contact
 
 GRAVITY_FT_S2 = 32.174
 
@@ -172,16 +173,46 @@ def binocular_contact(
     if split <= 0 or split >= len(cloud) - 1:
         return None
     hint = float(t[split])
-    pre_time = _solve_height_time(t[: split + 1], cloud[: split + 1, 2], radius, hint)
-    post_time = _solve_height_time(t[split:], cloud[split:, 2], radius, hint)
-    candidates = [value for value in (pre_time, post_time) if value is not None]
-    if not candidates:
-        return None
+    # The per-view hinge fit is a sharper contact-time estimate than the roots
+    # of the triangulated height model: it uses the image-space velocity
+    # reversal directly and is not biased by the blurred contact frames.  Use
+    # it when both views provide one; otherwise keep the height-root model.
+    hinge_times: list[float] = []
+    for samples, calibration in (
+        (samples_a, calibration_a),
+        (samples_b, calibration_b),
+    ):
+        fit = monocular_contact(
+            samples, calibration, ball_radius_ft=radius, contact_hint_time=hint
+        )
+        if fit is not None:
+            hinge_times.append(float(fit.contact_time))
     span = float(t[-1] - t[0])
-    if any(abs(value - hint) > max(0.25, 2.0 * span) for value in candidates):
-        return None
-    contact_time = float(np.mean(candidates))
-    time_sigma = 0.5 * abs(pre_time - post_time) if len(candidates) == 2 else 0.02
+    contact_time: Optional[float] = None
+    time_sigma = 0.0
+    timing_note = ""
+    if hinge_times:
+        estimate = float(np.mean(hinge_times))
+        margin = max(0.10, 0.5 * span)
+        if t[0] - margin <= estimate <= t[-1] + margin:
+            contact_time = estimate
+            time_sigma = (
+                0.5 * abs(hinge_times[0] - hinge_times[1])
+                if len(hinge_times) == 2
+                else 0.005
+            )
+            timing_note = f"hinge contact time from {len(hinge_times)} view(s)"
+    if contact_time is None:
+        pre_time = _solve_height_time(t[: split + 1], cloud[: split + 1, 2], radius, hint)
+        post_time = _solve_height_time(t[split:], cloud[split:, 2], radius, hint)
+        candidates = [value for value in (pre_time, post_time) if value is not None]
+        if not candidates:
+            return None
+        if any(abs(value - hint) > max(0.25, 2.0 * span) for value in candidates):
+            return None
+        contact_time = float(np.mean(candidates))
+        time_sigma = 0.5 * abs(pre_time - post_time) if len(candidates) == 2 else 0.02
+        timing_note = "height-root contact time"
 
     # Horizontal motion is constant velocity; a linear fit is the physical model.
     vx, x0 = np.polyfit(t, cloud[:, 0], 1)
@@ -225,6 +256,7 @@ def binocular_contact(
         f"binocular triangulation of {len(points)} frames",
         f"stereo reprojection rms {rms_reproj:.2f} px",
         f"ballistic contact at z={radius:.3f} ft",
+        timing_note,
     )
     return StereoFit(
         contact=ContactEstimate(

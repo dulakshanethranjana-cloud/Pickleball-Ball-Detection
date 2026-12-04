@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-12-03T11:38:49+00:00",
+  "device_requested": "auto",
+  "device_resolved": "cpu",
+  "torch": "2.10.0+cpu",
+  "epochs": 12,
+  "imgsz": 384,
+  "batch": 8,
+  "weights_init": "yolov8n-seg.pt",
+  "data_yaml": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\seg_20261203\\data.yaml",
+  "train_seconds": 1066.1,
+  "metrics": {
+    "metrics/precision(B)": 0.6887225532227522,
+    "metrics/recall(B)": 0.6931025026022389,
+    "metrics/mAP50(B)": 0.732476862909975,
+    "metrics/mAP50-95(B)": 0.5630863714004211,
+    "metrics/precision(M)": 0.6478846840674032,
+    "metrics/recall(M)": 0.6539732323877858,
+    "metrics/mAP50(M)": 0.6585679023394104,
+    "metrics/mAP50-95(M)": 0.2856278204381113,
+    "fitness": 0.8487141918385324
+  },
+  "per_class": {
+    "baseline": {
+      "precision": 0.8052731855378008,
+      "recall": 0.6266431637064359,
+      "map50": 0.7402642384885316,
+      "map50_95": 0.4876025489686393,
+      "mask_map50": 0.6350669092344003,
+      "mask_map50_95": 0.30324472208928543
+    },
+    "sideline": {
+      "precision": 0.9120327034670215,
+      "recall": 1.0,
+      "map50": 0.9903020391979155,
+      "map50_95": 0.8956569220392977,
+      "mask_map50": 0.9522848862287081,
+      "mask_map50_95": 0.3817301679762037
+    },
+    "kitchen_line": {
+      "precision": 0.5838348620802062,
+      "recall": 0.7701149425287356,
+      "map50": 0.7836468063442861,
+      "map50_95": 0.5314690374905081,
+      "mask_map50": 0.6748372454508959,
+      "mask_map50_95": 0.31293815196847985
+    },
+    "centerline": {
+      "precision": 0.7250887293496407,
+      "recall": 0.8297872340425532,
+      "map50": 0.8483170158572828,
+      "map50_95": 0.6952493088572477,
+      "mask_map50": 0.7670846419273705,
+      "mask_map50_95": 0.3283156511332887
+    },
+    "other_court_line": {
+      "precision": 0.41738328567909205,
+      "recall": 0.23896717273346968,
+      "map50": 0.29985421466185913,
+      "map50_95": 0.20545403964641257,
+      "mask_map50": 0.26356582885567714,
+      "mask_map50_95": 0.10191040902329893
+    }
+  },
+  "note": "Validation set = held-out synthetic + held-out broadcast pseudo-labels. Not real-world accuracy."
+}

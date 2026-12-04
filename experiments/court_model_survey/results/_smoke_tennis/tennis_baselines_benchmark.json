@@ -1,0 +1,1801 @@
+{
+  "tool": "out-of-domain tennis baselines",
+  "note": "Tennis models evaluated on pickleball images. Predictions are NOT pickleball accuracy; the pickleball layout is a geometry probe fitted inside the detected tennis outer rectangle.",
+  "weights": {
+    "tennis_court_detector": {
+      "path": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\experiments\\court_model_survey\\weights\\tennis_court_detector_original.pth",
+      "architecture": "BallTrackerNet, 15 output channels, 14 keypoints",
+      "license": "none found upstream (yastrebksv/TennisCourtDetector); research-only"
+    },
+    "tennis_resnet50": {
+      "path": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\experiments\\court_model_survey\\weights\\tennis_keypoints_model.pth",
+      "architecture": "torchvision ResNet-50, fc 2048->28 (14 keypoints)",
+      "license": "none found upstream (abdullahtarek/tennis_analysis); mirror claims MIT; research-only"
+    }
+  },
+  "settings": {
+    "kp_conf": 0.1,
+    "strict_conf": 0.5,
+    "device": "cpu"
+  },
+  "images_dir": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\raw\\images",
+  "summary": {
+    "tennis_court_detector": {
+      "model_load_ms": 237.95,
+      "timing": {
+        "n": 6,
+        "mean_ms": 1624.14,
+        "p50_ms": 1623.22,
+        "p95_ms": 1723.98,
+        "min_ms": 1511.73,
+        "max_ms": 1732.92
+      },
+      "total": 6,
+      "homography_computed": 0,
+      "reliable_geometry": 0,
+      "reliable_rate": 0.0,
+      "tennis_reprojection_median_px": {
+        "n": 0,
+        "p50": null,
+        "p90": null
+      },
+      "reasons": {
+        "fewer_than_8_confident_keypoints": 6,
+        "too_few_keypoints_for_homography": 6
+      }
+    },
+    "tennis_resnet50": {
+      "model_load_ms": 5089.22,
+      "timing": {
+        "n": 6,
+        "mean_ms": 133.36,
+        "p50_ms": 116.26,
+        "p95_ms": 193.31,
+        "min_ms": 112.24,
+        "max_ms": 215.57
+      },
+      "total": 6,
+      "homography_computed": 6,
+      "reliable_geometry": 1,
+      "reliable_rate": 0.1667,
+      "tennis_reprojection_median_px": {
+        "n": 6,
+        "p50": 199.82,
+        "p90": 367.62
+      },
+      "reasons": {
+        "no_per_keypoint_confidence": 6,
+        "high_tennis_reprojection": 5,
+        "high_max_reprojection": 5
+      }
+    }
+  },
+  "records": [
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1732.92,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1353.0,
+              198.7
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.0907,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 0,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 215.57,
+          "keypoints_px": [
+            [
+              718.1,
+              238.2
+            ],
+            [
+              1151.7,
+              239.8
+            ],
+            [
+              471.8,
+              519.8
+            ],
+            [
+              1393.4,
+              532.7
+            ],
+            [
+              772.4,
+              237.9
+            ],
+            [
+              584.0,
+              521.1
+            ],
+            [
+              1096.2,
+              239.4
+            ],
+            [
+              1274.3,
+              530.9
+            ],
+            [
+              747.9,
+              273.0
+            ],
+            [
+              1117.8,
+              275.1
+            ],
+            [
+              664.0,
+              409.5
+            ],
+            [
+              1211.3,
+              416.1
+            ],
+            [
+              931.3,
+              274.0
+            ],
+            [
+              934.1,
+              412.5
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                718.7,
+                237.6
+              ],
+              [
+                1150.8,
+                239.7
+              ],
+              [
+                1393.7,
+                532.6
+              ],
+              [
+                470.7,
+                519.6
+              ]
+            ],
+            "area_fraction": 0.1177,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 1.16,
+              "hit_3px": 0.6054,
+              "hit_8px": 0.7554
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    470.73,
+                    519.62
+                  ],
+                  [
+                    1393.74,
+                    532.6
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    718.69,
+                    237.64
+                  ],
+                  [
+                    1150.85,
+                    239.67
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    470.73,
+                    519.62
+                  ],
+                  [
+                    718.69,
+                    237.64
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1393.74,
+                    532.6
+                  ],
+                  [
+                    1150.85,
+                    239.67
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    600.4,
+                    372.16
+                  ],
+                  [
+                    1265.75,
+                    378.25
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    670.04,
+                    292.96
+                  ],
+                  [
+                    1197.89,
+                    296.4
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    929.47,
+                    375.17
+                  ],
+                  [
+                    931.7,
+                    294.67
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": true,
+          "tennis_reprojection": {
+            "median_px": 2.04,
+            "max_px": 12.48,
+            "inliers": 10
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1697.17,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1539.0,
+              224.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.0984,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 0,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 126.53,
+          "keypoints_px": [
+            [
+              729.7,
+              367.0
+            ],
+            [
+              972.4,
+              366.5
+            ],
+            [
+              565.2,
+              550.2
+            ],
+            [
+              1301.3,
+              556.3
+            ],
+            [
+              757.8,
+              366.7
+            ],
+            [
+              659.4,
+              551.1
+            ],
+            [
+              940.1,
+              366.1
+            ],
+            [
+              1209.9,
+              555.5
+            ],
+            [
+              753.1,
+              374.9
+            ],
+            [
+              970.3,
+              373.8
+            ],
+            [
+              735.7,
+              445.0
+            ],
+            [
+              1118.5,
+              446.5
+            ],
+            [
+              858.7,
+              374.2
+            ],
+            [
+              926.9,
+              445.7
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence",
+            "high_tennis_reprojection",
+            "high_max_reprojection"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                794.8,
+                322.2
+              ],
+              [
+                1048.3,
+                322.9
+              ],
+              [
+                1302.2,
+                556.0
+              ],
+              [
+                566.6,
+                550.5
+              ]
+            ],
+            "area_fraction": 0.0413,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 0.95,
+              "hit_3px": 0.6214,
+              "hit_8px": 0.7625
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    566.61,
+                    550.48
+                  ],
+                  [
+                    1302.25,
+                    556.05
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    794.79,
+                    322.23
+                  ],
+                  [
+                    1048.27,
+                    322.87
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    566.61,
+                    550.48
+                  ],
+                  [
+                    794.79,
+                    322.23
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1302.25,
+                    556.05
+                  ],
+                  [
+                    1048.27,
+                    322.87
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    703.25,
+                    413.79
+                  ],
+                  [
+                    1149.51,
+                    415.82
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    760.11,
+                    356.92
+                  ],
+                  [
+                    1086.52,
+                    357.99
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    925.29,
+                    414.8
+                  ],
+                  [
+                    922.73,
+                    357.45
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": false,
+          "tennis_reprojection": {
+            "median_px": 282.38,
+            "max_px": 1036.75,
+            "inliers": 7
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1616.53,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1917.0,
+              1283.4
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.1042,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 1,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 114.09,
+          "keypoints_px": [
+            [
+              684.8,
+              298.6
+            ],
+            [
+              898.3,
+              297.8
+            ],
+            [
+              511.9,
+              428.4
+            ],
+            [
+              1215.3,
+              429.9
+            ],
+            [
+              709.8,
+              298.2
+            ],
+            [
+              602.5,
+              428.7
+            ],
+            [
+              870.6,
+              297.5
+            ],
+            [
+              1128.4,
+              429.7
+            ],
+            [
+              704.1,
+              299.3
+            ],
+            [
+              898.2,
+              297.9
+            ],
+            [
+              682.9,
+              342.9
+            ],
+            [
+              1040.4,
+              343.1
+            ],
+            [
+              799.1,
+              298.4
+            ],
+            [
+              862.1,
+              342.8
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence",
+            "high_tennis_reprojection",
+            "high_max_reprojection"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                744.4,
+                248.8
+              ],
+              [
+                975.0,
+                249.0
+              ],
+              [
+                1215.9,
+                429.7
+              ],
+              [
+                513.1,
+                428.6
+              ]
+            ],
+            "area_fraction": 0.034,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 0.0,
+              "hit_3px": 0.6446,
+              "hit_8px": 0.7982
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    513.07,
+                    428.6
+                  ],
+                  [
+                    1215.94,
+                    429.75
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    744.44,
+                    248.79
+                  ],
+                  [
+                    974.96,
+                    248.98
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    513.07,
+                    428.6
+                  ],
+                  [
+                    744.44,
+                    248.79
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1215.94,
+                    429.75
+                  ],
+                  [
+                    974.96,
+                    248.98
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    654.6,
+                    318.6
+                  ],
+                  [
+                    1068.41,
+                    319.08
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    710.85,
+                    274.89
+                  ],
+                  [
+                    1009.88,
+                    275.18
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    861.32,
+                    318.84
+                  ],
+                  [
+                    860.27,
+                    275.03
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": false,
+          "tennis_reprojection": {
+            "median_px": 372.63,
+            "max_px": 1334.05,
+            "inliers": 7
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1556.55,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1917.0,
+              1077.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.0951,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 0,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 113.29,
+          "keypoints_px": [
+            [
+              623.7,
+              268.1
+            ],
+            [
+              867.8,
+              266.4
+            ],
+            [
+              482.6,
+              492.6
+            ],
+            [
+              1201.9,
+              487.1
+            ],
+            [
+              652.3,
+              267.8
+            ],
+            [
+              576.4,
+              491.9
+            ],
+            [
+              835.5,
+              266.1
+            ],
+            [
+              1114.3,
+              488.0
+            ],
+            [
+              649.4,
+              286.9
+            ],
+            [
+              867.8,
+              284.2
+            ],
+            [
+              639.6,
+              384.6
+            ],
+            [
+              1020.4,
+              381.0
+            ],
+            [
+              755.8,
+              285.3
+            ],
+            [
+              832.5,
+              382.6
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence",
+            "high_tennis_reprojection",
+            "high_max_reprojection"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                686.9,
+                256.0
+              ],
+              [
+                944.5,
+                254.3
+              ],
+              [
+                1202.7,
+                486.9
+              ],
+              [
+                484.0,
+                492.9
+              ]
+            ],
+            "area_fraction": 0.0553,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 2.32,
+              "hit_3px": 0.5536,
+              "hit_8px": 0.7375
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    483.97,
+                    492.91
+                  ],
+                  [
+                    1202.74,
+                    486.9
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    686.93,
+                    256.01
+                  ],
+                  [
+                    944.47,
+                    254.27
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    483.97,
+                    492.91
+                  ],
+                  [
+                    686.93,
+                    256.01
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1202.74,
+                    486.9
+                  ],
+                  [
+                    944.47,
+                    254.27
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    603.96,
+                    352.86
+                  ],
+                  [
+                    1050.25,
+                    349.55
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    655.25,
+                    293.0
+                  ],
+                  [
+                    984.9,
+                    290.68
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    827.44,
+                    351.2
+                  ],
+                  [
+                    820.26,
+                    291.84
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": false,
+          "tennis_reprojection": {
+            "median_px": 117.27,
+            "max_px": 460.39,
+            "inliers": 7
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1511.73,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1917.0,
+              1077.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.1029,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 1,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 112.24,
+          "keypoints_px": [
+            [
+              675.6,
+              295.4
+            ],
+            [
+              925.7,
+              293.0
+            ],
+            [
+              586.1,
+              580.8
+            ],
+            [
+              1252.5,
+              573.1
+            ],
+            [
+              704.0,
+              294.9
+            ],
+            [
+              674.7,
+              579.8
+            ],
+            [
+              891.7,
+              292.8
+            ],
+            [
+              1172.8,
+              574.3
+            ],
+            [
+              706.8,
+              325.3
+            ],
+            [
+              927.1,
+              321.9
+            ],
+            [
+              718.4,
+              457.1
+            ],
+            [
+              1082.6,
+              451.8
+            ],
+            [
+              812.9,
+              323.4
+            ],
+            [
+              904.1,
+              454.3
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence",
+            "high_tennis_reprojection",
+            "high_max_reprojection"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                671.5,
+                295.3
+              ],
+              [
+                930.8,
+                291.9
+              ],
+              [
+                1254.6,
+                573.2
+              ],
+              [
+                588.6,
+                580.8
+              ]
+            ],
+            "area_fraction": 0.0635,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 6.68,
+              "hit_3px": 0.3607,
+              "hit_8px": 0.5554
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    588.56,
+                    580.82
+                  ],
+                  [
+                    1254.64,
+                    573.15
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    671.45,
+                    295.33
+                  ],
+                  [
+                    930.76,
+                    291.94
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    588.56,
+                    580.82
+                  ],
+                  [
+                    671.45,
+                    295.33
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1254.64,
+                    573.15
+                  ],
+                  [
+                    930.76,
+                    291.94
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    635.82,
+                    418.06
+                  ],
+                  [
+                    1069.81,
+                    412.67
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    657.54,
+                    343.25
+                  ],
+                  [
+                    985.02,
+                    339.06
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    852.55,
+                    415.37
+                  ],
+                  [
+                    821.13,
+                    341.16
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": false,
+          "tennis_reprojection": {
+            "median_px": 11.21,
+            "max_px": 78.5,
+            "inliers": 7
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "ok": true,
+      "models": {
+        "tennis_court_detector": {
+          "latency_ms": 1629.92,
+          "keypoints_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1917.0,
+              2552.9
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "confidence": [
+            0.0236,
+            0.0236,
+            0.0694,
+            0.0234,
+            0.0235,
+            0.0234,
+            0.0236,
+            0.0235,
+            0.0236,
+            0.0237,
+            0.0232,
+            0.0235,
+            0.0232,
+            0.0232
+          ],
+          "valid_keypoints": 0,
+          "strict_valid_keypoints": 0,
+          "reasons": [
+            "fewer_than_8_confident_keypoints",
+            "too_few_keypoints_for_homography"
+          ],
+          "geometry": null,
+          "reliable": false
+        },
+        "tennis_resnet50": {
+          "latency_ms": 118.43,
+          "keypoints_px": [
+            [
+              674.7,
+              596.1
+            ],
+            [
+              876.8,
+              594.5
+            ],
+            [
+              522.3,
+              846.2
+            ],
+            [
+              1178.6,
+              847.9
+            ],
+            [
+              698.4,
+              595.1
+            ],
+            [
+              607.4,
+              846.5
+            ],
+            [
+              850.8,
+              593.5
+            ],
+            [
+              1097.7,
+              847.6
+            ],
+            [
+              694.3,
+              598.8
+            ],
+            [
+              877.5,
+              595.8
+            ],
+            [
+              680.5,
+              684.5
+            ],
+            [
+              1015.1,
+              684.1
+            ],
+            [
+              783.8,
+              597.1
+            ],
+            [
+              848.5,
+              683.9
+            ]
+          ],
+          "confidence": null,
+          "valid_keypoints": 14,
+          "strict_valid_keypoints": null,
+          "reasons": [
+            "no_per_keypoint_confidence",
+            "high_tennis_reprojection",
+            "high_max_reprojection"
+          ],
+          "geometry": {
+            "outer_corners_px": [
+              [
+                736.7,
+                505.0
+              ],
+              [
+                953.4,
+                505.1
+              ],
+              [
+                1179.2,
+                847.5
+              ],
+              [
+                523.6,
+                846.6
+              ]
+            ],
+            "area_fraction": 0.0303,
+            "convex": true,
+            "corners_inside_frame": true,
+            "line_support": {
+              "samples": 560,
+              "median_px": 5.06,
+              "hit_3px": 0.4607,
+              "hit_8px": 0.5482
+            },
+            "projected_segments": [
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    523.63,
+                    846.62
+                  ],
+                  [
+                    1179.15,
+                    847.49
+                  ]
+                ]
+              },
+              {
+                "class_name": "baseline",
+                "image_px": [
+                  [
+                    736.65,
+                    505.04
+                  ],
+                  [
+                    953.36,
+                    505.12
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    523.63,
+                    846.62
+                  ],
+                  [
+                    736.65,
+                    505.04
+                  ]
+                ]
+              },
+              {
+                "class_name": "sideline",
+                "image_px": [
+                  [
+                    1179.15,
+                    847.49
+                  ],
+                  [
+                    953.36,
+                    505.12
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    653.56,
+                    638.29
+                  ],
+                  [
+                    1041.37,
+                    638.57
+                  ]
+                ]
+              },
+              {
+                "class_name": "kitchen_line",
+                "image_px": [
+                  [
+                    705.53,
+                    554.95
+                  ],
+                  [
+                    986.32,
+                    555.09
+                  ]
+                ]
+              },
+              {
+                "class_name": "centerline",
+                "image_px": [
+                  [
+                    847.36,
+                    638.43
+                  ],
+                  [
+                    845.87,
+                    555.02
+                  ]
+                ]
+              }
+            ]
+          },
+          "reliable": false,
+          "tennis_reprojection": {
+            "median_px": 362.61,
+            "max_px": 1306.16,
+            "inliers": 7
+          }
+        }
+      }
+    }
+  ]
+}

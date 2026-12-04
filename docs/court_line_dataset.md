@@ -1,8 +1,18 @@
 # Pickleball court-line dataset: research, acquisition and annotation
 
+> Start with the end-to-end guide: [`court_line_pipeline.md`](court_line_pipeline.md).
+
 Status: **no annotated five-class court-line dataset exists in this repository**.
 The tooling below is ready; training must not start until real annotations exist
 and validation passes (see [Validation](#validation)).
+
+Current inventory (2026-12-03): **57 unique free-licensed Wikimedia Commons
+photographs** ingested into `data/court_lines/raw/`, all **unlabelled and
+unreviewed**. 22 exact duplicates were rejected, 79 files were downloaded, the
+classical assistant produced proposals for 8 of the 57 images, and the classical
+court-presence check detects a court in the same 8 (49 unverified, not
+automatically unusable). Zero images have human-accepted five-class labels, so
+the usable annotated count is **0**.
 
 ## Classes
 
@@ -59,6 +69,46 @@ Practical consequence:
 * Base-image sets are therefore **not** counted as "annotated usable images" in
   this project. Without a human annotation pass the usable count is zero.
 
+## Automated acquisition (implemented 2026-12-03)
+
+The acquisition phase is scripted and records provenance for every file:
+
+```bash
+# 1. Catalogue public sources and their per-source licences.
+python tools/discover_court_line_datasets.py --out data/court_lines/catalog
+
+# 2. Download only free-licensed sources. Wikimedia files are checked one by
+#    one against their own Commons licence metadata; restricted/unknown sources
+#    still require ROBOFLOW_API_KEY / HF_TOKEN plus explicit permission.
+python tools/download_court_line_sources.py \
+    --source wikimedia-Category_Pickleball_courts \
+    --source wikimedia-Search_pickleball_court \
+    --max-images 40 --out data/court_lines/downloads
+
+# 3. Verify decodability/sharpness, quarantine bad files, remove exact and
+#    near duplicates, and write dataset_manifest.json + quality_report.md.
+python tools/ingest_court_line_images.py \
+    --downloads data/court_lines/downloads \
+    --raw data/court_lines/raw \
+    --quarantine data/court_lines/quarantine \
+    --min-side 320 --min-sharpness 8 --max-hash-distance 6
+```
+
+The ingest step never fabricates labels. Outputs:
+
+* `data/court_lines/catalog/dataset_sources.{json,md}` — every source, licence
+  status, task and verification note.
+* `data/court_lines/downloads/<source>/images/*` plus per-file `.json` sidecars
+  (author, licence, licence URL, source URL, SHA-256).
+* `data/court_lines/raw/images/*`, `dataset_manifest.json` (usable images only),
+  `rejected` entries (duplicates/quarantine), `quality_report.{json,md}` and
+  `attribution.csv`.
+* `data/court_lines/quarantine/` — copies, never deletions.
+
+Roboflow and gated Hugging Face downloads are implemented but blocked until
+`ROBOFLOW_API_KEY` / `HF_TOKEN` are set; unknown or restricted licences are
+catalogued, not downloaded.
+
 ## Acquisition workflow
 
 For the beginner-friendly Camera 1/2 workflow, including paired extraction,
@@ -97,18 +147,25 @@ summary below remains the reference for the underlying rules.
    ```
 
    It writes `labels_assisted/*.txt` and `previews/*.jpg`; every proposal is
-   marked `needs_review` in `assisted_manifest.json`. Review interactively with:
+   marked `needs_review` in `assisted_manifest.json`. Review with the local web
+   UI (accept / reject / skip / mark negative / change class / delete polygon),
+   or use the OpenCV reviewer:
 
    ```bash
-   python tools/review_court_line_labels.py --root data/court_lines/raw
+   python tools/court_line_review_web.py build --root data/court_lines/raw
+   python tools/court_line_review_web.py serve --root data/court_lines/raw --port 8765
+   # open http://127.0.0.1:8765/
+   python tools/court_line_review_web.py report --root data/court_lines/raw
    ```
 
-   It proposes classes 0–3 only. `other_court_line` has no safe geometric model
-   and must be added manually (see the real-camera workflow and
-   `tools/labelme_to_yolo_seg.py`). Copy a proposal to `labels/` only after
-   correcting orientation, occlusions, and missing/extra lines. A wrong quad
-   produces systematically wrong labels, and the tool cannot verify licence or
-   scene correctness.
+   The web UI writes accepted labels to `labels/`, records every decision in
+   `review_status_web.json` and `review_events.jsonl`, and keeps the flat
+   `review_status.json` format the OpenCV reviewer uses. Accepting with zero
+   remaining polygons records the image as a negative, not a positive label.
+   Proposals are never ground truth: correct orientation, occlusions, missing
+   and extra lines before accepting. It proposes classes 0–3 only.
+   `other_court_line` has no safe geometric model and must be added manually
+   (see the real-camera workflow and `tools/labelme_to_yolo_seg.py`).
 
 4. Annotate the rest manually in a polygon tool that can export YOLO-seg:
    Labelme (polygon + class names), CVAT, or Roboflow's polygon editor. One
@@ -133,19 +190,31 @@ summary below remains the reference for the underlying rules.
 
 ## Validation
 
+Two layers are available:
+
 ```bash
+# Structural YOLO-seg validation (per-line parsing, class ids, coordinates).
 python tools/prepare_court_line_dataset.py validate \
     --root data/court_lines/raw --report data/court_lines/validation.json
+
+# Training-quality gates: reviewed counts, per-class sufficiency, manifest
+# diversity, missing labels, and (with --split) leakage.
+python tools/validate_court_line_dataset.py \
+    --root data/court_lines/raw \
+    --split data/court_lines/split \
+    --min-images 300 --min-reviewed 300 --min-class-instances 25 \
+    --min-courts 3 --strict-courts
 ```
 
-The report contains actual image count, polygons per class, empty labels,
-missing/orphan labels, coordinate errors, and `missing_classes`. The command
-exits non-zero if there are errors. **Do not start training** when:
+The gate writes `validation_gates.json` and `validation_gates.md` and exits
+non-zero while any essential gate fails. **Do not start training** when:
 
-* there are no images or no polygons,
+* the gate reports fewer than the configured reviewed images or per-class
+  polygons,
 * any class has zero polygons (the five-class head cannot learn it),
-* there are unresolved label errors,
-* the images do not cover more than one court colour/view.
+* there are unresolved label errors or missing labels,
+* court IDs are unknown (unless you deliberately accept the warning),
+* split leakage is detected, or the held-out test split is empty.
 
 ## Leakage-safe split
 
@@ -176,9 +245,10 @@ than one split.
 
 ## How many images are usable?
 
-Report the numbers from `validation.json` and `split_report.json`, and state the
-date. This repository currently ships **no real annotated court-line images**;
-the count is 0 and therefore no five-class model was trained here. A practical
-starting target is several hundred reviewed images per broad condition set
-(venue + colour + view), but the honest rule is: train only on what has actually
+Report the numbers from `validation_gates.json`, `quality_report.json` and
+`split_report.json`, and state the date. As of 2026-12-03 this repository has
+**57 ingested free-licensed images and 0 human-reviewed five-class labels**;
+therefore no five-class model was trained here. A practical starting target is
+several hundred reviewed images per broad condition set (venue + colour + view),
+with 1k–2k preferred, but the honest rule is: train only on what has actually
 been annotated and validated.

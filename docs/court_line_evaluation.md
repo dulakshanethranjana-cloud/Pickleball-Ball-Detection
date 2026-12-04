@@ -1,5 +1,7 @@
 # Court-line segmentation evaluation
 
+> Start with the end-to-end guide: [`court_line_pipeline.md`](court_line_pipeline.md).
+
 ## Status: not run
 
 No court-line model exists in this repository and no frames were annotated, so
@@ -48,13 +50,43 @@ Minimum protocol:
 
    ```bash
    yolo segment val model=court_lines_best.pt \
-     data=condition_dataset.yaml split=test imgsz=640
+     data=condition_dataset.yaml split=test imgsz=960
    ```
 
 5. Report missed lines and false lines by inspecting predictions, not only
    aggregate mAP.
-6. Run `tools/benchmark_court_segmentation.py` on the same machine that will
-   run the cameras and record latency separately from accuracy.
+
+6. Run the held-out evaluation tool, which produces mask P/R/mAP50/mAP50-95 per
+   class, confusion matrix, latency, GPU peak memory, failed predictions,
+   thin-line recall buckets and an overlay for **every** test image:
+
+   ```bash
+   python tools/evaluate_court_line_model.py \
+       --model models/court_lines_best.pt \
+       --data data/court_lines/split/dataset.yaml \
+       --split test --imgsz 960 --out output/court_lines_eval
+   ```
+
+7. Run the geometry benchmark. This passes GT and predicted masks through
+   `CourtLineGeometryEstimator` and compares corners, jitter, line-to-paint
+   alignment, kitchen/centre consistency, internal error, latency and failure
+   rate against the classical OpenCV/Hough fallback on the same images:
+
+   ```bash
+   python tools/benchmark_court_geometry_pipeline.py \
+       --model models/court_lines_best.pt \
+       --data data/court_lines/split/dataset.yaml \
+       --raw data/court_lines/raw \
+       --out output/court_lines_geometry_benchmark
+   ```
+
+   Model selection must use this report, not mask mAP alone. The overlays use
+   green = GT reference, orange = segmentation, yellow = classical.
+
+8. Package a candidate only through `tools/promote_court_line_model.py`, which
+   gates on both reports and writes checksums/provenance under
+   `models/experiments/`. It never edits `config/settings.yaml` and never
+   enables production.
 
 ## Honest-scope rules
 

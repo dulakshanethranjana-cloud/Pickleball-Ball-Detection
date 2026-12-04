@@ -1,0 +1,313 @@
+{
+  "tolerance_px": 10.0,
+  "images": [
+    {
+      "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+      "gt_segments": 8,
+      "models": {
+        "pickleball_yolov8pose": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 0,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 0,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 0,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 0,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:full14": {
+          "macro_f1": 0.0137,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.125,
+              "recall": 0.035,
+              "f1": 0.0547,
+              "pred_segments": 2,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:corners4": {
+          "macro_f1": 0.0246,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.06,
+              "recall": 0.03,
+              "f1": 0.04,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.18,
+              "recall": 0.035,
+              "f1": 0.0586,
+              "pred_segments": 2,
+              "gt_segments": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "gt_segments": 8,
+      "models": {
+        "pickleball_yolov8pose": {
+          "macro_f1": 0.0532,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.28,
+              "recall": 0.135,
+              "f1": 0.1822,
+              "pred_segments": 1,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.025,
+              "recall": 0.04,
+              "f1": 0.0308,
+              "pred_segments": 2,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:full14": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:corners4": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "baseline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            },
+            "kitchen_line": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            },
+            "sideline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 2,
+              "gt_segments": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+      "gt_segments": 2,
+      "models": {
+        "pickleball_yolov8pose": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:full14": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            }
+          }
+        },
+        "tennis_resnet50:corners4": {
+          "macro_f1": 0.0,
+          "per_class": {
+            "centerline": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "pred_segments": 1,
+              "gt_segments": 2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "pickleball_yolov8pose": {
+      "images": 3,
+      "mean_macro_f1": 0.0177,
+      "per_image": [
+        {
+          "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+          "macro_f1": 0.0
+        },
+        {
+          "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+          "macro_f1": 0.0532
+        },
+        {
+          "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+          "macro_f1": 0.0
+        }
+      ]
+    },
+    "tennis_resnet50:corners4": {
+      "images": 3,
+      "mean_macro_f1": 0.0082,
+      "per_image": [
+        {
+          "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+          "macro_f1": 0.0246
+        },
+        {
+          "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+          "macro_f1": 0.0
+        },
+        {
+          "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+          "macro_f1": 0.0
+        }
+      ]
+    },
+    "tennis_resnet50:full14": {
+      "images": 3,
+      "mean_macro_f1": 0.0046,
+      "per_image": [
+        {
+          "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+          "macro_f1": 0.0137
+        },
+        {
+          "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+          "macro_f1": 0.0
+        },
+        {
+          "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+          "macro_f1": 0.0
+        }
+      ]
+    }
+  }
+}

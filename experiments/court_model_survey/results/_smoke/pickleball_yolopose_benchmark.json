@@ -1,0 +1,1814 @@
+{
+  "tool": "pickleball YOLOv8-pose (mehmetertac/pickleball-court-detection)",
+  "weights": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\experiments\\court_model_survey\\weights\\pickleball_court_yolov8pose_best.pt",
+  "license": "Apache-2.0 (repository); checkpoint trained with Ultralytics",
+  "model_load_ms": 45.44,
+  "settings": {
+    "imgsz": 640,
+    "conf": 0.05,
+    "iou": 0.5,
+    "max_det": 5,
+    "kp_conf": 0.5,
+    "box_conf": 0.25,
+    "device": "cpu"
+  },
+  "images_dir": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\raw\\images",
+  "timing": {
+    "n": 10,
+    "mean_ms": 332.8,
+    "p50_ms": 93.79,
+    "p95_ms": 1391.87,
+    "min_ms": 70.31,
+    "max_ms": 2419.5
+  },
+  "summary": {
+    "total": 10,
+    "detected_any_conf": 8,
+    "detected_conf_ge_threshold": 4,
+    "geometry_computed": 5,
+    "reliable_geometry": 0,
+    "detection_rate": 0.4,
+    "reliable_rate": 0.0,
+    "class_totals_reliable": {},
+    "reasons": {
+      "fewer_than_4_valid_keypoints": 3,
+      "geometry_from_all_keypoints": 3,
+      "low_keypoint_confidence": 3,
+      "too_few_valid_keypoints": 5,
+      "missing_near_or_far": 2,
+      "non_convex_outer": 4,
+      "implausible_area": 3,
+      "high_leave_one_out_error": 5,
+      "homography_failed": 3,
+      "no_detection": 2,
+      "low_box_confidence": 3,
+      "weak_line_support": 3
+    }
+  },
+  "records": [
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "ok": true,
+      "latency_ms": 2419.5,
+      "image_shape": [
+        862,
+        1920
+      ],
+      "box_count": 1,
+      "selected_box_conf": 0.4482,
+      "keypoints": [
+        [
+          1889.7,
+          39.4
+        ],
+        [
+          1920.0,
+          76.9
+        ],
+        [
+          1920.0,
+          58.8
+        ],
+        [
+          1762.3,
+          40.2
+        ],
+        [
+          1829.6,
+          186.4
+        ],
+        [
+          1786.2,
+          176.8
+        ],
+        [
+          1743.5,
+          262.7
+        ],
+        [
+          1906.1,
+          177.4
+        ]
+      ],
+      "keypoint_conf": [
+        0.161,
+        0.428,
+        0.092,
+        0.061,
+        0.421,
+        0.195,
+        0.561,
+        0.116
+      ],
+      "valid_keypoints": 1,
+      "mean_keypoint_conf": 0.254,
+      "geometry": {
+        "outer_corners_px": [
+          [
+            1889.7,
+            39.4
+          ],
+          [
+            1762.3,
+            40.2
+          ],
+          [
+            1906.1,
+            177.4
+          ],
+          [
+            1743.5,
+            262.7
+          ]
+        ],
+        "area_fraction": 0.0019,
+        "convex": false,
+        "near_baseline_px": 183.6,
+        "far_baseline_px": 127.4,
+        "near_to_far_ratio": 1.441,
+        "side_ratio": 1.56,
+        "homography_court_to_img": [
+          [
+            -154.767829,
+            99.223167,
+            4478.468097
+          ],
+          [
+            -2.490107,
+            -9.338178,
+            602.390126
+          ],
+          [
+            -0.06794,
+            0.057464,
+            2.291435
+          ]
+        ],
+        "leave_one_out_error_px": 175.61,
+        "leave_one_out_points": 8,
+        "white_mask_fraction": 0.36,
+        "line_support": {
+          "samples": 437,
+          "median_px": 1.91,
+          "hit_3px": 0.5149,
+          "hit_8px": 0.5789,
+          "per_class_median_px": {
+            "baseline": 19.1,
+            "sideline": 15.57,
+            "kitchen_line": 0.0,
+            "centerline": 0.0
+          }
+        },
+        "projected_segments": [
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "image_px": [
+              [
+                2028.44,
+                211.15
+              ],
+              [
+                1818.07,
+                358.24
+              ]
+            ]
+          },
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                44.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1889.7,
+                39.35
+              ],
+              [
+                1762.27,
+                40.24
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                2028.44,
+                211.15
+              ],
+              [
+                1889.7,
+                39.35
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1818.07,
+                358.24
+              ],
+              [
+                1762.27,
+                40.24
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                15.0
+              ],
+              [
+                10.0,
+                15.0
+              ]
+            ],
+            "image_px": [
+              [
+                1960.58,
+                127.12
+              ],
+              [
+                1786.23,
+                176.81
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                29.0
+              ],
+              [
+                10.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1920.0,
+                76.87
+              ],
+              [
+                1771.62,
+                93.54
+              ]
+            ]
+          },
+          {
+            "class_name": "centerline",
+            "court_feet": [
+              [
+                0.0,
+                15.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1892.18,
+                146.61
+              ],
+              [
+                1858.55,
+                83.78
+              ]
+            ]
+          }
+        ],
+        "class_counts": {
+          "baseline": 2,
+          "sideline": 2,
+          "kitchen_line": 2,
+          "centerline": 1,
+          "other_court_line": 0
+        }
+      },
+      "reliable": false,
+      "reasons": [
+        "fewer_than_4_valid_keypoints",
+        "geometry_from_all_keypoints",
+        "low_keypoint_confidence",
+        "too_few_valid_keypoints",
+        "missing_near_or_far",
+        "non_convex_outer",
+        "implausible_area",
+        "high_leave_one_out_error"
+      ],
+      "selected_box_xyxy": [
+        1796.03,
+        0.0,
+        1920.0,
+        241.0
+      ],
+      "has_near": true,
+      "has_far": false
+    },
+    {
+      "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+      "ok": true,
+      "latency_ms": 135.88,
+      "image_shape": [
+        1440,
+        1920
+      ],
+      "box_count": 1,
+      "selected_box_conf": 0.1244,
+      "keypoints": [
+        [
+          885.4,
+          1099.4
+        ],
+        [
+          962.4,
+          1060.2
+        ],
+        [
+          1057.5,
+          785.2
+        ],
+        [
+          1068.7,
+          844.3
+        ],
+        [
+          861.7,
+          1087.8
+        ],
+        [
+          1217.0,
+          926.5
+        ],
+        [
+          1015.6,
+          1108.9
+        ],
+        [
+          1694.6,
+          1156.9
+        ]
+      ],
+      "keypoint_conf": [
+        0.267,
+        0.3,
+        0.815,
+        0.8,
+        0.269,
+        0.911,
+        0.199,
+        0.862
+      ],
+      "valid_keypoints": 4,
+      "mean_keypoint_conf": 0.553,
+      "geometry": null,
+      "reliable": false,
+      "reasons": [
+        "homography_failed"
+      ],
+      "selected_box_xyxy": [
+        391.19,
+        818.44,
+        1920.0,
+        1383.91
+      ],
+      "has_near": true,
+      "has_far": true
+    },
+    {
+      "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+      "ok": true,
+      "latency_ms": 126.94,
+      "image_shape": [
+        1287,
+        1920
+      ],
+      "box_count": 2,
+      "selected_box_conf": 0.8263,
+      "keypoints": [
+        [
+          1920.0,
+          669.7
+        ],
+        [
+          1920.0,
+          701.3
+        ],
+        [
+          1908.9,
+          1006.1
+        ],
+        [
+          1920.0,
+          1236.7
+        ],
+        [
+          1857.1,
+          837.5
+        ],
+        [
+          1666.4,
+          1231.6
+        ],
+        [
+          1513.6,
+          1237.7
+        ],
+        [
+          1695.4,
+          1112.4
+        ]
+      ],
+      "keypoint_conf": [
+        0.543,
+        0.702,
+        0.275,
+        0.123,
+        0.712,
+        0.262,
+        0.705,
+        0.205
+      ],
+      "valid_keypoints": 4,
+      "mean_keypoint_conf": 0.441,
+      "geometry": null,
+      "reliable": false,
+      "reasons": [
+        "homography_failed"
+      ],
+      "selected_box_xyxy": [
+        1491.82,
+        580.23,
+        1920.0,
+        1287.0
+      ],
+      "has_near": true,
+      "has_far": true
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+      "ok": true,
+      "latency_ms": 97.48,
+      "image_shape": [
+        1080,
+        1920
+      ],
+      "box_count": 0,
+      "selected_box_conf": null,
+      "keypoints": null,
+      "keypoint_conf": null,
+      "valid_keypoints": 0,
+      "mean_keypoint_conf": null,
+      "geometry": null,
+      "reliable": false,
+      "reasons": [
+        "no_detection"
+      ]
+    },
+    {
+      "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+      "ok": true,
+      "latency_ms": 70.31,
+      "image_shape": [
+        1080,
+        1920
+      ],
+      "box_count": 1,
+      "selected_box_conf": 0.1199,
+      "keypoints": [
+        [
+          1920.0,
+          0.0
+        ],
+        [
+          1920.0,
+          6.8
+        ],
+        [
+          1920.0,
+          105.7
+        ],
+        [
+          1803.2,
+          39.8
+        ],
+        [
+          1813.7,
+          1.0
+        ],
+        [
+          1699.4,
+          171.3
+        ],
+        [
+          1622.9,
+          59.0
+        ],
+        [
+          1885.4,
+          70.5
+        ]
+      ],
+      "keypoint_conf": [
+        0.208,
+        0.52,
+        0.145,
+        0.074,
+        0.601,
+        0.315,
+        0.566,
+        0.222
+      ],
+      "valid_keypoints": 3,
+      "mean_keypoint_conf": 0.331,
+      "geometry": {
+        "outer_corners_px": [
+          [
+            1920.0,
+            0.0
+          ],
+          [
+            1803.2,
+            39.8
+          ],
+          [
+            1885.4,
+            70.5
+          ],
+          [
+            1622.9,
+            59.0
+          ]
+        ],
+        "area_fraction": 0.0029,
+        "convex": false,
+        "near_baseline_px": 262.8,
+        "far_baseline_px": 123.4,
+        "near_to_far_ratio": 2.13,
+        "side_ratio": 1.406,
+        "homography_court_to_img": [
+          [
+            -3329.515385,
+            9127.464889,
+            -16596.996774
+          ],
+          [
+            434.340421,
+            -34.947186,
+            4950.105442
+          ],
+          [
+            -1.674402,
+            4.960249,
+            -6.454794
+          ]
+        ],
+        "leave_one_out_error_px": 149.33,
+        "leave_one_out_points": 8,
+        "white_mask_fraction": 0.1537,
+        "line_support": {
+          "samples": 402,
+          "median_px": 67.55,
+          "hit_3px": 0.0075,
+          "hit_8px": 0.0224,
+          "per_class_median_px": {
+            "baseline": 89.19,
+            "sideline": 69.37,
+            "kitchen_line": 54.29,
+            "centerline": 56.18
+          }
+        },
+        "projected_segments": [
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "image_px": [
+              [
+                1622.88,
+                58.96
+              ],
+              [
+                2150.63,
+                -400.6
+              ]
+            ]
+          },
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                44.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1830.34,
+                -4.07
+              ],
+              [
+                1803.19,
+                39.76
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1622.88,
+                58.96
+              ],
+              [
+                1830.34,
+                -4.07
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                2150.63,
+                -400.6
+              ],
+              [
+                1803.19,
+                39.76
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                15.0
+              ],
+              [
+                10.0,
+                15.0
+              ]
+            ],
+            "image_px": [
+              [
+                1813.73,
+                0.97
+              ],
+              [
+                1699.44,
+                171.26
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                29.0
+              ],
+              [
+                10.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1825.62,
+                -2.64
+              ],
+              [
+                1780.42,
+                68.63
+              ]
+            ]
+          },
+          {
+            "class_name": "centerline",
+            "court_feet": [
+              [
+                0.0,
+                15.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1770.67,
+                65.14
+              ],
+              [
+                1805.77,
+                28.65
+              ]
+            ]
+          }
+        ],
+        "class_counts": {
+          "baseline": 2,
+          "sideline": 2,
+          "kitchen_line": 2,
+          "centerline": 1,
+          "other_court_line": 0
+        }
+      },
+      "reliable": false,
+      "reasons": [
+        "fewer_than_4_valid_keypoints",
+        "geometry_from_all_keypoints",
+        "low_box_confidence",
+        "low_keypoint_confidence",
+        "too_few_valid_keypoints",
+        "non_convex_outer",
+        "implausible_area",
+        "high_leave_one_out_error",
+        "weak_line_support"
+      ],
+      "selected_box_xyxy": [
+        1594.53,
+        0.0,
+        1920.0,
+        182.45
+      ],
+      "has_near": true,
+      "has_far": true
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+      "ok": true,
+      "latency_ms": 121.42,
+      "image_shape": [
+        2560,
+        1920
+      ],
+      "box_count": 3,
+      "selected_box_conf": 0.3127,
+      "keypoints": [
+        [
+          1728.0,
+          2128.6
+        ],
+        [
+          1464.2,
+          2091.1
+        ],
+        [
+          1487.4,
+          2305.2
+        ],
+        [
+          1261.6,
+          2067.8
+        ],
+        [
+          1059.7,
+          2058.5
+        ],
+        [
+          848.4,
+          2223.9
+        ],
+        [
+          767.1,
+          2015.1
+        ],
+        [
+          425.7,
+          2236.1
+        ]
+      ],
+      "keypoint_conf": [
+        0.363,
+        0.707,
+        0.582,
+        0.146,
+        0.789,
+        0.748,
+        0.619,
+        0.283
+      ],
+      "valid_keypoints": 5,
+      "mean_keypoint_conf": 0.53,
+      "geometry": {
+        "outer_corners_px": [
+          [
+            1728.0,
+            2128.6
+          ],
+          [
+            1261.6,
+            2067.8
+          ],
+          [
+            425.7,
+            2236.1
+          ],
+          [
+            767.1,
+            2015.1
+          ]
+        ],
+        "area_fraction": 0.0124,
+        "convex": false,
+        "near_baseline_px": 406.6,
+        "far_baseline_px": 470.4,
+        "near_to_far_ratio": 0.864,
+        "side_ratio": 1.812,
+        "homography_court_to_img": [
+          [
+            187.988925,
+            -120.235182,
+            -3471.113638
+          ],
+          [
+            237.360979,
+            60.252507,
+            -12055.514687
+          ],
+          [
+            0.131589,
+            0.0376,
+            -5.835238
+          ]
+        ],
+        "leave_one_out_error_px": 147.32,
+        "leave_one_out_points": 5,
+        "white_mask_fraction": 0.1987,
+        "line_support": {
+          "samples": 459,
+          "median_px": 27.15,
+          "hit_3px": 0.0784,
+          "hit_8px": 0.1612,
+          "per_class_median_px": {
+            "baseline": 27.99,
+            "sideline": 27.69,
+            "kitchen_line": 32.2,
+            "centerline": 17.33
+          }
+        },
+        "projected_segments": [
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "image_px": [
+              [
+                748.27,
+                2017.74
+              ],
+              [
+                352.09,
+                2142.32
+              ]
+            ]
+          },
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                44.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1935.94,
+                2142.73
+              ],
+              [
+                2401.99,
+                2454.07
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                748.27,
+                2017.74
+              ],
+              [
+                1935.94,
+                2142.73
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                352.09,
+                2142.32
+              ],
+              [
+                2401.99,
+                2454.07
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                15.0
+              ],
+              [
+                10.0,
+                15.0
+              ]
+            ],
+            "image_px": [
+              [
+                1086.14,
+                2053.3
+              ],
+              [
+                858.27,
+                2219.3
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                29.0
+              ],
+              [
+                10.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1458.21,
+                2092.45
+              ],
+              [
+                1480.93,
+                2314.0
+              ]
+            ]
+          },
+          {
+            "class_name": "centerline",
+            "court_feet": [
+              [
+                0.0,
+                15.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1000.65,
+                2115.58
+              ],
+              [
+                1466.42,
+                2172.51
+              ]
+            ]
+          }
+        ],
+        "class_counts": {
+          "baseline": 2,
+          "sideline": 2,
+          "kitchen_line": 2,
+          "centerline": 1,
+          "other_court_line": 0
+        }
+      },
+      "reliable": false,
+      "reasons": [
+        "too_few_valid_keypoints",
+        "non_convex_outer",
+        "high_leave_one_out_error",
+        "weak_line_support"
+      ],
+      "selected_box_xyxy": [
+        4.3,
+        1848.74,
+        1917.64,
+        2560.0
+      ],
+      "has_near": true,
+      "has_far": true
+    },
+    {
+      "image": "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+      "ok": true,
+      "latency_ms": 90.09,
+      "image_shape": [
+        2560,
+        1920
+      ],
+      "box_count": 1,
+      "selected_box_conf": 0.0617,
+      "keypoints": [
+        [
+          1233.3,
+          2185.1
+        ],
+        [
+          1329.8,
+          2054.4
+        ],
+        [
+          946.3,
+          1953.0
+        ],
+        [
+          1062.3,
+          1926.3
+        ],
+        [
+          1149.4,
+          1973.0
+        ],
+        [
+          936.5,
+          1989.8
+        ],
+        [
+          1319.2,
+          1938.1
+        ],
+        [
+          1202.4,
+          2063.9
+        ]
+      ],
+      "keypoint_conf": [
+        0.229,
+        0.212,
+        0.5,
+        0.35,
+        0.335,
+        0.761,
+        0.339,
+        0.742
+      ],
+      "valid_keypoints": 2,
+      "mean_keypoint_conf": 0.434,
+      "geometry": {
+        "outer_corners_px": [
+          [
+            1233.3,
+            2185.1
+          ],
+          [
+            1062.3,
+            1926.3
+          ],
+          [
+            1202.4,
+            2063.9
+          ],
+          [
+            1319.2,
+            1938.1
+          ]
+        ],
+        "area_fraction": 0.0031,
+        "convex": false,
+        "near_baseline_px": 171.7,
+        "far_baseline_px": 310.2,
+        "near_to_far_ratio": 0.553,
+        "side_ratio": 1.58,
+        "homography_court_to_img": [
+          [
+            1.8566533735251936e+16,
+            -10.395045,
+            -1.8566533735251933e+17
+          ],
+          [
+            2.7276870004454124e+16,
+            -16.988059,
+            -2.72768700044542e+17
+          ],
+          [
+            14073748835532.768,
+            -0.010629,
+            -140737488355328.0
+          ]
+        ],
+        "leave_one_out_error_px": 308.56,
+        "leave_one_out_points": 8,
+        "white_mask_fraction": 0.1615,
+        "line_support": {
+          "samples": 541,
+          "median_px": 55.91,
+          "hit_3px": 0.0591,
+          "hit_8px": 0.1257,
+          "per_class_median_px": {
+            "baseline": 36.28,
+            "sideline": 56.68,
+            "kitchen_line": 34.98,
+            "centerline": 56.68
+          }
+        },
+        "projected_segments": [
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                -97.52,
+                2340.57
+              ]
+            ]
+          },
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                44.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                522.04,
+                1887.37
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                1319.23,
+                1938.14
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                -97.52,
+                2340.57
+              ],
+              [
+                522.04,
+                1887.37
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                15.0
+              ],
+              [
+                10.0,
+                15.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                264.26,
+                2114.06
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                29.0
+              ],
+              [
+                10.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                399.61,
+                1948.1
+              ]
+            ]
+          },
+          {
+            "class_name": "centerline",
+            "court_feet": [
+              [
+                0.0,
+                15.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1319.23,
+                1938.14
+              ],
+              [
+                1319.23,
+                1938.14
+              ]
+            ]
+          }
+        ],
+        "class_counts": {
+          "baseline": 2,
+          "sideline": 2,
+          "kitchen_line": 2,
+          "centerline": 1,
+          "other_court_line": 0
+        }
+      },
+      "reliable": false,
+      "reasons": [
+        "fewer_than_4_valid_keypoints",
+        "geometry_from_all_keypoints",
+        "low_box_confidence",
+        "low_keypoint_confidence",
+        "too_few_valid_keypoints",
+        "missing_near_or_far",
+        "non_convex_outer",
+        "implausible_area",
+        "high_leave_one_out_error",
+        "weak_line_support"
+      ],
+      "selected_box_xyxy": [
+        17.33,
+        1823.49,
+        1920.0,
+        2534.08
+      ],
+      "has_near": true,
+      "has_far": false
+    },
+    {
+      "image": "wikimedia__Clara_Lauterbach_Park_Bartonville_20231115_0003.jpg",
+      "ok": true,
+      "latency_ms": 87.36,
+      "image_shape": [
+        1280,
+        1920
+      ],
+      "box_count": 0,
+      "selected_box_conf": null,
+      "keypoints": null,
+      "keypoint_conf": null,
+      "valid_keypoints": 0,
+      "mean_keypoint_conf": null,
+      "geometry": null,
+      "reliable": false,
+      "reasons": [
+        "no_detection"
+      ]
+    },
+    {
+      "image": "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+      "ok": true,
+      "latency_ms": 89.72,
+      "image_shape": [
+        1440,
+        1920
+      ],
+      "box_count": 3,
+      "selected_box_conf": 0.6908,
+      "keypoints": [
+        [
+          436.5,
+          928.8
+        ],
+        [
+          540.3,
+          948.9
+        ],
+        [
+          868.3,
+          875.2
+        ],
+        [
+          790.2,
+          764.1
+        ],
+        [
+          402.6,
+          1052.7
+        ],
+        [
+          1068.4,
+          996.5
+        ],
+        [
+          370.4,
+          1157.4
+        ],
+        [
+          1282.5,
+          1279.9
+        ]
+      ],
+      "keypoint_conf": [
+        0.489,
+        0.401,
+        0.811,
+        0.804,
+        0.416,
+        0.871,
+        0.396,
+        0.751
+      ],
+      "valid_keypoints": 4,
+      "mean_keypoint_conf": 0.617,
+      "geometry": null,
+      "reliable": false,
+      "reasons": [
+        "homography_failed"
+      ],
+      "selected_box_xyxy": [
+        342.54,
+        794.36,
+        1341.6,
+        1429.62
+      ],
+      "has_near": true,
+      "has_far": true
+    },
+    {
+      "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+      "ok": true,
+      "latency_ms": 89.3,
+      "image_shape": [
+        1440,
+        1920
+      ],
+      "box_count": 2,
+      "selected_box_conf": 0.1726,
+      "keypoints": [
+        [
+          1920.0,
+          863.0
+        ],
+        [
+          1773.2,
+          877.9
+        ],
+        [
+          1886.3,
+          1250.2
+        ],
+        [
+          1733.4,
+          1128.3
+        ],
+        [
+          1481.8,
+          993.5
+        ],
+        [
+          1387.8,
+          1269.7
+        ],
+        [
+          1252.8,
+          1202.0
+        ],
+        [
+          1405.6,
+          1255.5
+        ]
+      ],
+      "keypoint_conf": [
+        0.626,
+        0.775,
+        0.575,
+        0.168,
+        0.693,
+        0.489,
+        0.578,
+        0.155
+      ],
+      "valid_keypoints": 5,
+      "mean_keypoint_conf": 0.507,
+      "geometry": {
+        "outer_corners_px": [
+          [
+            1920.0,
+            863.0
+          ],
+          [
+            1733.4,
+            1128.3
+          ],
+          [
+            1405.6,
+            1255.5
+          ],
+          [
+            1252.8,
+            1202.0
+          ]
+        ],
+        "area_fraction": 0.0273,
+        "convex": true,
+        "near_baseline_px": 161.9,
+        "far_baseline_px": 324.4,
+        "near_to_far_ratio": 0.499,
+        "side_ratio": 1.084,
+        "homography_court_to_img": [
+          [
+            -4431.491701,
+            300.553254,
+            -39256.089225
+          ],
+          [
+            -2834.072453,
+            58.385952,
+            -22961.23479
+          ],
+          [
+            -2.372841,
+            0.114548,
+            -19.2765
+          ]
+        ],
+        "leave_one_out_error_px": 148.86,
+        "leave_one_out_points": 4,
+        "white_mask_fraction": 0.5339,
+        "line_support": {
+          "samples": 456,
+          "median_px": 0.0,
+          "hit_3px": 0.8224,
+          "hit_8px": 0.8904,
+          "per_class_median_px": {
+            "baseline": 0.0,
+            "sideline": 0.0,
+            "kitchen_line": 0.0,
+            "centerline": 0.0
+          }
+        },
+        "projected_segments": [
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "image_px": [
+              [
+                1136.33,
+                1208.35
+              ],
+              [
+                1943.29,
+                1192.93
+              ]
+            ]
+          },
+          {
+            "class_name": "baseline",
+            "court_feet": [
+              [
+                -10.0,
+                44.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1926.16,
+                837.38
+              ],
+              [
+                1852.94,
+                1283.64
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1136.33,
+                1208.35
+              ],
+              [
+                1926.16,
+                837.38
+              ]
+            ]
+          },
+          {
+            "class_name": "sideline",
+            "court_feet": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                44.0
+              ]
+            ],
+            "image_px": [
+              [
+                1943.29,
+                1192.93
+              ],
+              [
+                1852.94,
+                1283.64
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                15.0
+              ],
+              [
+                10.0,
+                15.0
+              ]
+            ],
+            "image_px": [
+              [
+                1550.55,
+                1013.8
+              ],
+              [
+                1914.97,
+                1221.37
+              ]
+            ]
+          },
+          {
+            "class_name": "kitchen_line",
+            "court_feet": [
+              [
+                -10.0,
+                29.0
+              ],
+              [
+                10.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1771.96,
+                909.81
+              ],
+              [
+                1886.32,
+                1250.13
+              ]
+            ]
+          },
+          {
+            "class_name": "centerline",
+            "court_feet": [
+              [
+                0.0,
+                15.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ],
+            "image_px": [
+              [
+                1979.0,
+                1257.84
+              ],
+              [
+                1914.18,
+                1333.03
+              ]
+            ]
+          }
+        ],
+        "class_counts": {
+          "baseline": 2,
+          "sideline": 2,
+          "kitchen_line": 2,
+          "centerline": 1,
+          "other_court_line": 0
+        }
+      },
+      "reliable": false,
+      "reasons": [
+        "low_box_confidence",
+        "too_few_valid_keypoints",
+        "high_leave_one_out_error"
+      ],
+      "selected_box_xyxy": [
+        1328.03,
+        718.6,
+        1917.38,
+        1440.0
+      ],
+      "has_near": true,
+      "has_far": true
+    }
+  ]
+}

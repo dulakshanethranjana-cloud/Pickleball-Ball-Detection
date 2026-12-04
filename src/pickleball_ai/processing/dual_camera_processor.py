@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import time
 import traceback
+from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -19,7 +21,7 @@ from ..config import SystemConfig
 from ..datatypes import BounceCandidate, BounceDecision, ContactEstimate, distance_ft
 from ..decision.event_fusion import OnlineBounceAssembler, pair_candidates
 from ..decision.landing_decision import DecisionContext, LandingDecisionEngine
-from ..detection.ball_detector import BallDetector
+from ..detection.ball_detector import BallDetector, describe_device
 from ..evidence.bounce_replay import EvidenceWriter
 from ..evidence.decision_history import DecisionHistory, format_timestamp
 from ..evidence.frame_recorder import FrameRecorder
@@ -32,6 +34,65 @@ from ..tracking.bounce_detector import BounceDetector
 from ..tracking.bounce_phases import BouncePhaseAnalyzer
 
 DetectorFactory = Callable[[str], Any]
+
+
+@dataclass
+class CameraHealth:
+    """Track one camera's mid-session availability.
+
+    A camera is *lost* when no frame has arrived for ``stall_grace_s`` (live)
+    or when its source ends while the other camera is still producing (files).
+    Losing a camera never stops the other one from processing: its contact
+    observations stay diagnostic, and the ruling layer refuses an official
+    label until the camera recovers (see ``automation.ruling``).
+    """
+
+    camera_id: str
+    stall_grace_s: float = 2.0
+    lost: bool = False
+    recovered: bool = False
+    lost_at_s: Optional[float] = None
+    reason: str = ""
+    _last_frames: int = -1
+    _last_frame_at_s: Optional[float] = None
+
+    def update(self, frames_read: int, now_s: float) -> bool:
+        """Feed one poll; return True on the transition to lost."""
+        if frames_read != self._last_frames:
+            self._last_frames = int(frames_read)
+            self._last_frame_at_s = float(now_s)
+            if self.lost:
+                self.lost = False
+                self.recovered = True
+            return False
+        if self._last_frame_at_s is None:
+            self._last_frame_at_s = float(now_s)
+            return False
+        if (
+            not self.lost
+            and float(now_s) - self._last_frame_at_s >= float(self.stall_grace_s)
+        ):
+            return self.mark_lost(now_s, "no frames")
+        return False
+
+    def mark_lost(self, now_s: float, reason: str) -> bool:
+        if self.lost:
+            return False
+        self.lost = True
+        self.lost_at_s = float(now_s)
+        self.reason = str(reason)
+        return True
+
+    def to_dict(self) -> dict:
+        return {
+            "lost": self.lost,
+            "recovered": self.recovered,
+            "lost_at_s": None
+            if self.lost_at_s is None
+            else round(float(self.lost_at_s), 3),
+            "reason": self.reason,
+        }
+
 
 
 class CameraPipeline:
@@ -117,6 +178,10 @@ class CameraPipeline:
         self.recovery_detections = 0
         self.last_detections: list = []
         self.bounces = 0
+        # Per-pass state is reset between looped playback passes.  Archived
+        # summaries keep the session report cumulative across those passes.
+        self._bounce_stats_archive: list[dict] = []
+        self._phase_counts_archive: Counter[str] = Counter()
         self.auto_calibration_failed = False
         warm = getattr(detector, "warmup", None)
         if callable(warm):
@@ -208,7 +273,48 @@ class CameraPipeline:
             self.bounces += 1
         return candidates
 
+    def reset_sequence(self) -> None:
+        """Forget temporal state so a new playback pass starts clean.
+
+        Calibration, configuration and cumulative counters are kept.  Only the
+        per-sequence state is cleared: tracks, bounce peaks, phase history and
+        the evidence ring buffer.  The next frame therefore starts a new track
+        with no stale timestamps or overlapping replay frames.
+        """
+        self._bounce_stats_archive.append(self.bounce_detector.stats())
+        self._phase_counts_archive.update(self.phase_analyzer.counts)
+        self.tracker.reset()
+        self.bounce_detector.reset()
+        self.phase_analyzer.reset()
+        self.recorder.clear()
+        self._last_process_ts = None
+        self._process_counter = 0
+        self.last_detections = []
+
+    def _cumulative_bounce_stats(self) -> dict:
+        parts = self._bounce_stats_archive + [self.bounce_detector.stats()]
+        combined = {
+            "candidates": 0,
+            "accepted": 0,
+            "rejected": 0,
+            "reasons": Counter(),
+            "rejections": [],
+            "acceptances": [],
+        }
+        for part in parts:
+            combined["candidates"] += int(part.get("candidates", 0))
+            combined["accepted"] += int(part.get("accepted", 0))
+            combined["rejected"] += int(part.get("rejected", 0))
+            combined["reasons"].update(part.get("reasons", {}))
+            combined["rejections"].extend(part.get("rejections", []))
+            combined["acceptances"].extend(part.get("acceptances", []))
+        combined["reasons"] = dict(combined["reasons"])
+        combined["rejections"].sort(key=lambda item: item["timestamp"])
+        combined["acceptances"].sort(key=lambda item: item["timestamp"])
+        return combined
+
     def stats(self) -> dict:
+        phases = self._phase_counts_archive + Counter(self.phase_analyzer.counts)
         return {
             "source": source_label(self.spec.source),
             "frames_seen": self.frames_seen,
@@ -217,8 +323,8 @@ class CameraPipeline:
             "recovery_detections": self.recovery_detections,
             "tracker_recovery_matches": self.tracker.recovery_matches,
             "bounce_candidates": self.bounces,
-            "bounce_detector": self.bounce_detector.stats(),
-            "bounce_phases": dict(self.phase_analyzer.counts),
+            "bounce_detector": self._cumulative_bounce_stats(),
+            "bounce_phases": dict(phases),
             "corner_hits": 0,
             "calibration": None if self.calibration is None else self.calibration.to_dict(),
             "court_segmentation": (
@@ -281,6 +387,10 @@ class DualCameraProcessor:
         self.decision_params = config.decision.to_params()
         self.engine = LandingDecisionEngine(config.court_spec(), self.decision_params)
         self.court_segmenter = self._build_court_segmenter()
+        if detector_factory is None:
+            self._print(f"[device] ball detector: {describe_device(config.model.device)}")
+        if self.court_segmenter is not None:
+            self._print(f"[device] court segmenter: {describe_device(self.court_segmenter.device)}")
         self.evidence_writer = EvidenceWriter(
             config.evidence.to_params(self.session_dir)
         )
@@ -326,6 +436,9 @@ class DualCameraProcessor:
         self._emitted: list[tuple[float, set[str], Optional[tuple[float, float]]]] = []
         self.summary: dict = {}
         self._runtime_status: dict = {}
+        self.camera_health: dict[str, CameraHealth] = {
+            cid: CameraHealth(cid) for cid in ("camera1", "camera2")
+        }
         self.exit_code = 0
         self._mode = "live" if config.use_threads() else "sync"
         self._print(
@@ -441,6 +554,17 @@ class DualCameraProcessor:
             self.calibrations[cid] = pipe.calibration
             self.history.set_calibration(cid, pipe.calibration)
 
+    def reset_sequence_state(self) -> None:
+        """Reset per-sequence detection state while keeping session history.
+
+        Event numbering, written evidence and the cumulative session counters
+        are intentionally preserved so each playback pass gets distinct
+        ``bounce_NNN`` evidence directories and a complete history.
+        """
+        for pipe in self.pipelines.values():
+            pipe.reset_sequence()
+        self._emitted.clear()
+
     def _stereo_contact(self, group: list[BounceCandidate]) -> Optional[ContactEstimate]:
         """Refine a paired bounce with 3-D triangulation when both views allow it."""
         if len({c.camera_id for c in group}) < 2:
@@ -547,6 +671,7 @@ class DualCameraProcessor:
             return 1
 
         all_candidates: list[BounceCandidate] = []
+        last_ts: dict[str, float] = {cid: 0.0 for cid in self.pipelines}
         max_frames = int(self.config.processing.max_frames)
         try:
             while active:
@@ -563,6 +688,7 @@ class DualCameraProcessor:
                         active.pop(cid, None)
                         continue
                     frame, index, ts = item
+                    last_ts[cid] = float(ts)
                     progressed = True
                     all_candidates.extend(pipe.process_frame(frame, index, ts))
                 if not progressed and not active:
@@ -586,6 +712,7 @@ class DualCameraProcessor:
                 source.close()
             manager.stop()
 
+        self._flag_early_ends(last_ts)
         for cid, pipe in self.pipelines.items():
             all_candidates.extend(pipe.flush())
         groups = pair_candidates(all_candidates, self.decision_params)
@@ -629,6 +756,13 @@ class DualCameraProcessor:
                     stream = manager.streams.get(cid)
                     if stream is None:
                         continue
+                    health = self.camera_health[cid]
+                    if health.update(stream.frames_read, now - started_at):
+                        self._print(
+                            f"[camera] {cid} delivered no frame for "
+                            f"{health.stall_grace_s:.1f}s at t={now - started_at:.2f}s; "
+                            "stream recovery is retried, observations stay diagnostic"
+                        )
                     if max_frames > 0 and pipe.processed_frames >= max_frames:
                         continue
                     frame, index, ts = stream.latest()
@@ -686,6 +820,30 @@ class DualCameraProcessor:
         return self.exit_code
 
     # -- finalisation ------------------------------------------------------
+    def _flag_early_ends(
+        self, last_ts: dict[str, float], min_gap_s: float = 0.5
+    ) -> None:
+        """Mark a camera whose source ended well before its partner.
+
+        Comparing the final timestamps after the run avoids the false loss a
+        per-EOF check produces when two equal-length files end in the same
+        iteration.
+        """
+        if len(last_ts) < 2:
+            return
+        final = max(last_ts.values())
+        for cid, ts in last_ts.items():
+            if final - float(ts) <= float(min_gap_s):
+                continue
+            if self.camera_health[cid].mark_lost(
+                ts, "source ended while the other camera ran"
+            ):
+                self._print(
+                    f"[camera] {cid} source ended at t={ts:.2f}s "
+                    f"({final - ts:.2f}s before the other camera); "
+                    "its observations are diagnostic until recovery"
+                )
+
     def _finalize(self) -> None:
         self._sync_calibrations()
         self.history.save()
@@ -712,6 +870,7 @@ class DualCameraProcessor:
                 cid: {
                     **pipe.stats(),
                     "runtime_status": status.get(cid),
+                    "health": self.camera_health[cid].to_dict(),
                 }
                 for cid, pipe in self.pipelines.items()
             },

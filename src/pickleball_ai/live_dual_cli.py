@@ -49,6 +49,12 @@ FRAME_FONT = cv2.FONT_HERSHEY_SIMPLEX
 # How long the landing cross stays on the live frame.  The decision text stays
 # visible longer (until the next call) because it is the main result.
 CONTACT_MARKER_TTL_S = 6.0
+HISTORY_HEADER_H = 28
+HISTORY_ROW_H = 22
+HISTORY_PAD = 8
+# The history keeps every decision, but the panel scrolls through them so the
+# window stays usable after many playback passes.
+HISTORY_MAX_ROWS = 8
 
 
 class DualLiveLineCaller(DualCameraProcessor):
@@ -64,6 +70,9 @@ class DualLiveLineCaller(DualCameraProcessor):
         record_path: Optional[str | Path] = None,
         display_width: int = 1600,
         verbose: bool = True,
+        camera_names: Optional[dict[str, str]] = None,
+        config_watch: Optional[Callable[[], str]] = None,
+        config_poll_s: float = 2.0,
     ) -> None:
         super().__init__(
             config,
@@ -75,6 +84,12 @@ class DualLiveLineCaller(DualCameraProcessor):
         self.headless = bool(headless)
         self.record_path = Path(record_path) if record_path else None
         self.display_width = max(640, int(display_width))
+        self.camera_names = dict(camera_names or {})
+        self.config_watch = config_watch
+        self.config_poll_s = max(0.5, float(config_poll_s))
+        self.config_changed = False
+        self._config_signature = config_watch() if config_watch is not None else ""
+        self._next_config_poll = time.monotonic() + self.config_poll_s
         self._all_files = all(not spec.is_live for spec in config.camera_specs())
         self._manager: Optional[CameraManager] = None
         self._assembler = OnlineBounceAssembler(params=self.decision_params)
@@ -84,6 +99,13 @@ class DualLiveLineCaller(DualCameraProcessor):
         self._last_display: Optional[np.ndarray] = None
         self._latest_decision: Optional[BounceDecision] = None
         self._latest_decision_at = 0.0
+        # Every unique fused decision, oldest first.  The large panel still
+        # shows only the latest one; the history panel always shows all of them.
+        self._decision_history: list[BounceDecision] = []
+        self._selected_decision_index = -1
+        self._playback_passes = 1
+        self._loop_files = False
+        self._sequence_last: dict[str, tuple[int, float]] = {}
         self._next_replay_camera = "camera1"
         self._started_at = time.monotonic()
         self._display_frames = 0
@@ -110,7 +132,93 @@ class DualLiveLineCaller(DualCameraProcessor):
         if decision is not None:
             self._latest_decision = decision
             self._latest_decision_at = time.monotonic()
+            self._decision_history.append(decision)
+            self._selected_decision_index = len(self._decision_history) - 1
         return decision
+
+    @property
+    def selected_decision(self) -> Optional[BounceDecision]:
+        """Decision currently selected for replay (defaults to the latest)."""
+        if not self._decision_history:
+            return None
+        if 0 <= self._selected_decision_index < len(self._decision_history):
+            return self._decision_history[self._selected_decision_index]
+        return self._decision_history[-1]
+
+    def _select_previous_decision(self) -> Optional[BounceDecision]:
+        if not self._decision_history:
+            self._print("[gui] no bounce decisions yet")
+            return None
+        current = (
+            self._selected_decision_index
+            if 0 <= self._selected_decision_index < len(self._decision_history)
+            else len(self._decision_history) - 1
+        )
+        self._selected_decision_index = max(0, current - 1)
+        decision = self._decision_history[self._selected_decision_index]
+        self._print(
+            "[gui] replay selection: "
+            f"{decision.label} {decision.display_technical} / {decision.official}"
+        )
+        return decision
+
+    def _select_next_decision(self) -> Optional[BounceDecision]:
+        if not self._decision_history:
+            self._print("[gui] no bounce decisions yet")
+            return None
+        current = (
+            self._selected_decision_index
+            if 0 <= self._selected_decision_index < len(self._decision_history)
+            else len(self._decision_history) - 1
+        )
+        self._selected_decision_index = min(len(self._decision_history) - 1, current + 1)
+        decision = self._decision_history[self._selected_decision_index]
+        self._print(
+            "[gui] replay selection: "
+            f"{decision.label} {decision.display_technical} / {decision.official}"
+        )
+        return decision
+
+    def _history_window(self) -> tuple[int, int]:
+        """Return the visible ``[start, end)`` history slice.
+
+        The window follows the selected decision, so navigating with ``[`` and
+        ``]`` scrolls the panel while the complete list stays in memory and in
+        ``session_summary.json``.
+        """
+        count = len(self._decision_history)
+        if count <= HISTORY_MAX_ROWS:
+            return 0, count
+        anchor = self._selected_decision_index
+        if not 0 <= anchor < count:
+            anchor = count - 1
+        start = min(max(0, anchor - HISTORY_MAX_ROWS + 1), count - HISTORY_MAX_ROWS)
+        return start, start + HISTORY_MAX_ROWS
+
+    # -- playback passes ---------------------------------------------------
+    def _handle_loop_boundary(self) -> None:
+        """Finish one playback pass and start the next with clean state."""
+        # Emit anything still pending at the end of the pass using the old
+        # sequence state, then forget that state before the next pass.
+        self._flush_pipelines()
+        self.reset_sequence_state()
+        self._assembler = OnlineBounceAssembler(params=self.decision_params)
+        self._sequence_last.clear()
+        self._playback_passes += 1
+        self._print(
+            f"[info] playback pass {self._playback_passes} started "
+            "(tracker/bounce/assembler state reset)"
+        )
+
+    def _note_frame_sequence(self, camera_id: str, index: int, timestamp: float) -> None:
+        """Detect a source that wrapped without an explicit pass boundary."""
+        previous = self._sequence_last.get(camera_id)
+        if previous is not None:
+            prev_index, prev_ts = previous
+            wrapped = index < prev_index or timestamp + 1e-6 < prev_ts
+            if wrapped:
+                self._handle_loop_boundary()
+        self._sequence_last[camera_id] = (int(index), float(timestamp))
 
     # -- run ---------------------------------------------------------------
     def run(self, max_seconds: float = 0.0) -> int:
@@ -150,6 +258,7 @@ class DualLiveLineCaller(DualCameraProcessor):
     def _process_frame(
         self, camera_id: str, frame: np.ndarray, index: int, timestamp: float, now: float
     ) -> None:
+        self._note_frame_sequence(camera_id, index, timestamp)
         self._latest_frames[camera_id] = (frame, index, timestamp)
         self._latest_ts[camera_id] = timestamp
         started = time.perf_counter()
@@ -174,9 +283,14 @@ class DualLiveLineCaller(DualCameraProcessor):
 
     def _run_files(self, max_seconds: float = 0.0) -> int:
         specs = self.config.camera_specs()
+        # File playback passes are owned here, not inside VideoSource, so both
+        # cameras finish a pass before the temporal state is reset together.
+        self._loop_files = any(spec.loop for spec in specs)
         manager = CameraManager(specs, threaded=False)
         self._manager = manager
         opened = manager.open_synchronous()
+        for source in manager.sources.values():
+            source.loop = False
         self._print(
             "Sources: "
             + ", ".join(
@@ -195,8 +309,14 @@ class DualLiveLineCaller(DualCameraProcessor):
 
         self._set_origins(live=False)
         active = {cid for cid, ok in opened.items() if ok}
+        last_ts: dict[str, float] = {cid: 0.0 for cid in self.pipelines}
+        all_opened = all(opened.values())
         max_frames = int(self.config.processing.max_frames)
         started = time.monotonic()
+        # In file mode ``max_seconds`` bounds the media timeline, not wall
+        # clock: processing speed must never truncate a recording mid-event.
+        media_start: Optional[float] = None
+        media_last = 0.0
         try:
             while active and not self._exit_requested:
                 loop_start = time.monotonic()
@@ -212,24 +332,49 @@ class DualLiveLineCaller(DualCameraProcessor):
                         active.discard(cid)
                         continue
                     frame, index, ts = item
+                    last_ts[cid] = float(ts)
+                    if media_start is None:
+                        media_start = float(ts)
+                    media_last = max(media_last, float(ts) - media_start)
                     self._process_frame(cid, frame, index, ts, time.monotonic())
                 self._maybe_render(time.monotonic())
-                if max_seconds > 0 and time.monotonic() - started >= max_seconds:
-                    self._print("[info] max_seconds reached")
+                if max_seconds > 0 and media_last >= max_seconds:
+                    self._print("[info] max_seconds of media reached")
                     break
-                if self.headless or self._exit_requested:
+                if max_frames > 0 and all(
+                    pipe.frames_seen >= max_frames
+                    for pipe in self.pipelines.values()
+                ):
+                    self._print("[info] max_frames reached")
+                    break
+                if not self.headless and not self._exit_requested:
+                    # Keep the GUI at the source frame rate for file playback.
+                    target = 1.0 / max(1.0, self._writer_fps)
+                    remaining = target - (time.monotonic() - loop_start)
+                    if remaining > 0:
+                        time.sleep(remaining)
+                if active or self._exit_requested:
                     continue
-                # Keep the GUI at the source frame rate for file playback.
-                target = 1.0 / max(1.0, self._writer_fps)
-                remaining = target - (time.monotonic() - loop_start)
-                if remaining > 0:
-                    time.sleep(remaining)
+                if not self._loop_files or not all_opened:
+                    break
+                # All sources reached EOF: this is a playback-pass boundary.
+                self._handle_loop_boundary()
+                for source in manager.sources.values():
+                    source.close()
+                reopened = manager.open_synchronous()
+                for source in manager.sources.values():
+                    source.loop = False
+                active = {cid for cid, ok in reopened.items() if ok}
+                if not all(reopened.values()):
+                    self._print("[error] a camera could not be reopened for the next pass")
+                    break
         except KeyboardInterrupt:
             self._print("[info] interrupted")
         finally:
             self._runtime_status = manager.status()
             manager.stop()
 
+        self._flag_early_ends(last_ts)
         self._flush_pipelines()
         return self.exit_code
 
@@ -270,6 +415,13 @@ class DualLiveLineCaller(DualCameraProcessor):
                     stream = manager.streams.get(cid)
                     if stream is None:
                         continue
+                    health = self.camera_health[cid]
+                    if health.update(stream.frames_read, now - started_at):
+                        self._print(
+                            f"[camera] {cid} delivered no frame for "
+                            f"{health.stall_grace_s:.1f}s at t={now - started_at:.2f}s; "
+                            "stream recovery is retried, observations stay diagnostic"
+                        )
                     if max_frames > 0 and pipe.processed_frames >= max_frames:
                         continue
                     frame, index, ts = stream.latest()
@@ -280,6 +432,9 @@ class DualLiveLineCaller(DualCameraProcessor):
                 for group in self._assembler.finalize_ready(now):
                     self._emit(group)
                 self._maybe_render(now)
+                if self._config_changed(now):
+                    self.print_config_change()
+                    break
 
                 if max_seconds > 0 and now - started_at >= max_seconds:
                     self._print("[info] max_seconds reached")
@@ -305,6 +460,29 @@ class DualLiveLineCaller(DualCameraProcessor):
 
         self._flush_pipelines()
         return self.exit_code
+
+    def _config_changed(self, now: float) -> bool:
+        if self.config_watch is None:
+            return False
+        if now < self._next_config_poll:
+            return False
+        self._next_config_poll = now + self.config_poll_s
+        try:
+            signature = self.config_watch()
+        except Exception:
+            return False
+        if signature and self._config_signature and signature != self._config_signature:
+            self._config_signature = signature
+            self.config_changed = True
+            return True
+        return False
+
+    def print_config_change(self) -> None:
+        self._exit_requested = True
+        self._print(
+            "[camera] camera configuration changed; stopping the session to "
+            "release every camera and rediscover devices"
+        )
 
     # -- status ------------------------------------------------------------
     def _camera_status(self, camera_id: str) -> str:
@@ -463,9 +641,15 @@ class DualLiveLineCaller(DualCameraProcessor):
         status = self._camera_status(camera_id)
         color = (0, 220, 0) if status in ("LIVE", "PLAY") else (0, 180, 255)
         fps, count, conf, skipped = self._camera_metrics(camera_id)
+        name = self.camera_names.get(camera_id, "")
+        if len(name) > 30:
+            name = name[:27] + "..."
+        title = f"{camera_id.upper()}  {status}"
+        if name:
+            title = f"{camera_id.upper()}  {name}  {status}"
         cv2.putText(
             display,
-            f"{camera_id.upper()}  {status}",
+            title,
             (10, 22),
             FRAME_FONT,
             0.62,
@@ -519,9 +703,15 @@ class DualLiveLineCaller(DualCameraProcessor):
         tile_h = max(180, int(round(tile_w * source_h / max(1, source_w))))
         tile_h = min(tile_h, int(tile_w * 0.8))
         panel_h = 196
+        start, end = self._history_window()
+        history_h = (
+            HISTORY_HEADER_H
+            + HISTORY_ROW_H * max(1, end - start)
+            + HISTORY_PAD
+        )
         gap = 8
         canvas_w = tile_w * 2 + 12
-        canvas_h = tile_h + gap + panel_h
+        canvas_h = tile_h + gap + panel_h + history_h
         canvas = np.zeros((canvas_h, canvas_w, 3), dtype=np.uint8)
 
         for index, camera_id in enumerate(("camera1", "camera2")):
@@ -535,8 +725,11 @@ class DualLiveLineCaller(DualCameraProcessor):
             x = 4 + index * (tile_w + 4)
             canvas[0:tile_h, x : x + tile_w] = tile
 
-        panel = canvas[tile_h + gap :, :]
+        panel_top = tile_h + gap
+        panel = canvas[panel_top : panel_top + panel_h, :]
         self._draw_panel(panel, now)
+        history_panel = canvas[panel_top + panel_h :, :]
+        self._draw_history_panel(history_panel)
         if self._show_help:
             self._draw_help(canvas)
         return canvas
@@ -670,6 +863,74 @@ class DualLiveLineCaller(DualCameraProcessor):
         )
         self._draw_status_line(panel, now)
 
+    def _draw_history_panel(self, panel: np.ndarray) -> None:
+        """Render the decision history; the selected and latest rows stand out."""
+        height, width = panel.shape[:2]
+        cv2.rectangle(panel, (0, 0), (width, height), (12, 12, 14), -1)
+        cv2.line(panel, (0, 0), (width, 0), (70, 70, 70), 1)
+        count = len(self._decision_history)
+        start, end = self._history_window()
+        selected = self.selected_decision
+        selected_text = (
+            ""
+            if selected is None
+            else f"   selected: {selected.label} {selected.display_technical} / {selected.official}"
+        )
+        range_text = (
+            f"   rows {start + 1}-{end} of {count}" if count > HISTORY_MAX_ROWS else ""
+        )
+        cv2.putText(
+            panel,
+            f"DECISION HISTORY  ({count}){range_text}   [ / ] previous / next"
+            f"   r replay selected{selected_text}",
+            (16, 19),
+            FRAME_FONT,
+            0.44,
+            (205, 205, 205),
+            1,
+            cv2.LINE_AA,
+        )
+        if count == 0:
+            cv2.putText(
+                panel,
+                "No bounce decisions yet. Each unique fused call will stay listed here.",
+                (24, 46),
+                FRAME_FONT,
+                0.43,
+                (150, 150, 150),
+                1,
+                cv2.LINE_AA,
+            )
+            return
+
+        y = HISTORY_HEADER_H + 1
+        for index in range(start, end):
+            decision = self._decision_history[index]
+            latest = index == count - 1
+            is_selected = index == self._selected_decision_index
+            if latest or is_selected:
+                fill = (28, 58, 28) if latest else (35, 45, 66)
+                cv2.rectangle(panel, (6, y - 17), (width - 6, y + 5), fill, -1)
+            prefix = ">" if is_selected else " "
+            suffix = "   [latest]" if latest else ""
+            text = (
+                f"{prefix} {decision.label}   t={decision.timestamp_text}"
+                f"   {decision.display_technical:<8}  official: {decision.official}"
+                f"   {decision.evidence_status} {decision.evidence_score:.2f}{suffix}"
+            )
+            color = (235, 235, 235) if latest or is_selected else (185, 185, 185)
+            cv2.putText(
+                panel,
+                text,
+                (14, y),
+                FRAME_FONT,
+                0.43,
+                color,
+                1,
+                cv2.LINE_AA,
+            )
+            y += HISTORY_ROW_H
+
     def _draw_status_line(self, panel: np.ndarray, now: float) -> None:
         height, width = panel.shape[:2]
         delta, sync_label = self._sync_state()
@@ -702,7 +963,10 @@ class DualLiveLineCaller(DualCameraProcessor):
             1,
             cv2.LINE_AA,
         )
-        help_text = "q quit   r replay  1/2 replay camera  p snapshot  h help"
+        help_text = (
+            "q quit   [ / ] select bounce   r replay selected"
+            "   1/2 replay camera   p snapshot   h help"
+        )
         cv2.putText(
             panel,
             help_text,
@@ -717,12 +981,14 @@ class DualLiveLineCaller(DualCameraProcessor):
     def _draw_help(self, canvas: np.ndarray) -> None:
         lines = [
             "q / ESC : quit",
-            "r       : replay the latest decision",
+            "[ / ] or , / . : previous / next bounce decision",
+            "r       : replay the selected decision",
             "1 / 2   : choose camera 1 or 2 for the replay",
             "space   : pause / resume inside replay",
             "left/right : step one frame in replay",
             "p       : save a snapshot of this view",
             "h       : toggle this help",
+            "The history panel keeps every bounce; the large panel shows the latest.",
             "Evidence stills, JSON and replays are written for both cameras.",
         ]
         box_w = min(canvas.shape[1] - 30, 560)
@@ -770,6 +1036,10 @@ class DualLiveLineCaller(DualCameraProcessor):
             self._snapshot()
         elif key == ord("h"):
             self._show_help = not self._show_help
+        elif key in (ord("["), ord(",")):
+            self._select_previous_decision()
+        elif key in (ord("]"), ord(".")):
+            self._select_next_decision()
         elif key == ord("1"):
             self._next_replay_camera = "camera1"
             self._print("[gui] replay camera = camera1")
@@ -811,13 +1081,13 @@ class DualLiveLineCaller(DualCameraProcessor):
         self._writer.write(display)
 
     def _open_replay(self) -> None:
-        decision = self._latest_decision
+        decision = self.selected_decision
         if decision is None:
             self._print("[gui] no decision yet; nothing to replay")
             return
         paths = dict(decision.replay_paths)
         if not paths:
-            self._print("[gui] the latest decision has no replay files")
+            self._print(f"[gui] {decision.label} has no replay files")
             return
         camera_id = (
             self._next_replay_camera
@@ -896,16 +1166,32 @@ class DualLiveLineCaller(DualCameraProcessor):
     # -- summary -----------------------------------------------------------
     def _finalize_stats(self) -> None:
         super()._finalize_stats()
+        selected = self.selected_decision
         self.summary["gui"] = {
             "mode": self._mode,
             "display_width": self.display_width,
             "headless": self.headless,
             "record_path": None if self.record_path is None else str(self.record_path),
+            # Backward-compatible single latest decision.
             "latest_decision": (
                 None
                 if self._latest_decision is None
                 else self._latest_decision.to_dict()
             ),
+            # Complete ordered history, including every playback pass.
+            "decisions": [decision.to_dict() for decision in self._decision_history],
+            "decision_count": len(self._decision_history),
+            "selected_decision": (
+                None
+                if selected is None
+                else {
+                    "index": self._selected_decision_index,
+                    "event_id": selected.event_id,
+                    "label": selected.label,
+                }
+            ),
+            "playback_passes": self._playback_passes,
+            "loop_files": self._loop_files,
         }
         self.summary["limitations"] = [
             "Both cameras must be calibrated independently before stereo refinement.",
@@ -930,6 +1216,11 @@ def _build_parser(project_root: Path) -> argparse.ArgumentParser:
         "--config",
         default=str(project_root / "config" / "settings.yaml"),
         help="YAML settings file",
+    )
+    parser.add_argument(
+        "--list-cameras",
+        action="store_true",
+        help="Probe USB camera indices and suggest two devices for the dual pipeline",
     )
     parser.add_argument("--camera1", type=int, help="Camera 1 device index")
     parser.add_argument("--camera2", type=int, help="Camera 2 device index")
@@ -1018,10 +1309,148 @@ def _apply_source(
         camera.loop = True
 
 
+def _resolve_live_sources(
+    root: Path,
+    *,
+    forced: tuple[Optional[int], Optional[int]],
+    fps: int,
+    backend: str,
+    state_path: Optional[Path] = None,
+    log: Callable[[str], None] = print,
+    discover: Optional[Callable[..., object]] = None,
+    validate: Optional[Callable[..., object]] = None,
+) -> tuple[Optional[dict[str, int]], Optional[dict[str, str]], Optional[str]]:
+    """Choose the two live indexes with the validated selection logic.
+
+    Uses the same PnP classification, learned index bindings and feed
+    validation as ``main.py``.  ``forced`` indexes are honored (explicit
+    ``--camera1/--camera2``) but still validated; when both are ``None`` the
+    automatic plan is used and a rejected feed is excluded and re-selected.
+    """
+    from .automation.camera_selection import discover_cameras
+    from .camera.feed_validation import validate_pair
+
+    discover_fn = discover or discover_cameras
+    validate_fn = validate or validate_pair
+    state = state_path or (root / "output" / "camera_state.json")
+
+    first, second = forced
+    if first is not None and second is not None:
+        first, second = int(first), int(second)
+        pair = validate_fn(first, second, fps=fps, backend=backend)
+        if not pair.ok:
+            reasons = [c.reason for c in (pair.first, pair.second) if not c.ok]
+            if pair.duplicate:
+                reasons.append(pair.duplicate_reason)
+            return None, None, (
+                f"forced indexes {first}/{second} failed feed validation: "
+                + "; ".join(reason for reason in reasons if reason)
+                + ". Remove --camera1/--camera2 to let the validated selection pick the cameras."
+            )
+        try:
+            preview = discover_fn(
+                wait_seconds=0.01,
+                max_probes=1,
+                log=None,
+                state_path=state,
+            )
+        except Exception:
+            preview = None
+        if preview is not None and preview.ok and not preview.single:
+            planned = [item.device.index for item in preview.selected]
+            if set(planned) != {first, second}:
+                log(
+                    "[camera] warning: forced indexes "
+                    f"{first}/{second} differ from the validated selection "
+                    f"{planned[0]}/{planned[1]} ({preview.reason}); the forced "
+                    "indexes are used, remove --camera1/--camera2 to use the selection"
+                )
+        return {"camera1": first, "camera2": second}, None, None
+
+    excluded: set[int] = set()
+    for attempt in range(1, 4):
+        plan = discover_fn(
+            wait_seconds=0.0,
+            log=log,
+            state_path=state,
+            exclude_indexes=tuple(sorted(excluded)),
+        )
+        if not plan.ok:
+            return None, None, f"camera selection failed: {plan.reason}"
+        if plan.single:
+            return None, None, (
+                "only one camera is available; the dual window needs two independent "
+                "feeds (use python run_live.py for the single-camera window)"
+            )
+        chosen = (plan.selected[0].device.index, plan.selected[1].device.index)
+        pair = validate_fn(chosen[0], chosen[1], fps=fps, backend=backend)
+        if pair.ok:
+            for note in plan.notes:
+                log(f"[camera] {note}")
+            names = {
+                "camera1": plan.selected[0].label,
+                "camera2": plan.selected[1].label,
+            }
+            return {"camera1": chosen[0], "camera2": chosen[1]}, names, None
+        rejected: list[int] = []
+        if not pair.first.ok:
+            rejected.append(chosen[0])
+            log(f"[camera] rejected camera1 index {chosen[0]}: {pair.first.reason}")
+        if not pair.second.ok:
+            rejected.append(chosen[1])
+            log(f"[camera] rejected camera2 index {chosen[1]}: {pair.second.reason}")
+        if pair.duplicate:
+            rejected.append(chosen[1])
+            log(f"[camera] rejected duplicate feeds: {pair.duplicate_reason}")
+        if not rejected:
+            rejected = [chosen[1]]
+        excluded.update(rejected)
+        if attempt < 3:
+            log(f"[camera] re-selecting cameras (attempt {attempt + 1}/3)")
+    return None, None, (
+        "no two valid independent live feeds remain after rejecting black, frozen "
+        "or duplicated feeds; reconnect the cameras and retry"
+    )
+
+
 def main(argv: Optional[list[str]] = None, project_root: Optional[Path] = None) -> int:
     root = Path(project_root or Path.cwd()).resolve()
     parser = _build_parser(root)
     args = parser.parse_args(argv)
+
+    if args.list_cameras:
+        from .automation.camera_selection import discover_cameras
+        from .camera.video_capture import list_cameras
+
+        probes = list_cameras()
+        for index, width, height, backend in probes:
+            print(f"camera {index}: {width}x{height} backend={backend}")
+        if not probes:
+            print("No camera devices responded (connect two USB cameras and retry).")
+            return 1
+        plan = discover_cameras(
+            wait_seconds=0.01,
+            max_probes=1,
+            log=None,
+            state_path=root / "output" / "camera_state.json",
+        )
+        if plan.ok:
+            print(f"[selection] {plan.reason}")
+            for selected in plan.selected:
+                print(
+                    f"  {selected.role}: {selected.label} "
+                    f"index={selected.device.index} verified={selected.identity_verified}"
+                )
+            for note in plan.notes:
+                print(f"  note: {note}")
+        else:
+            print(f"[selection] not ready: {plan.reason}")
+            if len(probes) >= 2:
+                print(
+                    f"[use] --camera1 {probes[0][0]} --camera2 {probes[1][0]} "
+                    "(forced indexes skip the automatic selection)"
+                )
+        return 0
 
     config_path = _resolve_config_path(args.config, root)
     if config_path.exists():
@@ -1068,6 +1497,36 @@ def main(argv: Optional[list[str]] = None, project_root: Optional[Path] = None) 
         print(f"[error] model weights not found: {config.model_path}")
         return 2
 
+    camera_names: Optional[dict[str, str]] = None
+    sources = {cid: config.cameras[cid].source for cid in ("camera1", "camera2")}
+    if (
+        args.video1 is None
+        and args.video2 is None
+        and all(isinstance(source, int) for source in sources.values())
+    ):
+        explicit = args.camera1 is not None or args.camera2 is not None
+        forced = (
+            (int(sources["camera1"]), int(sources["camera2"]))
+            if explicit
+            else (None, None)
+        )
+        camera1 = config.cameras["camera1"]
+        indexes, camera_names, error = _resolve_live_sources(
+            root,
+            forced=forced,
+            fps=int(camera1.fps),
+            backend=str(camera1.backend),
+        )
+        if error or indexes is None:
+            print(f"[camera] {error}")
+            return 2
+        config.cameras["camera1"].source = indexes["camera1"]
+        config.cameras["camera2"].source = indexes["camera2"]
+        print(
+            "[camera] using indexes "
+            f"{indexes['camera1']} and {indexes['camera2']} for camera1/camera2"
+        )
+
     factory = (
         (lambda _cid: ColourThresholdBallDetector())
         if args.detector == "color"
@@ -1084,6 +1543,7 @@ def main(argv: Optional[list[str]] = None, project_root: Optional[Path] = None) 
         record_path=args.record,
         display_width=args.display_width,
         verbose=not config.processing.quiet,
+        camera_names=camera_names,
     )
     return caller.run(max_seconds=args.max_seconds)
 

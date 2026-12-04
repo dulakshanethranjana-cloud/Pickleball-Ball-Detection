@@ -48,6 +48,9 @@ def test_binocular_contact_accuracy() -> None:
         assert fit.contact_time == pytest.approx(truth_time, abs=0.08)
         assert fit.contact.uncertainty_ft < 0.6
         assert fit.reprojection_rms_px < 2.0
+        # The contact instant comes from the per-view hinge fit, not from the
+        # blurred triangulated-height roots.
+        assert any("hinge" in note for note in fit.contact.notes), fit.contact.notes
 
 
 def test_binocular_requires_common_frames() -> None:

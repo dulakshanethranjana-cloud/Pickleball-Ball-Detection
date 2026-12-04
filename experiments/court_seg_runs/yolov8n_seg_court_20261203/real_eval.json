@@ -1,0 +1,2327 @@
+{
+  "created_utc": "2026-12-03T11:40:15+00:00",
+  "model": "experiments/court_seg_runs/yolov8n_seg_court_20261203/weights/best.pt",
+  "model_sha256": "b10c21c120dca6c500dcb1474ae65602eaf4d144a79892e1dfedd61547229fff",
+  "device": "cpu",
+  "imgsz": 640,
+  "conf": 0.25,
+  "note": "No pixel ground truth exists for these frames. Paint alignment and label-set agreement are proxies, not accuracy.",
+  "broadcast": {
+    "dir": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\pseudo_demo\\images",
+    "summary": {
+      "images": 53,
+      "images_with_detection": 53,
+      "images_with_aligned_line": 53,
+      "images_with_three_aligned": 28,
+      "lines_total": 176,
+      "lines_paint_aligned": 149,
+      "aligned_by_class": {
+        "sideline": 128,
+        "centerline": 7,
+        "baseline": 14
+      },
+      "timing_ms": {
+        "mean": 279.4,
+        "p50": 168.4,
+        "p95": 319.4
+      }
+    },
+    "records": [
+      {
+        "image": "demo1_f0000.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.959,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.919,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 4424.7
+      },
+      {
+        "image": "demo1_f0015.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.966,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.92,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.309,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.272,
+            "median_px": 1.91,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "sideline": 3,
+          "centerline": 1
+        },
+        "inference_ms": 123.8
+      },
+      {
+        "image": "demo1_f0030.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.391,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.967,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.921,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.295,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 134.3
+      },
+      {
+        "image": "demo1_f0045.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.317,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "baseline",
+            "conf": 0.259,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.968,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.916,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.304,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 5,
+        "classes": {
+          "baseline": 2,
+          "sideline": 3
+        },
+        "inference_ms": 132.0
+      },
+      {
+        "image": "demo1_f0060.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.97,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.916,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.349,
+            "median_px": 15.81,
+            "hit3": 0.1,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.29,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 4
+        },
+        "inference_ms": 124.7
+      },
+      {
+        "image": "demo1_f0075.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.969,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.869,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.298,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 3
+        },
+        "inference_ms": 123.0
+      },
+      {
+        "image": "demo1_f0090.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.31,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.967,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.912,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.275,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 112.9
+      },
+      {
+        "image": "demo1_f0105.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.254,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.97,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.919,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.256,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 108.3
+      },
+      {
+        "image": "demo1_f0120.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.919,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.895,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.749,
+            "median_px": 69.4,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 3
+        },
+        "inference_ms": 127.1
+      },
+      {
+        "image": "demo1_f0135.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.923,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.921,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.385,
+            "median_px": 46.52,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.333,
+            "median_px": 0.0,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 4
+        },
+        "inference_ms": 142.0
+      },
+      {
+        "image": "demo1_f0150.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.416,
+            "median_px": 0.0,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.962,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.918,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.298,
+            "median_px": 42.74,
+            "hit3": 0.05,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.251,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 4
+        },
+        "inference_ms": 178.1
+      },
+      {
+        "image": "demo1_f0165.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.291,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.968,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.91,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.513,
+            "median_px": 20.06,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.261,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 4
+        },
+        "inference_ms": 200.3
+      },
+      {
+        "image": "demo1_f0180.jpg",
+        "detections": 6,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.251,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.969,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.901,
+            "median_px": 38.36,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.877,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.567,
+            "median_px": 38.57,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.271,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 5
+        },
+        "inference_ms": 206.3
+      },
+      {
+        "image": "demo1_f0195.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.255,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.967,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.838,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.262,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 185.4
+      },
+      {
+        "image": "demo1_f0210.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.261,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.967,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.932,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.26,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 188.5
+      },
+      {
+        "image": "demo1_f0225.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.263,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.968,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.917,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.27,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.257,
+            "median_px": 3.82,
+            "hit3": 0.0,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3,
+          "centerline": 1
+        },
+        "inference_ms": 202.7
+      },
+      {
+        "image": "demo2_f0000.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.901,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.704,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.288,
+            "median_px": 7.04,
+            "hit3": 0.125,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 3
+        },
+        "inference_ms": 246.9
+      },
+      {
+        "image": "demo2_f0015.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.902,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.755,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.325,
+            "median_px": 11.06,
+            "hit3": 0.075,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "centerline",
+            "conf": 0.258,
+            "median_px": 1.91,
+            "hit3": 0.85,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 3,
+          "centerline": 1
+        },
+        "inference_ms": 191.3
+      },
+      {
+        "image": "demo2_f0030.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.891,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.737,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 207.9
+      },
+      {
+        "image": "demo2_f0045.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.87,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.739,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.399,
+            "median_px": 3.76,
+            "hit3": 0.4,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "centerline",
+            "conf": 0.32,
+            "median_px": 1.37,
+            "hit3": 0.85,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 2,
+          "centerline": 2
+        },
+        "inference_ms": 225.4
+      },
+      {
+        "image": "demo2_f0060.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.813,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.736,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.298,
+            "median_px": 10.92,
+            "hit3": 0.075,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "centerline",
+            "conf": 0.38,
+            "median_px": 3.69,
+            "hit3": 0.475,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 3,
+          "centerline": 1
+        },
+        "inference_ms": 229.5
+      },
+      {
+        "image": "demo2_f0075.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.857,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.742,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.252,
+            "median_px": 11.27,
+            "hit3": 0.125,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "centerline",
+            "conf": 0.399,
+            "median_px": 3.76,
+            "hit3": 0.375,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "centerline",
+            "conf": 0.279,
+            "median_px": 1.91,
+            "hit3": 0.675,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 3,
+          "centerline": 2
+        },
+        "inference_ms": 257.3
+      },
+      {
+        "image": "demo2_f0090.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.893,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.773,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.343,
+            "median_px": 1.91,
+            "hit3": 0.725,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 2,
+          "centerline": 1
+        },
+        "inference_ms": 244.4
+      },
+      {
+        "image": "demo2_f0105.jpg",
+        "detections": 6,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.888,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.862,
+            "median_px": 0.0,
+            "hit3": 0.925,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.343,
+            "median_px": 7.04,
+            "hit3": 0.2,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.253,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.277,
+            "median_px": 1.91,
+            "hit3": 0.875,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.274,
+            "median_px": 3.69,
+            "hit3": 0.325,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "sideline": 4,
+          "centerline": 2
+        },
+        "inference_ms": 241.9
+      },
+      {
+        "image": "demo2_f0120.jpg",
+        "detections": 5,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.887,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.813,
+            "median_px": 0.0,
+            "hit3": 0.8,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.379,
+            "median_px": 2.74,
+            "hit3": 0.575,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.309,
+            "median_px": 7.72,
+            "hit3": 0.15,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.295,
+            "median_px": 0.0,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "sideline": 5
+        },
+        "inference_ms": 534.3
+      },
+      {
+        "image": "demo2_f0135.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.896,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.787,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.287,
+            "median_px": 8.41,
+            "hit3": 0.15,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.266,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 4
+        },
+        "inference_ms": 316.2
+      },
+      {
+        "image": "demo2_f0150.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.907,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.789,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.287,
+            "median_px": 8.88,
+            "hit3": 0.125,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.272,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 4
+        },
+        "inference_ms": 234.4
+      },
+      {
+        "image": "demo_f0000.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.366,
+            "median_px": 2.87,
+            "hit3": 0.625,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.967,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.922,
+            "median_px": 1.37,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.253,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 4,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 222.4
+      },
+      {
+        "image": "demo_f0015.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.4,
+            "median_px": 2.8,
+            "hit3": 0.625,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.977,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.926,
+            "median_px": 1.64,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "baseline": 1,
+          "sideline": 2
+        },
+        "inference_ms": 205.0
+      },
+      {
+        "image": "demo_f0030.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.458,
+            "median_px": 4.03,
+            "hit3": 0.3,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.976,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.925,
+            "median_px": 1.37,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.442,
+            "median_px": 18.77,
+            "hit3": 0.075,
+            "samples": 40,
+            "paint_aligned": false
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "baseline": 1,
+          "sideline": 3
+        },
+        "inference_ms": 200.9
+      },
+      {
+        "image": "demo_f0045.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.959,
+            "median_px": 0.0,
+            "hit3": 0.9,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.923,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.273,
+            "median_px": 1.37,
+            "hit3": 0.875,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 3
+        },
+        "inference_ms": 178.9
+      },
+      {
+        "image": "demo_f0060.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.953,
+            "median_px": 1.37,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.926,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.887,
+            "median_px": 1.37,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 3
+        },
+        "inference_ms": 147.4
+      },
+      {
+        "image": "demo_f0075.jpg",
+        "detections": 4,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.922,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.901,
+            "median_px": 23.06,
+            "hit3": 0.15,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.509,
+            "median_px": 32.41,
+            "hit3": 0.025,
+            "samples": 40,
+            "paint_aligned": false
+          },
+          {
+            "class": "sideline",
+            "conf": 0.435,
+            "median_px": 0.0,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 4
+        },
+        "inference_ms": 147.7
+      },
+      {
+        "image": "demo_f0090.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "baseline",
+            "conf": 0.258,
+            "median_px": 1.64,
+            "hit3": 0.925,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.971,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.921,
+            "median_px": 1.37,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "baseline": 1,
+          "sideline": 2
+        },
+        "inference_ms": 177.8
+      },
+      {
+        "image": "demo_f0105.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.971,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.91,
+            "median_px": 0.95,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 178.4
+      },
+      {
+        "image": "demo_f0120.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.973,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.929,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 147.0
+      },
+      {
+        "image": "demo_f0135.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.971,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.915,
+            "median_px": 0.95,
+            "hit3": 0.925,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 134.0
+      },
+      {
+        "image": "demo_f0150.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.973,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.91,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 129.9
+      },
+      {
+        "image": "demo_f0165.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.974,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.913,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 128.1
+      },
+      {
+        "image": "demo_f0180.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.912,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 126.4
+      },
+      {
+        "image": "demo_f0195.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.974,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.912,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 126.8
+      },
+      {
+        "image": "demo_f0210.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.911,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 120.0
+      },
+      {
+        "image": "demo_f0225.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.977,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.911,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 124.9
+      },
+      {
+        "image": "demo_f0240.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.908,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 118.9
+      },
+      {
+        "image": "demo_f0255.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.971,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.911,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 120.0
+      },
+      {
+        "image": "demo_f0270.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.974,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.901,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 123.0
+      },
+      {
+        "image": "demo_f0285.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.91,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 120.0
+      },
+      {
+        "image": "demo_f0300.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.973,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.91,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "centerline",
+            "conf": 0.275,
+            "median_px": 1.91,
+            "hit3": 0.875,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 3,
+        "classes": {
+          "sideline": 2,
+          "centerline": 1
+        },
+        "inference_ms": 125.7
+      },
+      {
+        "image": "demo_f0315.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.906,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 126.9
+      },
+      {
+        "image": "demo_f0330.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.973,
+            "median_px": 0.0,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.903,
+            "median_px": 0.95,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 135.6
+      },
+      {
+        "image": "demo_f0345.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.898,
+            "median_px": 1.37,
+            "hit3": 0.975,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 131.2
+      },
+      {
+        "image": "demo_f0360.jpg",
+        "detections": 2,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.971,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.911,
+            "median_px": 1.91,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 131.5
+      },
+      {
+        "image": "demo_f0375.jpg",
+        "detections": 3,
+        "lines": [
+          {
+            "class": "sideline",
+            "conf": 0.972,
+            "median_px": 0.0,
+            "hit3": 1.0,
+            "samples": 40,
+            "paint_aligned": true
+          },
+          {
+            "class": "sideline",
+            "conf": 0.905,
+            "median_px": 1.37,
+            "hit3": 0.95,
+            "samples": 40,
+            "paint_aligned": true
+          }
+        ],
+        "paint_aligned_lines": 2,
+        "classes": {
+          "sideline": 2
+        },
+        "inference_ms": 133.9
+      }
+    ]
+  },
+  "photos": {
+    "dir": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\raw",
+    "note": "agreement with reviewer label set, not accuracy",
+    "per_status": {
+      "accepted": {
+        "images": 3,
+        "fired": 3
+      },
+      "negative": {
+        "images": 51,
+        "fired": 50
+      },
+      "rejected": {
+        "images": 3,
+        "fired": 3
+      }
+    },
+    "records": [
+      {
+        "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+        "review": "negative",
+        "detections": 10
+      },
+      {
+        "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+        "review": "negative",
+        "detections": 10
+      },
+      {
+        "image": "wikimedia__Aerial_Pickleball_Courts.jpg",
+        "review": "accepted",
+        "detections": 33
+      },
+      {
+        "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+        "review": "negative",
+        "detections": 20
+      },
+      {
+        "image": "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+        "review": "negative",
+        "detections": 28
+      },
+      {
+        "image": "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+        "review": "accepted",
+        "detections": 36
+      },
+      {
+        "image": "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+        "review": "negative",
+        "detections": 38
+      },
+      {
+        "image": "wikimedia__Clara_Lauterbach_Park_Bartonville_20231115_0003.jpg",
+        "review": "negative",
+        "detections": 4
+      },
+      {
+        "image": "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+        "review": "negative",
+        "detections": 6
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+        "review": "negative",
+        "detections": 10
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+        "review": "negative",
+        "detections": 4
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Court_Rules.jpg",
+        "review": "negative",
+        "detections": 17
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg",
+        "review": "negative",
+        "detections": 13
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+        "review": "negative",
+        "detections": 9
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg",
+        "review": "negative",
+        "detections": 12
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+        "review": "negative",
+        "detections": 13
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_East.jpg",
+        "review": "negative",
+        "detections": 9
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_West.jpg",
+        "review": "negative",
+        "detections": 7
+      },
+      {
+        "image": "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+        "review": "negative",
+        "detections": 6
+      },
+      {
+        "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_04.jpg",
+        "review": "negative",
+        "detections": 18
+      },
+      {
+        "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_05.jpg",
+        "review": "negative",
+        "detections": 16
+      },
+      {
+        "image": "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_06.jpg",
+        "review": "negative",
+        "detections": 11
+      },
+      {
+        "image": "wikimedia__Jones_Beach_West_Games_Area_2021a.jpg",
+        "review": "negative",
+        "detections": 11
+      },
+      {
+        "image": "wikimedia__Jones_Beach_West_Games_Area_2021b.jpg",
+        "review": "negative",
+        "detections": 9
+      },
+      {
+        "image": "wikimedia__McKey_Park_pickleball_courts.jpg",
+        "review": "negative",
+        "detections": 10
+      },
+      {
+        "image": "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+        "review": "negative",
+        "detections": 6
+      },
+      {
+        "image": "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+        "review": "negative",
+        "detections": 36
+      },
+      {
+        "image": "wikimedia__Newport_Beach_Doubles_Shootout_Amateur_Play.jpg",
+        "review": "negative",
+        "detections": 2
+      },
+      {
+        "image": "wikimedia__Opelika_Sportsplex_Pickleball_Court.jpg",
+        "review": "negative",
+        "detections": 27
+      },
+      {
+        "image": "wikimedia__Outdoor_blue_pickleball_court_brown_nets3.jpg",
+        "review": "negative",
+        "detections": 23
+      },
+      {
+        "image": "wikimedia__Outdoor_blue_white_pickleball_court_nets_temporary2.jpg",
+        "review": "negative",
+        "detections": 30
+      },
+      {
+        "image": "wikimedia__Outdoor_pickleball_courts.jpg",
+        "review": "accepted",
+        "detections": 34
+      },
+      {
+        "image": "wikimedia__Outdoor_temporary_pickleball_court_nets5.jpg",
+        "review": "negative",
+        "detections": 34
+      },
+      {
+        "image": "wikimedia__Parc_du_Pr_-Vert_terrains_de_pickleball.jpg",
+        "review": "negative",
+        "detections": 16
+      },
+      {
+        "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_01.jpg",
+        "review": "rejected",
+        "detections": 37
+      },
+      {
+        "image": "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_02.jpg",
+        "review": "rejected",
+        "detections": 36
+      },
+      {
+        "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_1.jpg",
+        "review": "negative",
+        "detections": 12
+      },
+      {
+        "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_2.jpg",
+        "review": "rejected",
+        "detections": 6
+      },
+      {
+        "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+        "review": "negative",
+        "detections": 9
+      },
+      {
+        "image": "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_at_Airline_Hwy.jpg",
+        "review": "negative",
+        "detections": 10
+      },
+      {
+        "image": "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+        "review": "negative",
+        "detections": 1
+      },
+      {
+        "image": "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+        "review": "negative",
+        "detections": 32
+      },
+      {
+        "image": "wikimedia__Pickleball_Pros.jpg",
+        "review": "negative",
+        "detections": 7
+      },
+      {
+        "image": "wikimedia__Pickleballs_on_Court.jpg",
+        "review": "negative",
+        "detections": 3
+      },
+      {
+        "image": "wikimedia__Queanbeyan_Park_Tennis_and_Pickleball_courts.jpg",
+        "review": "negative",
+        "detections": 3
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_01.jpg",
+        "review": "negative",
+        "detections": 0
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_02.jpg",
+        "review": "negative",
+        "detections": 2
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_03.jpg",
+        "review": "negative",
+        "detections": 3
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+        "review": "negative",
+        "detections": 4
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_05.jpg",
+        "review": "negative",
+        "detections": 4
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+        "review": "negative",
+        "detections": 2
+      },
+      {
+        "image": "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+        "review": "negative",
+        "detections": 8
+      },
+      {
+        "image": "wikimedia__Short_mat_bowls_in_Pickleball_room.jpg",
+        "review": "negative",
+        "detections": 36
+      },
+      {
+        "image": "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg",
+        "review": "negative",
+        "detections": 19
+      },
+      {
+        "image": "wikimedia__Starr-170615-0195-Ficus_benjamina-view_courts_set_for_pickleball_gym-Midway_Gym_Town_Sand_Island-Midway_Atoll_3596354330.jpg",
+        "review": "negative",
+        "detections": 28
+      },
+      {
+        "image": "wikimedia__t_k_s_labda.jpg",
+        "review": "negative",
+        "detections": 33
+      },
+      {
+        "image": "wikimedia__Wollman_Rink_CityPickle_2023_jeh.jpg",
+        "review": "negative",
+        "detections": 4
+      }
+    ]
+  }
+}

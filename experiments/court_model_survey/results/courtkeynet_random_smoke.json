@@ -1,0 +1,159 @@
+{
+  "tool": "CourtKeyNet (Octave Feature Extractor + Polar Transform Attention)",
+  "weights": {
+    "mode": "random-init (NOT a real prediction)"
+  },
+  "images_dir": "C:\\Users\\HP\\Documents\\Qoder\\Pickleball-AI-GitHub\\data\\court_lines\\raw\\images",
+  "input_size": 640,
+  "device": "cpu",
+  "timing_ms": {
+    "n": 2,
+    "mean_ms": 1356.31,
+    "p50_ms": 1356.31,
+    "p95_ms": 1521.07,
+    "min_ms": 1173.26,
+    "max_ms": 1539.37
+  },
+  "summary": {
+    "total": 2,
+    "success": 1,
+    "success_rate": 0.5,
+    "failures": 1
+  },
+  "geometry": {
+    "convex_fraction": 0.5,
+    "mean_area_fraction": 0.0,
+    "min_area_fraction": 0.0,
+    "max_area_fraction": 0.0
+  },
+  "records": [
+    {
+      "image": "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+      "ok": true,
+      "image_shape": [
+        862,
+        1920
+      ],
+      "corners_px": [
+        [
+          920.95,
+          410.08
+        ],
+        [
+          921.01,
+          410.11
+        ],
+        [
+          920.82,
+          410.03
+        ],
+        [
+          920.78,
+          410.01
+        ]
+      ],
+      "kpts_norm": [
+        [
+          0.47966,
+          0.47574
+        ],
+        [
+          0.47969,
+          0.47577
+        ],
+        [
+          0.47959,
+          0.47567
+        ],
+        [
+          0.47958,
+          0.47565
+        ]
+      ],
+      "heatmap_peaks": [
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05
+      ],
+      "heatmap_min_peak": 1e-05,
+      "heatmap_entropy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "heatmap_shape": [
+        320,
+        320
+      ],
+      "area_fraction": 0.0,
+      "convex": true,
+      "latency_ms": 1539.37
+    },
+    {
+      "image": "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+      "ok": true,
+      "image_shape": [
+        1440,
+        1920
+      ],
+      "corners_px": [
+        [
+          921.07,
+          684.96
+        ],
+        [
+          921.14,
+          685.01
+        ],
+        [
+          920.9,
+          684.85
+        ],
+        [
+          920.89,
+          684.83
+        ]
+      ],
+      "kpts_norm": [
+        [
+          0.47972,
+          0.47566
+        ],
+        [
+          0.47976,
+          0.4757
+        ],
+        [
+          0.47964,
+          0.47559
+        ],
+        [
+          0.47963,
+          0.47558
+        ]
+      ],
+      "heatmap_peaks": [
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05
+      ],
+      "heatmap_min_peak": 1e-05,
+      "heatmap_entropy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "heatmap_shape": [
+        320,
+        320
+      ],
+      "area_fraction": 0.0,
+      "convex": false,
+      "latency_ms": 1173.26
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "report": "court model survey comparison",
+  "images": 57,
+  "device": "cpu",
+  "weights": {
+    "pickleball_court_yolov8pose_best.pt": {
+      "bytes": 6485080,
+      "sha256": "B4D7408ECA2D036FB0F8FAC8854BEFC364C93CFCF3DB5481C4EF682EE11811F3"
+    },
+    "tennis_court_detector_original.pth": {
+      "bytes": 42312975,
+      "sha256": "09AA8C4338459BA1D643F2DC329F45F464DEDEC3720FCCC1A4ABFD1F7B464D04"
+    },
+    "tennis_keypoints_model.pth": {
+      "bytes": 94582426,
+      "sha256": "16EBB7E46DC88247440C86B388E4F07F0D4ABB76CE0A01A22925D3163F7FB7F3"
+    }
+  },
+  "models": {
+    "classical_opencv": {
+      "detected": 8,
+      "total": 57,
+      "detection_rate": 0.1404,
+      "by_method": {
+        "no-quadrilateral": 29,
+        "no-valid-court": 20,
+        "line-family": 8
+      },
+      "latency_ms": {
+        "n": 57,
+        "mean_ms": 1178.63,
+        "p50_ms": 706.89,
+        "p95_ms": 3126.84,
+        "min_ms": 135.39,
+        "max_ms": 4164.13
+      },
+      "strict_reliable": 8,
+      "line_evidence_supported": null,
+      "intersection_geometry_and_line_evidence": null,
+      "note": "classical baseline; no neural weights"
+    },
+    "pickleball_yolov8pose": {
+      "detected_any_conf": 40,
+      "detected_conf_ge_0_25": 23,
+      "geometry_computed": 32,
+      "strict_reliable": 0,
+      "strict_reliable_images": [],
+      "line_evidence_supported": 7,
+      "line_evidence_images": [
+        "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+        "wikimedia__Pickleball_courts_at_Wollman_Rink_April_2025.jpg",
+        "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg"
+      ],
+      "intersection_geometry_and_line_evidence": 0,
+      "latency_ms": {
+        "n": 57,
+        "mean_ms": 120.9,
+        "p50_ms": 93.87,
+        "p95_ms": 119.23,
+        "min_ms": 74.09,
+        "max_ms": 1496.96
+      },
+      "reasons": {
+        "fewer_than_4_valid_keypoints": 7,
+        "geometry_from_all_keypoints": 7,
+        "low_keypoint_confidence": 10,
+        "too_few_valid_keypoints": 16,
+        "missing_near_or_far": 6,
+        "non_convex_outer": 17,
+        "implausible_area": 6,
+        "high_leave_one_out_error": 27,
+        "homography_failed": 8,
+        "no_detection": 17,
+        "low_box_confidence": 14,
+        "weak_line_support": 11
+      }
+    },
+    "tennis_court_detector": {
+      "geometry_computed": 1,
+      "strict_reliable": 0,
+      "strict_reliable_images": [],
+      "line_evidence_supported": null,
+      "intersection_geometry_and_line_evidence": 0,
+      "latency_ms": {
+        "n": 57,
+        "mean_ms": 2134.32,
+        "p50_ms": 2024.34,
+        "p95_ms": 2517.65,
+        "min_ms": 1573.18,
+        "max_ms": 4226.54
+      },
+      "note": "refuses on pickleball images; no upstream LICENSE; research-only"
+    },
+    "tennis_resnet50": {
+      "geometry_computed": 57,
+      "strict_reliable": 3,
+      "strict_reliable_images": [
+        "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+        "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_04.jpg",
+        "wikimedia__t_k_s_labda.jpg"
+      ],
+      "geometry_only_reliable": 43,
+      "geometry_only_reliable_images": [
+        "wikimedia__20251212_pickleball_pitch_poliforum_playa_del_carmen.jpg",
+        "wikimedia__A_Fair-way_SE_versenyz_i_pickleball-edz_se.jpg",
+        "wikimedia__Aerial_Pickleball_Courts.jpg",
+        "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_001_-_Pier_2_Pickleball_Courts.jpg",
+        "wikimedia__Brooklyn_Bridge_Park_td_2026-02-13_003_-_Pier_2_Pickleball_Courts.jpg",
+        "wikimedia__Chesterfield_Mall_Former_Carousel.jpg",
+        "wikimedia__Chesterfield_Mall_Former_Food_Court.jpg",
+        "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_North.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Court_Rules.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_1-3.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_10-12.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_4-6.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Pickleball_Paddle_Stacking_West.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Titletown_Pickleball_Banner.jpg",
+        "wikimedia__Hunter_s_Pt_Community_Pk_td_2023-08-21_04.jpg",
+        "wikimedia__Jones_Beach_West_Games_Area_2021a.jpg",
+        "wikimedia__Jones_Beach_West_Games_Area_2021b.jpg",
+        "wikimedia__McKey_Park_pickleball_courts.jpg",
+        "wikimedia__McKey_Park_pickleball_outside_fence.jpg",
+        "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+        "wikimedia__Newport_Beach_Doubles_Shootout_Amateur_Play.jpg",
+        "wikimedia__Opelika_Sportsplex_Pickleball_Court.jpg",
+        "wikimedia__Outdoor_pickleball_courts.jpg",
+        "wikimedia__Parc_du_Pr_-Vert_terrains_de_pickleball.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_2.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_at_Airline_Hwy.jpg",
+        "wikimedia__Pickleball_Pros.jpg",
+        "wikimedia__Pickleball_court_in_La_Crosse_Wisconsin_01.jpg",
+        "wikimedia__Pickleball_hall_with_Short_mat_bowls_rink.jpg",
+        "wikimedia__Pickleballs_on_Court.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_02.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_03.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_05.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+        "wikimedia__Short_mat_bowls_in_Pickleball_room.jpg",
+        "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg",
+        "wikimedia__Wollman_Rink_CityPickle_2023_jeh.jpg",
+        "wikimedia__t_k_s_labda.jpg"
+      ],
+      "line_evidence_supported": 10,
+      "line_evidence_images": [
+        "wikimedia__Guangzhou_Metro_Pickleball_Center_Pazhou_Station_Guangzhou_Metro_20251002.jpg",
+        "wikimedia__Harry_B._Anderson_Tennis_Center_-_Central_Pickleball_Courts_Entrance_South.jpg",
+        "wikimedia__Milwaukee_November_2022_34_Plankinton_Arcade_pickleball_court.jpg",
+        "wikimedia__Pickleball_Court_Metairie_Louisiana_July_2025_-_3.jpg",
+        "wikimedia__Pickleball_Pros.jpg",
+        "wikimedia__Pickleballs_on_Court.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_04.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_06.jpg",
+        "wikimedia__RR_Pickleball_Court_011624_07.jpg",
+        "wikimedia__Sports_Court_Harmony_of_the_Seas_2025.jpg"
+      ],
+      "intersection_strict_and_line_evidence": 0,
+      "intersection_geometry_only_and_line_evidence": 10,
+      "latency_ms": {
+        "n": 57,
+        "mean_ms": 162.72,
+        "p50_ms": 156.66,
+        "p95_ms": 201.34,
+        "min_ms": 120.32,
+        "max_ms": 290.77
+      },
+      "note": "no confidence head; upstream LICENSE missing; research-only. geometry_only is a looser gate that drops the tennis-grid reprojection check."
+    }
+  },
+  "intersection_all_checks": {
+    "pickleball_yolov8pose_strict_and_line": 0,
+    "tennis_resnet50_strict_and_line": 0,
+    "tennis_resnet50_geometry_only_and_line": 10,
+    "tennis_court_detector_strict_and_line": 0
+  },
+  "decision": {
+    "promote": false,
+    "reason": "No neural model passes both an independent geometry gate and an independent bright-ridge line-evidence check. The local labelled set is far below the 300-image training gate. Production remains on the classical fallback."
+  }
+}
