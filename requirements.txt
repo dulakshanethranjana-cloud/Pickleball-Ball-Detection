@@ -1,4 +1,15 @@
-# Pickleball AI - runtime dependencies (CPU-only, no paid services, no GPU required)
+# Pickleball AI - runtime dependencies (CPU-first; no paid services, no GPU required)
+# The same requirements work on CPU-only and NVIDIA-GPU machines.
+#   CPU-only PyTorch (recommended default for 8 GB / i5 targets):
+#       pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   NVIDIA GPU acceleration (optional; requires a compatible NVIDIA driver installed
+#   manually - this project never downloads or installs GPU drivers or packages).
+#   Pick the CUDA wheel matching your driver from https://pytorch.org/get-started/locally/
+#   (example only - the index name changes with CUDA releases):
+#       pip install torch --index-url https://download.pytorch.org/whl/cu124
+# Device selection is automatic: detection.device: auto -> CUDA when a real GPU
+# allocation succeeds, else CPU; failed CUDA load/inference falls back to CPU.
+# Physical NVIDIA GPU validation has not yet been performed - see docs/DEVICE_COMPATIBILITY.md.
 numpy>=1.26
 opencv-python>=4.8
 PyYAML>=6.0

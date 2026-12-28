@@ -14,6 +14,8 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any
 
+from hardware import is_cuda_device, ultralytics_device_arg
+
 os.environ.setdefault("YOLO_VERBOSE", "False")
 
 
@@ -74,6 +76,11 @@ class DetectorBase:
         self.iou = float(iou)
         self.max_detections = int(max_detections)
         self.device = device
+        # device selection bookkeeping (filled by detection_manager.build_detector)
+        self.device_requested: str | None = None
+        self.device_fallback = False
+        self.device_reason = ""
+        self.device_selection: dict[str, Any] = {}
         self.class_names = tuple(class_names)
         self.expected_sha256 = expected_sha256
         self._model = None
@@ -170,6 +177,9 @@ class DetectorBase:
             "iou": self.iou,
             "max_detections": self.max_detections,
             "device": self.device,
+            "device_requested": self.device_requested,
+            "device_fallback": bool(self.device_fallback),
+            "device_reason": self.device_reason,
             "load_seconds": round(self.load_seconds, 3),
             "ultralytics_version": self._ultralytics_version(),
             # uniform across every registered detector so reports can compare them directly
@@ -191,6 +201,41 @@ class DetectorBase:
             return None
 
     # -- inference -----------------------------------------------------------
+    def _cuda_active(self) -> bool:
+        return is_cuda_device(self.device)
+
+    def _fallback_to_cpu(self, exc: BaseException) -> bool:
+        """Switch this detector to CPU after a CUDA error. Returns True if it switched.
+
+        Called at most once per detector: after the switch `_cuda_active()` is False,
+        so a second failure is handled by the normal per-frame error path.
+        """
+        if not self._cuda_active():
+            return False
+        reason = f"{type(exc).__name__}: {exc}"
+        self.device = "cpu"
+        self.device_fallback = True
+        self.device_reason = f"CUDA error at inference ({reason}) -> switched to CPU"
+        for attr in ("_net", "_model"):
+            obj = getattr(self, attr, None)
+            if obj is not None:
+                try:
+                    obj.to("cpu")
+                except Exception:  # noqa: BLE001 - best effort; predict(device='cpu') will also retry
+                    pass
+        try:
+            print(f"[warn] [{self.model_id}] CUDA failed ({reason[:160]}); falling back to CPU")
+        except Exception:  # noqa: BLE001 - printing must never break detection
+            pass
+        return True
+
+    def _run_predict(self, frame):
+        return self._model.predict(
+            source=frame, imgsz=self.imgsz, conf=self.conf, iou=self.iou,
+            max_det=self.max_detections, device=ultralytics_device_arg(self.device),
+            verbose=False,
+        )
+
     def detect(self, frame, camera_id: str | None = None) -> list[Detection]:
         """Run detection on one BGR frame. Never raises for a single bad frame.
 
@@ -204,14 +249,18 @@ class DetectorBase:
             return []
         t0 = time.perf_counter()
         try:
-            results = self._model.predict(
-                source=frame, imgsz=self.imgsz, conf=self.conf, iou=self.iou,
-                max_det=self.max_detections, device=self.device, verbose=False,
-            )
-        except Exception:
-            self.inference_failures += 1
-            self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
-            return []
+            results = self._run_predict(frame)
+        except Exception as exc:  # noqa: BLE001
+            if not self._fallback_to_cpu(exc):
+                self.inference_failures += 1
+                self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
+                return []
+            try:
+                results = self._run_predict(frame)
+            except Exception:  # noqa: BLE001
+                self.inference_failures += 1
+                self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
+                return []
         self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
         self.inference_calls += 1
         return self._parse(results)

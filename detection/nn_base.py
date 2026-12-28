@@ -192,10 +192,24 @@ class NeuralDetectorBase(DetectorBase):
         if frame is None or getattr(frame, "size", 0) == 0:
             return []
         t0 = time.perf_counter()
+        stack = self._temporal_stack(frame, camera_id)
         try:
-            raw = self._infer(self._temporal_stack(frame, camera_id), camera_id)
+            raw = self._infer(stack, camera_id)
+        except Exception as exc:  # noqa: BLE001
+            if not self._fallback_to_cpu(exc):
+                self.inference_failures += 1
+                self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
+                return []
+            # same frame window (do not advance the temporal stack twice); net was moved to CPU
+            try:
+                raw = self._infer(stack, camera_id)
+            except Exception:  # noqa: BLE001
+                self.inference_failures += 1
+                self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
+                return []
+        try:
             dets = self._to_detections(raw, (int(frame.shape[0]), int(frame.shape[1])))
-        except Exception:
+        except Exception:  # noqa: BLE001
             self.inference_failures += 1
             self.last_inference_ms = (time.perf_counter() - t0) * 1000.0
             return []

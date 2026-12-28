@@ -10,6 +10,7 @@ Maintenance commands:
     python main.py --list-combos            list every test combination + availability
     python main.py --config <yaml> --dry-run   load model/tracker/calibration, no cameras
     python main.py --config <yaml> --self-test static checks only (no heavy imports)
+    python main.py --device auto|cpu|cuda  override config detection.device (default: auto)
 """
 from __future__ import annotations
 
@@ -176,6 +177,9 @@ def cmd_self_test(config_path: str) -> int:
     print("== Pickleball AI self-test ==")
     missing = _missing_modules()
     check(not missing, "python dependencies", "missing: " + ", ".join(missing) if missing else f"python {sys.version.split()[0]}")
+    from hardware import detect_hardware, describe_hardware
+    hw = detect_hardware()
+    check(True, "execution device", describe_hardware(hw))
     weights = verify_weights(PROJECT_ROOT)
     with_weights = [w for w in weights if w.get("weights_available", True)]
     check(all(w["exists"] and w.get("sha256_ok") for w in with_weights),
@@ -228,6 +232,9 @@ def cmd_run(args) -> int:
     except Exception as exc:  # noqa: BLE001
         print(f"[error] cannot load config {args.config}: {exc}")
         return EXIT_CONFIG
+    if getattr(args, "device", None):
+        # explicit CLI override for benchmarking/ troubleshooting (auto | cpu | cuda[:N])
+        cfg.setdefault("detection", {})["device"] = args.device
     issues = validate_config(cfg)
     if issues:
         print("[error] invalid configuration:")
@@ -243,6 +250,10 @@ def cmd_run(args) -> int:
     print(f" model  : {cfg['detection']['model']}   tracker: {cfg['tracking']['method']}"
           f"   motion filter: {cfg['tracking'].get('motion_filter', 'none')}")
     print(f" camera : mode={cfg['camera']['mode']}   calibration: mode={cfg['calibration']['mode']}")
+    from hardware import describe_hardware, resolve_device
+    sel_preview = resolve_device(str(cfg["detection"].get("device", "auto")))
+    print(f" device : {sel_preview['device']}  (requested={sel_preview['requested']}; {sel_preview['reason']})")
+    print(f" hardware: {describe_hardware(sel_preview['hardware'])}")
 
     pipeline = PickleballPipeline(cfg, PROJECT_ROOT)
     try:
@@ -260,6 +271,8 @@ def cmd_run(args) -> int:
     m = desc["model"]
     print(f" [ok] detector loaded: {m.get('display_name')}  sha256={str(m.get('sha256'))[:16]}...  "
           f"params={m.get('parameters')}  classes={m.get('names')}  load={m.get('load_seconds')} s")
+    print(f" [ok] execution device: {m.get('device')}  requested={m.get('device_requested') or 'auto'}"
+          f"  fallback={bool(m.get('device_fallback'))}  ({m.get('device_reason') or 'n/a'})")
     print(f" [ok] tracker ready   : {desc['tracker'].get('name')}  motion_filter={desc['motion_filter']}")
     cal = desc["calibration"]
     if pipeline.stereo is None:
@@ -320,6 +333,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-frames", type=int, default=None, help="stop after N frame pairs")
     p.add_argument("--duration", type=float, default=None, help="stop after N seconds of stream time")
     p.add_argument("--dry-run", action="store_true", help="load model/tracker/calibration only, do not open cameras")
+    p.add_argument("--device", default=None,
+                   help="execution device override: auto | cpu | cuda[:N] (default: config detection.device, auto)")
     p.add_argument("--no-warmup", action="store_true", help="skip detector warmup inference")
     return p
 

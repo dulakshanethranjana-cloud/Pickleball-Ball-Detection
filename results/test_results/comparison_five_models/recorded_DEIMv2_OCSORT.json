@@ -47,9 +47,9 @@
     },
     "session": "DEIMv2_OCSORT",
     "outputs": {
-      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\DEIMv2_OCSORT_20261228_003845\\frames.jsonl",
-      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\DEIMv2_OCSORT_20261228_003845\\dashboard_final.png",
-      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\DEIMv2_OCSORT_20261228_003845\\summary.json"
+      "tracking_jsonl": "results\\tracking_data\\DEIMv2_OCSORT_20261228_003845\\frames.jsonl",
+      "dashboard_final_png": "results\\test_results\\DEIMv2_OCSORT_20261228_003845\\dashboard_final.png",
+      "summary_json": "results\\test_results\\DEIMv2_OCSORT_20261228_003845\\summary.json"
     }
   }
 }

@@ -47,9 +47,9 @@
     },
     "session": "TrackNetV3_BYTETRACK",
     "outputs": {
-      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\TrackNetV3_BYTETRACK_20261228_011127\\frames.jsonl",
-      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\dashboard_final.png",
-      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\summary.json"
+      "tracking_jsonl": "results\\tracking_data\\TrackNetV3_BYTETRACK_20261228_011127\\frames.jsonl",
+      "dashboard_final_png": "results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\dashboard_final.png",
+      "summary_json": "results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\summary.json"
     }
   }
 }

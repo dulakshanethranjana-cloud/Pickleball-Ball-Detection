@@ -148,9 +148,9 @@
     },
     "session": "YOLOv8n_ball_BYTETRACK",
     "outputs": {
-      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLOv8n_ball_BYTETRACK_20261227_203001\\frames.jsonl",
-      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203001\\dashboard_final.png",
-      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203001\\summary.json"
+      "tracking_jsonl": "results\\tracking_data\\YOLOv8n_ball_BYTETRACK_20261227_203001\\frames.jsonl",
+      "dashboard_final_png": "results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203001\\dashboard_final.png",
+      "summary_json": "results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203001\\summary.json"
     }
   }
 }

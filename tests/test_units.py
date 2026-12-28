@@ -761,6 +761,143 @@ def test_dashboard_renders_all_states_without_error():
     assert est.update(0.0, None).message.startswith("no valid triangulation")
 
 
+def test_device_selection_and_cuda_fallback():
+    from hardware import (detect_hardware, is_cuda_device, resolve_device,
+                          ultralytics_device_arg)
+    cpu_hw = {"cuda": {"available": False, "reason": "unit test: no CUDA",
+                       "device_count": 0, "devices": []}}
+    gpu_hw = {"cuda": {"available": True, "reason": "CUDA available", "device_count": 2,
+                       "devices": [{"index": 0, "name": "Fake GPU 0"},
+                                   {"index": 1, "name": "Fake GPU 1"}]}}
+    # auto: GPU when usable, CPU otherwise
+    r = resolve_device("auto", hardware=cpu_hw)
+    assert r["device"] == "cpu" and r["accelerator"] == "cpu" and r["fallback"] is False
+    r = resolve_device("auto", hardware=gpu_hw)
+    assert r["device"] == "cuda:0" and r["accelerator"] == "cuda" and r["fallback"] is False
+    # explicit cpu always wins
+    r = resolve_device("cpu", hardware=gpu_hw)
+    assert r["device"] == "cpu" and r["accelerator"] == "cpu" and r["fallback"] is False
+    # requested cuda on a CPU-only machine: safe CPU fallback, never an error
+    r = resolve_device("cuda", hardware=cpu_hw)
+    assert r["device"] == "cpu" and r["fallback"] is True and "CUDA" in r["reason"]
+    r = resolve_device("cuda:1", hardware=gpu_hw)
+    assert r["device"] == "cuda:1" and r["fallback"] is False
+    r = resolve_device("cuda:7", hardware=gpu_hw)
+    assert r["device"] == "cpu" and r["fallback"] is True
+    r = resolve_device("tpu", hardware=gpu_hw)
+    assert r["device"] == "cpu" and r["fallback"] is True
+    # Ultralytics wants an integer index for CUDA and "cpu" for CPU
+    assert ultralytics_device_arg("cuda:0") == 0 and ultralytics_device_arg("cuda:1") == 1
+    assert ultralytics_device_arg("cpu") == "cpu"
+    assert is_cuda_device("cuda:0") and not is_cuda_device("cpu")
+    # live probe is internally consistent on this host (CPU-only or GPU)
+    hw = detect_hardware()
+    assert hw["recommended_device"] == ("cuda:0" if hw["cuda"]["available"] else "cpu")
+    from config_loader import load_config, validate_config
+    cfg = load_config(ROOT / "config" / "settings.yaml")
+    assert cfg["detection"]["device"] == "auto" and validate_config(cfg) == []
+
+
+def test_detector_cuda_error_falls_back_to_cpu():
+    from detection.base import DetectorBase, DetectorError
+    from detection.nn_base import NeuralDetectorBase
+
+    class FakeUltralytics:
+        def __init__(self):
+            self.calls = []
+
+        def predict(self, **kw):
+            self.calls.append(kw.get("device"))
+            if kw.get("device") != "cpu":
+                raise RuntimeError("CUDA out of memory")
+            return []
+
+        def to(self, device):
+            pass
+
+    det = DetectorBase("unused.pt", device="cuda:0")
+    det.device_requested = "cuda"
+    det.device_reason = "requested cuda"
+    det._model = FakeUltralytics()
+    assert det.detect(np.zeros((16, 16, 3), dtype=np.uint8)) == []
+    assert det.device == "cpu" and det.device_fallback is True
+    assert "CUDA out of memory" in det.device_reason
+    assert det._model.calls == [0, "cpu"]        # first attempt cuda:0 -> retried on cpu
+    assert det.inference_failures == 0 and det.inference_calls == 1
+    info = det.info()
+    assert info["device"] == "cpu" and info["device_fallback"] is True
+
+    class FakeNet:
+        def to(self, device):
+            pass
+
+    class TinyNeural(NeuralDetectorBase):
+        model_id = "tiny_unit"
+        frame_stack = 3
+        output_kind = "heatmap"
+        input_size = (8, 8)
+
+        def _build_net(self):
+            return FakeNet()
+
+        def _infer(self, stack, camera_id=None):
+            self.attempts.append((id(stack), len(stack), str(self.device)))
+            if str(self.device).startswith("cuda"):
+                raise RuntimeError("CUDA error: device-side assert")
+            return np.zeros((4, 4), np.float32)
+
+        def _to_detections(self, raw, frame_shape):
+            return []
+
+    nd = TinyNeural("unused.pt", device="cuda:0")
+    nd.attempts = []
+    nd._net = FakeNet()
+    frame = np.zeros((10, 10, 3), dtype=np.uint8)
+    assert nd.detect(frame, camera_id="camera1") == []
+    assert nd.device == "cpu" and nd.device_fallback is True
+    assert len(nd.attempts) == 2
+    assert nd.attempts[0][1] == 3 and nd.attempts[1][1] == 3
+    assert nd.attempts[0][0] == nd.attempts[1][0]   # same frame window, not advanced twice
+    assert nd.attempts[1][2] == "cpu"
+
+    # load-time CUDA failure (e.g. OOM while moving weights to GPU) also retries on CPU
+    import detection.detection_manager as dm
+
+    class FakeCudaLoadDetector(DetectorBase):
+        model_id = "fake_cuda_load"
+
+        def load(self):
+            if str(self.device).startswith("cuda"):
+                raise DetectorError("CUDA out of memory while loading")
+            self._model = object()
+            return self
+
+    with tempfile.TemporaryDirectory() as td:
+        ckpt = Path(td) / "fake.pt"
+        ckpt.write_bytes(b"fake checkpoint")
+        key = "fake_cuda_load"
+        dm.REGISTRY[key] = {
+            "model_id": key, "display_name": "fake", "class": FakeCudaLoadDetector,
+            "checkpoint_rel": str(ckpt), "sha256": None, "weights_available": True,
+        }
+        orig_resolve = dm.resolve_device
+
+        def fake_resolve(requested=None, **kw):
+            return {"requested": str(requested), "device": "cuda:0", "accelerator": "cuda",
+                    "fallback": False, "reason": "unit test fake GPU", "cuda_available": True,
+                    "hardware": {"cuda": {"available": True}}}
+
+        try:
+            dm.resolve_device = fake_resolve
+            loaded = dm.build_detector({"detection": {"model": key, "device": "auto"}}, ROOT)
+            assert loaded.device == "cpu" and loaded.device_fallback is True
+            assert loaded.device_requested == "auto"
+            assert "CUDA initialisation failed" in loaded.device_reason
+        finally:
+            dm.resolve_device = orig_resolve
+            dm.REGISTRY.pop(key, None)
+
+
 # ---------------------------------------------------------------------- runner
 def main() -> int:
     tests = [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]

@@ -16,7 +16,18 @@ detection:
   conf_threshold: 0.05      # low on purpose: ByteTrack/OC-SORT split high/low confidence themselves
   iou_threshold: 0.45
   max_detections: 5
-  device: cpu               # target machine has no NVIDIA GPU
+  # Execution device: auto | cpu | cuda | cuda:<index>.
+  #   auto - use an NVIDIA CUDA GPU when PyTorch reports a working CUDA build and a
+  #          tiny GPU allocation succeeds; otherwise use CPU. A GPU is NEVER required:
+  #          CUDA unavailable/unusable or a runtime CUDA error falls back to CPU
+  #          automatically (see hardware.py, docs/DEVICE_COMPATIBILITY.md).
+  #   cpu  - force CPU execution (same path as a GPU-less machine).
+  #   cuda - request GPU; if unavailable the run still starts on CPU and says so.
+  # `python main.py --device cpu|cuda|auto` overrides this value for one run.
+  device: auto
+  # Optional PyTorch CPU thread count for CPU runs (0 = leave PyTorch's default).
+  # Useful on low-resource machines (e.g. 4 threads on an 8 GB / i5 laptop).
+  cpu_threads: 0
   classes: ["ball"]
   models:
     # --- TrackNetV3: heatmap, 8-frame stack + median background (official qaz812345 model.py) ---

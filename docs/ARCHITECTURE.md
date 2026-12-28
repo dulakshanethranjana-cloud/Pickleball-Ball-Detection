@@ -68,9 +68,10 @@ overlay + dashboard → per-frame JSONL record.
 
 | Path | Responsibility |
 |---|---|
-| `main.py` | Entry point. Sub-commands via flags: `--list-cameras`, `--list-models`, `--verify-weights`, `--list-combos`, `--self-test`, `--dry-run`, `--no-display`, `--max-frames`, `--duration`, `--no-warmup`. Exit codes: 0 OK, 2 config, 3 dependencies/weights, 4 cameras, 5 tracker unavailable, 6 runtime. |
+| `main.py` | Entry point. Sub-commands via flags: `--list-cameras`, `--list-models`, `--verify-weights`, `--list-combos`, `--self-test`, `--dry-run`, `--no-display`, `--max-frames`, `--duration`, `--device auto/cpu/cuda[:N]`, `--no-warmup`. Exit codes: 0 OK, 2 config, 3 dependencies/weights, 4 cameras, 5 tracker unavailable, 6 runtime. |
 | `pipeline.py` | `PickleballPipeline` — owns the frame loop, timing, per-frame JSONL record, dashboard rendering, summary, outputs, cleanup (camera release, detector unload). |
 | `config_loader.py` | YAML loading with `extends:` single inheritance and deep merge, `_config_path`, `validate_config(config)`. |
+| `hardware.py` | Hardware probe and automatic execution-device selection: `detect_hardware()` (CPU/RAM, CUDA build, `torch.cuda` functional probe, `nvidia-smi`), `resolve_device()` (`auto` → `cuda:0` when usable else `cpu`; requested CUDA falls back to CPU), `ultralytics_device_arg()`, `apply_cpu_threads()`. `build_detector()` retries a CUDA load failure on CPU; detectors use `DetectorBase._fallback_to_cpu()` for runtime CUDA errors. See `docs/DEVICE_COMPATIBILITY.md`. |
 | `config/settings.yaml` | Central configuration: detection, tracking, camera, sync, calibration, court, trajectory, display, output, runtime. |
 | `config/combos/*.yaml` | The 25 test combinations (5 required models × 3 trackers, TrackNetV4 × OC-SORT, plus the 12 original baseline combinations). |
 | `detection/` | `base.py` (`Detection`, `DetectorBase`: SHA-256 integrity check, lazy load, warmup, unload, `info()`, timing counters), `nn_base.py` (`NeuralDetectorBase` for non-Ultralytics models: vendored-source loading, **independent per-camera temporal frame windows**, heatmap peak → synthesised box), `detector_tracknetv3.py`, `detector_tracknetv4.py`, `detector_yolo26n.py`, `detector_wasb_sbdt.py`, `detector_deimv2.py`, `detector_1.py` (baseline YOLOv8n-ball from `best.zip`), `detector_2.py` (baseline YOLO11n-ball from `pickleball_ball_best.pt`), `detection_manager.py` (7-entry registry, `build_detector`, `verify_weights`, `available_models`). |
@@ -83,7 +84,7 @@ overlay + dashboard → per-frame JSONL record.
 | `tests/` | `test_units.py`, `run_unit_tests.bat`, `run_test_matrix.bat`, 25 `ACTUAL_MODEL_NAME_TRACKER.bat` launchers, `configs/` (25 recorded + 25 synthetic suite configs), `fixtures/`. |
 | `models/ball_detection/` | The five required model trees (`TrackNetV3/`, `TrackNetV4/`, `YOLO26n/`, `WASB_SBDT/`, `DEIMv2/` — each with `checkpoints/` or `pretrained/`, `configs/model_card.yaml`, and `third_party/` holding the official unmodified source), the two optional baseline checkpoints (`best.zip`, `pickleball_ball_best.pt`), and `WEIGHTS_MANIFEST.json` (SHA-256, provenance, licence notes). |
 | `results/` | `tracking_data/<session>_<ts>/frames.jsonl`, `test_results/<session>_<ts>/{summary.json,dashboard_final.png}`, `test_results/comparison/*`, optional `recorded_videos/`. |
-| `docs/` | This file, performance report, testing results, MonoTrack/SynthNet investigation. |
+| `docs/` | This file, device compatibility, performance report, testing results, MonoTrack/SynthNet investigation. |
 
 ## 3. Detection models — five required, two optional baselines
 

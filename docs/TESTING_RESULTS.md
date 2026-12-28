@@ -1,14 +1,16 @@
 # Testing Results — what was verified, how, and what was not
 
-Test dates: 2026-12-27 (baseline matrix, CLI, camera smoke) and 2026-12-28
+Test dates: 2026-12-27 (baseline matrix, CLI, camera smoke), 2026-12-28
 (five-required-model revision: TrackNetV4 checkpoint search + integration,
 DEIMv2 diagnosis, per-camera temporal fix, camera reconnection, unit tests,
 recorded-clip five-model matrix, clean-install dependency test, extract-and-verify
-of the release ZIP). Host: Windows 11
+of the v2.0.0 release ZIP) and 2026-12-28 v2.1.0 release verification on a
+CPU-only Linux sandbox (section 8; no NVIDIA GPU). Original build host: Windows 11
 (10.0.26300), 12th Gen Intel Core i5-1235U (10 cores / 12 threads), 8.2 GB RAM, no
 NVIDIA GPU, Python 3.13.3.
-Every claim below refers to a command that was actually run on this machine.
+Every claim below refers to a command that was actually run on the stated machine.
 Numbers are in `docs/PERFORMANCE_REPORT.md`; raw outputs are under `results/`.
+**Physical NVIDIA GPU validation has not been performed** (section 8).
 
 ## 1. Status of each acceptance criterion
 
@@ -35,7 +37,7 @@ Numbers are in `docs/PERFORMANCE_REPORT.md`; raw outputs are under `results/`.
 ## 2. Unit tests
 
 Command: `python tests/test_units.py` (also `tests\run_unit_tests.bat`).
-Last executed 2026-12-28 after the five-model revision: **20 of 20 passed, exit 0**.
+Last executed 2026-12-28 after the five-model revision and the CPU/GPU device-selection change: **22 of 22 passed, exit 0**.
 
 | # | Test | Covers |
 |---|---|---|
@@ -59,6 +61,8 @@ Last executed 2026-12-28 after the five-model revision: **20 of 20 passed, exit 
 | 18 | `test_trajectory_3d_labels_coasting_and_floor_guard` | measured → estimated labels; coasting labelled predicted (`ukf_coasted`); below-floor guard sets filter to "not measured"; motion-filter input labelled `estimated / triangulation_ukf2d`; ballistic forecast + bounce; `fit_ballistic` recovers v0 and gravity |
 | 19 | `test_trajectory_2d_keeps_measured_and_estimated_separate` | 2D trail keeps measured vs estimated points separate |
 | 20 | `test_dashboard_renders_all_states_without_error` | 1600×900 dashboard renders with tracked and coasting states |
+| 21 | `test_device_selection_and_cuda_fallback` | `hardware.resolve_device`: `auto` → `cuda:0` when a usable GPU is reported, `cpu` when not; explicit `cpu`; unavailable requested `cuda` / invalid index / unknown device → `cpu` with `fallback=True` and a reason; Ultralytics device argument mapping; live `detect_hardware()` consistency; `config/settings.yaml` ships `device: auto` |
+| 22 | `test_detector_cuda_error_falls_back_to_cpu` | a CUDA inference error on the Ultralytics path and on the neural (heatmap) path switches the detector to CPU, retries once on CPU, reuses the same temporal frame window (not advanced twice), records `device_fallback`/`device_reason` in `info()`, and counts the successful CPU call |
 
 ## 3. Static and CLI checks
 
@@ -275,7 +279,7 @@ DEIMv2 launchers install `requirements-extras.txt` on demand, so a clean machine
 gets it automatically. Re-verified after the fix: `--verify-weights` 7/7 exit 0,
 unit tests **20/20 passed**, and the simulated clean install above is 5/5.
 
-### 4.10 Independent extract-and-verify test of the release ZIP (2026-12-28)
+### 4.10 Independent extract-and-verify test of the v2.0.0 release ZIP (2026-12-28; historical — current suite is 22 tests)
 
 `PICKLEBALL_AI_v2.0.0.zip` was extracted into an empty folder outside the build
 tree (`%TEMP%\pbai_v2_verify`) and every check below was run from the extracted
@@ -359,3 +363,33 @@ visually verified on a real, unobstructed court view before trusting it.
   memory bound, bounded reconnection state, per-camera temporal windows. No ball
   present, no accuracy claim.
 * **Physical GoPro / dual real cameras**: untested — requires your hardware.
+
+## 8. Release v2.1.0 verification (2026-12-28, CPU-only Linux sandbox)
+
+The GPU auto-detection / CPU fallback change was verified on a host with **no
+NVIDIA GPU**: Intel Xeon (4 threads), 7.76 GB RAM, Python 3.12.16,
+`torch 2.16.0+cpu`, `torchvision 0.29.2+cpu`, `ultralytics 8.4.263`,
+`opencv 5.0.0`, `numpy 2.5.4`, `scipy 1.18.1`, `psutil 7.2.2`.
+
+| Check | Result |
+|---|---|
+| `python tests/test_units.py` | **22/22 passed**, exit 0 (includes device selection/fallback and runtime + load-time CUDA-fallback tests) |
+| `python main.py --self-test` | `SELF-TEST: PASS`, exit 0; execution-device line reports CPU Xeon 4 threads / 7.76 GB RAM / CUDA unavailable (PyTorch CPU-only build) / recommended cpu |
+| `python main.py --verify-weights` | `Verified 7 of 7 registered models; all weights intact`, exit 0 |
+| Syntax / import audit | 239 `.py` files parsed (0 syntax errors), 53 first-party files, 44 first-party modules imported (0 failures) |
+| Config audit | 75 YAML configs (25 combos + 25 recorded + 25 synthetic) load and validate, 0 issues |
+| `python main.py --config <7 models> --dry-run` | all 7 registered detectors load, `device=cpu`, `requested=auto`, `fallback=False`, exit 0 |
+| Five-model recorded CPU smoke (5 frames each) | all exit 0: TrackNetV3 1.84 fps / 849 MB RSS, TrackNetV4 1.90 fps / 901 MB, YOLO26n 41.26 fps / 474 MB, WASB-SBDT 3.50 fps / 624 MB, DEIMv2 45.88 fps / 534 MB; TrackNetV4 and DEIMv2 print their documented limitations |
+| Synthetic calibrated stereo smoke (12 frames, YOLO26n) | exit 0; 11/11 attempted triangulations OK, 11 measured + 1 coasted 3D updates, mean recon confidence 0.8296, calibration `synthetic_exact` |
+| `--device auto` (via temp config) | exit 0, startup/`summary.json`: `device=cpu`, `device_requested=auto`, `fallback=false`, reason `auto: no usable CUDA GPU (...) -> using CPU` |
+| `--device cpu` | exit 0, `device=cpu`, `device_requested=cpu`, `fallback=false` |
+| `--device cuda` on this CPU-only host | exit 0, `device=cpu`, `device_requested=cuda`, `fallback=true`; reason recorded in `summary.json` and detector record; run continues on CPU |
+| Load-time & inference-time CUDA fallback (simulated in unit tests) | detector rebuilt on CPU after a simulated CUDA load error; same frame/window retried once on CPU after a simulated CUDA inference error; `device_fallback`/`device_reason` recorded |
+| Local documentation links | 0 broken relative links; all tracked files present |
+
+**Not verified:** actual CUDA execution on a physical NVIDIA GPU, real GPU
+throughput, and CPU-vs-GPU benchmark numbers. No NVIDIA GPU or CUDA driver was
+present on the verification host, so no GPU claim beyond the simulated unit-test
+coverage is made. The five-model smoke numbers above are short CPU measurements on
+a 4-thread Xeon sandbox, not the i5 target-machine performance numbers in
+`docs/PERFORMANCE_REPORT.md`.

@@ -111,6 +111,8 @@ class PickleballPipeline:
         self.motion_filter_info = self.motion_filter_name
         if warmup:
             self.detector.warmup()
+        # refresh after warm-up: a CUDA error during warm-up may have switched to CPU
+        self.detector_info = self.detector.info()
         cal_mode = str((self.config.get("calibration") or {}).get("mode", "file")).lower()
         cc = (self.config.get("calibration") or {}).get("court") or {}
         self._init_calibration(None)
@@ -126,6 +128,25 @@ class PickleballPipeline:
             "tracker": getattr(self, "tracker_info", {"name": self.method}),
             "motion_filter": self.motion_filter_name,
             "calibration": self.calibration_report,
+            "execution": self._execution_info(),
+        }
+
+    def _execution_info(self) -> dict:
+        """Execution-device record for startup logs and summary.json (CPU/CUDA + fallback)."""
+        det = getattr(self, "detector", None)
+        info = getattr(self, "detector_info", None) or {}
+        sel = getattr(det, "device_selection", None) or {}
+        hw = sel.get("hardware") or {}
+        device = info.get("device") or sel.get("device") or "cpu"
+        return {
+            "device": device,
+            "accelerator": "cuda" if str(device).strip().lower().startswith("cuda") else "cpu",
+            "device_requested": info.get("device_requested") or sel.get("requested") or "auto",
+            "fallback": bool(info.get("device_fallback", sel.get("fallback", False))),
+            "reason": info.get("device_reason") or sel.get("reason") or "",
+            "cuda_available": bool(sel.get("cuda_available",
+                                           (hw.get("cuda") or {}).get("available", False))),
+            "hardware": hw,
         }
 
     def _init_calibration(self, sample_frames: dict | None) -> None:
@@ -283,6 +304,8 @@ class PickleballPipeline:
             if not quiet:
                 print(f"[init] model={self.detector.display_name}  tracker={self.tracker_info.get('name', self.method)}"
                       f"  motion_filter={self.motion_filter_name}  session={self.session_name}")
+                print(f"[init] device={self.detector.device}  requested={self.detector.device_requested or 'auto'}"
+                      f"  fallback={bool(self.detector.device_fallback)}")
                 print(f"[init] cameras mode={cam_cfg.get('mode')}  monocular={mono}  3D={'stereo ready' if self.stereo else 'unavailable'}")
                 limitation = getattr(self.detector, "known_limitation", "")
                 if limitation:
@@ -511,6 +534,11 @@ class PickleballPipeline:
                 cam_status = self.cam_mgr.status()
                 src_info = dict(self.cam_mgr.source_info)
                 self.cam_mgr.close()
+            try:
+                # capture the final execution device (runtime CUDA fallback included)
+                self.detector_info = self.detector.info()
+            except Exception:  # noqa: BLE001
+                pass
             self.detector.unload()
 
         finished = datetime.now()
@@ -578,6 +606,7 @@ class PickleballPipeline:
             "finished_at": finished.isoformat(timespec="seconds"),
             "runtime_s": round(wall_s, 2),
             "detection_model": getattr(self, "detector_info", None),
+            "execution": self._execution_info(),
             "tracker": getattr(self, "tracker_info", None),
             "motion_filter": self.motion_filter_name,
             "calibration": self.calibration_report,

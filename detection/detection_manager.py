@@ -23,6 +23,8 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
+from hardware import CPU_DEVICE, apply_cpu_threads, resolve_device
+
 from .base import DetectorBase, DetectorError
 from . import (detector_1, detector_2, detector_deimv2, detector_tracknetv3,
                detector_tracknetv4, detector_wasb_sbdt, detector_yolo26n)
@@ -30,7 +32,7 @@ from . import (detector_1, detector_2, detector_deimv2, detector_tracknetv3,
 # config keys consumed by every detector; anything else is passed through to the
 # model-specific constructor (threshold, threads, heatmap_box_frac, model_type, ...)
 COMMON_KEYS = ("checkpoint", "expected_sha256", "imgsz", "conf_threshold", "iou_threshold",
-               "max_detections", "device", "classes")
+               "max_detections", "device", "classes", "cpu_threads")
 
 REGISTRY: dict[str, dict[str, Any]] = {
     detector_tracknetv3.MODEL_ID: {
@@ -207,6 +209,13 @@ def build_detector(config: dict, project_root: Path) -> DetectorBase:
         )
     expected_sha = merged.get("expected_sha256", spec["sha256"]) or None
 
+    # Automatic execution-device selection: "auto" -> CUDA when a working GPU is
+    # detected, otherwise CPU. A requested CUDA device that is unavailable falls
+    # back to CPU (never an error, never a hard GPU requirement).
+    selection = resolve_device(merged.get("device", "auto"))
+    if selection["accelerator"] == "cpu":
+        apply_cpu_threads(merged.get("cpu_threads", 0))
+
     classes = merged.get("classes")
     class_names = tuple(classes) if isinstance(classes, (list, tuple)) else ("ball",)
     kwargs: dict[str, Any] = {
@@ -214,16 +223,46 @@ def build_detector(config: dict, project_root: Path) -> DetectorBase:
         "conf": float(merged.get("conf_threshold", 0.25)),
         "iou": float(merged.get("iou_threshold", 0.45)),
         "max_detections": int(merged.get("max_detections", 5)),
-        "device": str(merged.get("device", "cpu")),
+        "device": selection["device"],
         "class_names": class_names,
         "expected_sha256": expected_sha,
     }
     for key, value in merged.items():
         if key not in COMMON_KEYS:
             kwargs[key] = value
+    def _build(device: str, selection_info: dict):
+        kw = dict(kwargs)
+        kw["device"] = device
+        det = spec["class"](checkpoint_path, **kw)
+        det.device_requested = selection_info["requested"]
+        det.device_fallback = bool(selection_info["fallback"])
+        det.device_reason = selection_info["reason"]
+        det.device_selection = selection_info
+        return det
+
     try:
-        detector = spec["class"](checkpoint_path, **kwargs)
-        detector.load()
+        detector = _build(selection["device"], selection)
+        try:
+            detector.load()
+        except Exception as load_exc:  # noqa: BLE001
+            # A GPU can pass the startup probe and still fail while loading (OOM on a
+            # large checkpoint, unsupported op, driver reset). Retry the load on CPU so
+            # a GPU problem is never fatal when a CPU path exists.
+            if selection["accelerator"] != "cuda":
+                raise
+            reason = f"{type(load_exc).__name__}: {load_exc}"
+            cpu_selection = dict(
+                selection, device=CPU_DEVICE, accelerator="cpu", fallback=True,
+                reason=(f"requested {selection['requested']} but CUDA initialisation "
+                        f"failed ({reason[:160]}) -> falling back to CPU"),
+            )
+            try:
+                print(f"[warn] [{model_id}] CUDA load failed ({reason[:160]}); falling back to CPU")
+            except Exception:  # noqa: BLE001 - printing must never break startup
+                pass
+            apply_cpu_threads(merged.get("cpu_threads", 0))
+            detector = _build(CPU_DEVICE, cpu_selection)
+            detector.load()
     except DetectorError:
         raise
     except TypeError as exc:

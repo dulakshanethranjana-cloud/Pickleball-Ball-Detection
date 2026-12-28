@@ -1,17 +1,23 @@
 # Pickleball AI — Dual-Camera 3D Ball Detection, Tracking & Trajectory Reconstruction
 
-**Revision 2 (2026-12-28).** The five required ball-detection models are
-TrackNetV3, TrackNetV4, YOLO26n, WASB-SBDT and DEIMv2 (section 3). Revision 1 of
-this document wrongly presented the two user-trained YOLO checkpoints as *the*
-primary models; they are kept only as optional baselines. See
+**Stable release v2.1.0 (2026-12-28).** This release integrates automatic
+CPU/CUDA execution-device selection with safe CPU fallback across every supported
+AI component, while preserving the complete existing project, architecture,
+pretrained weights and configurations. The five required ball-detection models
+are TrackNetV3, TrackNetV4, YOLO26n, WASB-SBDT and DEIMv2 (section 3); all five
+checkpoints are present, SHA-256 verified and load/run on CPU. TrackNetV4's
+checkpoint is a labelled smoke artifact and DEIMv2 uses generic MS COCO weights,
+so those two return zero ball detections on the bundled clip (section 11). The two
+original user-trained YOLO checkpoints are kept as optional baselines. See
 [`RESOURCE_INVENTORY.md`](RESOURCE_INVENTORY.md) section 2A for the re-audit and
 section 2B for the TrackNetV4 missing-weight report.
 
-A complete, CPU-only Windows application that runs **two cameras**, detects the
-pickleball with the five required ball-detection models (TrackNetV3, TrackNetV4,
-YOLO26n, WASB-SBDT, DEIMv2 — four runnable, one waiting for weights), tracks it
-per camera, triangulates a 3D trajectory in world metres, forecasts the near
-future, and shows everything on a live dashboard — with a single double-click.
+A complete Windows application (one-click launchers; the Python pipeline also runs
+on Linux) that runs **two cameras**, detects the pickleball with the five required
+ball-detection models, tracks it per camera, triangulates a 3D trajectory in world
+metres, forecasts the near future, and shows everything on a live dashboard — with
+a single double-click. It runs on CPU-only machines and automatically uses an
+NVIDIA CUDA GPU when a working one is available; a GPU is never required.
 
 | | |
 |---|---|
@@ -19,21 +25,24 @@ future, and shows everything on a live dashboard — with a single double-click.
 | Per-combination launchers | `tests/<Model>_<Tracker>.bat` (25 files: 21 available, 4 unavailable) |
 | Entry point | [`main.py`](main.py) — `python main.py --help` |
 | Config | [`config/settings.yaml`](config/settings.yaml), [`config/combos/`](config/combos) (25 combinations) |
-| Docs | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md), [`docs/TESTING_RESULTS.md`](docs/TESTING_RESULTS.md), [`docs/MONOTRACK_SYNTHNET_INVESTIGATION.md`](docs/MONOTRACK_SYNTHNET_INVESTIGATION.md) |
+| Docs | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DEVICE_COMPATIBILITY.md`](docs/DEVICE_COMPATIBILITY.md), [`docs/PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md), [`docs/TESTING_RESULTS.md`](docs/TESTING_RESULTS.md), [`docs/MONOTRACK_SYNTHNET_INVESTIGATION.md`](docs/MONOTRACK_SYNTHNET_INVESTIGATION.md) |
 | Licences | [`LICENSES.md`](LICENSES.md), [`models/ball_detection/WEIGHTS_MANIFEST.json`](models/ball_detection/WEIGHTS_MANIFEST.json) |
+| Release | [`CHANGELOG.md`](CHANGELOG.md), [`RELEASE_ASSETS.md`](RELEASE_ASSETS.md) — stable v2.1.0 complete ZIP |
 | Resource audit | [`RESOURCE_INVENTORY.md`](RESOURCE_INVENTORY.md) — section 2A lists the five required models |
 
 ---
 
 ## 1. Quick start
 
-Requirements: Windows 10/11 (64-bit), Python 3.10+ (verified with 3.13.3),
-two cameras (USB webcams, or GoPro cameras in USB Webcam mode). No GPU is
-required; the target machine was an Intel Core i5 (12th gen) class CPU with
-8 GB RAM and no NVIDIA GPU. `requirements.txt` covers every model except DEIMv2,
-which additionally needs [`requirements-extras.txt`](requirements-extras.txt)
-(`torchvision`, `safetensors`, `huggingface_hub`, `faster_coco_eval`, `tensorboard`) — its
-launcher installs it automatically on first use.
+Requirements: Windows 10/11 (64-bit), Python 3.10+ (verified on Python 3.12.16
+and 3.13.3), two cameras (USB webcams, or GoPro cameras in USB Webcam mode). No GPU
+is required; the build/target machines are Intel i5-class CPUs with 8 GB RAM and
+no NVIDIA GPU. An NVIDIA CUDA GPU is optional and selected automatically when
+usable. `requirements.txt` covers every model except DEIMv2, which additionally
+needs [`requirements-extras.txt`](requirements-extras.txt) (`torchvision`,
+`safetensors`, `huggingface_hub`, `faster_coco_eval`, `tensorboard`) — its launcher
+installs it automatically on first use. No GPU driver or GPU package is ever
+installed automatically.
 
 1. Connect two cameras.
 2. Double-click **`run.bat`**. It performs the whole flow automatically:
@@ -53,6 +62,29 @@ launcher installs it automatically on first use.
    `run.bat --config config\combos\TrackNetV3_OCSORT.yaml --no-display`.
 3. Press **q** in the dashboard window to stop early (results are still saved).
 
+### Manual installation (without run.bat)
+
+```bat
+python -m venv venv
+venv\Scripts\activate
+python -m pip install --upgrade pip
+:: CPU-only PyTorch (default; works on every machine)
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+:: only if you use DEIMv2
+python -m pip install -r requirements-extras.txt
+python main.py --self-test
+python main.py --config config\combos\YOLO26n_OCSORT.yaml
+```
+
+On Linux/macOS the same `pip install` commands work (with `source venv/bin/activate`
+and forward slashes). For optional NVIDIA GPU acceleration, install a compatible
+NVIDIA driver yourself, then install a CUDA-enabled PyTorch wheel matching that
+driver from <https://pytorch.org/get-started/locally/> (for example
+`pip install torch --index-url https://download.pytorch.org/whl/cu124`); do not
+install GPU drivers or extra GPU-only packages automatically. `detection.device:
+auto` will then select the GPU, and fall back to CPU if anything fails.
+
 Useful commands:
 
 ```bat
@@ -60,10 +92,21 @@ python main.py --list-cameras          :: probe DirectShow devices and GoPro tra
 python main.py --list-models           :: the seven registered detection models (5 required + 2 baselines)
 python main.py --verify-weights        :: check SHA-256 of every checkpoint that exists
 python main.py --list-combos           :: the 25 test combinations + availability (incl. missing weights)
-python main.py --self-test             :: config / weights / trackers / deps static checks
+python main.py --self-test             :: config / weights / trackers / deps / execution-device checks
 python main.py --config config\combos\WASB_SBDT_UKF.yaml --dry-run   :: load model+tracker only
 python main.py --config tests\configs\recorded_YOLO26n_OCSORT.yaml --no-display --max-frames 200
+python main.py --device cpu            :: override detection.device for one run (auto | cpu | cuda[:N])
 ```
+
+**CPU / GPU:** `detection.device: auto` uses an NVIDIA CUDA GPU when PyTorch
+reports a usable one (a real one-element `cuda:0` allocation must succeed),
+otherwise CPU; a GPU is never required, and an unavailable CUDA request, a CUDA
+load failure or a runtime CUDA error falls back to CPU safely and is recorded in
+`summary.json`. The selected device is printed at startup and saved in
+`summary.json`; details in [`docs/DEVICE_COMPATIBILITY.md`](docs/DEVICE_COMPATIBILITY.md).
+**Physical NVIDIA GPU validation has not yet been performed** in this release
+(no NVIDIA GPU was available on the verification host); the GPU selection and
+fallback paths are covered by simulated-hardware unit tests only.
 
 Default `config/settings.yaml` uses `camera.mode: auto`, `calibration.mode: file`
 (`config/stereo_calibration.json` — not shipped; until you supply one the app
@@ -364,16 +407,25 @@ tests\run_test_matrix.bat       :: every combo x both fixtures -> results\test_r
 
 | Suite | Fixture | What can legitimately be concluded |
 |---|---|---|
-| Unit tests | none (synthetic data in code) | **20 of 20 passed** (2026-12-28). Components behave as specified: config, sync pairing, camera reconnection, trackers, UKF, triangulation, calibration geometry, 3D labelling, dashboard render, the five required models' registration/ports/geometry (heatmap threshold + synthesised box, WASB affine inverse, DEIMv2 ball-class selection, TrackNetV4 checkpoint labelling), empty class filter |
+| Unit tests | none (synthetic data in code) | **22 of 22 passed** (2026-12-28). Components behave as specified: config, sync pairing, camera reconnection, trackers, UKF, triangulation, calibration geometry, 3D labelling, dashboard render, the five required models' registration/ports/geometry (heatmap threshold + synthesised box, WASB affine inverse, DEIMv2 ball-class selection, TrackNetV4 checkpoint labelling), empty class filter, automatic CPU/CUDA device selection and runtime CUDA-error fallback to CPU |
 | Synthetic stereo | `tests/fixtures/synthetic_dual/` — calibrated dual-camera clip with exact generated ground truth | detection recall vs GT projection, tracking coverage, raw triangulation / UKF 3D error, prediction error, FPS / CPU / RAM. **Synthetic validation, not real-world accuracy.** |
 | Recorded monocular | `tests/fixtures/recorded/demo.mp4` — real public footage, 1 camera, **no labels** | detector runs on real footage, tracking continuity / ID switches, 2D smoothness, speed, per-model FPS / CPU / RAM. Descriptive only — **not** accuracy against manual ground truth. |
 | Five-model comparison | the recorded clip, identical for every model | **15 runs, all exit 0** (five required models × their available trackers + both baselines), written to `results/test_results/comparison_five_models/`. Apples-to-apples detection volume, tracking continuity, FPS, CPU %, RSS, and the measured basis for the shipped default (**YOLO26n + OC-SORT**, `docs/PERFORMANCE_REPORT.md` §7.5). **No ground truth exists for this clip**, so detection *quality* can only be compared through consistency, score distributions and tracking continuity — never as accuracy. Two of the five required models (`tracknetv4`, `deimv2`) return zero detections and their rows are smoke tests. |
 | Live cameras | host DirectShow devices | enumeration only on this machine; **two real cameras and GoPro hardware were not tested here.** |
 
-See `docs/TESTING_RESULTS.md` for what is verified, what is recorded-video-only,
-and what requires physical hardware; `docs/PERFORMANCE_REPORT.md` for measured
-numbers, the model comparison and the recommendation; `docs/ARCHITECTURE.md` for
-the design.
+**v2.1.0 release verification (2026-12-28, CPU-only Linux sandbox: Intel Xeon
+4 threads, 7.76 GB RAM, PyTorch 2.16.0+cpu, no NVIDIA GPU):** 22/22 unit tests
+passed; `--self-test` PASS; `--verify-weights` 7/7 OK; dry-run load of all 7
+models exit 0; five-model recorded smoke (5 frames each, `device=cpu`) all exit 0
+(TrackNetV3 1.84 fps, TrackNetV4 1.90, YOLO26n 41.26, WASB-SBDT 3.50, DEIMv2
+45.88); synthetic calibrated stereo smoke (12 frames) exit 0 with 11/11
+triangulations OK; `--device auto` → cpu, `--device cpu` → cpu, `--device cuda`
+on this CPU-only host → cpu with `fallback=True` and exit 0. **No physical NVIDIA
+GPU was available, so GPU execution itself was not validated** — only simulated
+selection/fallback logic was tested. See `docs/TESTING_RESULTS.md` for what is
+verified, what is recorded-video-only, and what requires physical hardware;
+`docs/PERFORMANCE_REPORT.md` for measured numbers, the model comparison and the
+recommendation; `docs/ARCHITECTURE.md` for the design.
 
 ---
 
@@ -381,7 +433,7 @@ the design.
 
 | Section | Key settings |
 |---|---|
-| `detection` | `model` (the five required: `tracknetv3` / `tracknetv4` / `yolo26n` / `wasb_sbdt` / `deimv2`; optional baselines `yolov8n_ball` / `yolo11n_ball`), `imgsz` (Ultralytics adapters only), `conf_threshold`, `iou_threshold`, `max_detections`, `device`, `classes` (`[]` = accept every class), and the per-model `models.<id>` block (checkpoint, `threshold`, `heatmap_box_frac`, `threads`, `conf_threshold`, `model_type`) |
+| `detection` | `model` (the five required: `tracknetv3` / `tracknetv4` / `yolo26n` / `wasb_sbdt` / `deimv2`; optional baselines `yolov8n_ball` / `yolo11n_ball`), `imgsz` (Ultralytics adapters only), `conf_threshold`, `iou_threshold`, `max_detections`, `device` (`auto` default; `cpu`; `cuda[:N]` — auto falls back to CPU), `cpu_threads` (optional PyTorch CPU threads), `classes` (`[]` = accept every class), and the per-model `models.<id>` block (checkpoint, `threshold`, `heatmap_box_frac`, `threads`, `conf_threshold`, `model_type`) |
 | `tracking` | `method` (`ocsort` / `bytetrack` / `ukf` / `monotrack` / `synthnet`), `motion_filter` (`none` / `ukf`), per-method parameter blocks |
 | `camera` | `mode` (`auto` / `explicit` / `files`), probing range, preferred tokens, explicit indexes, files and timestamp offsets |
 | `sync` | `tolerance_ms`, `buffer_size` |
@@ -474,6 +526,20 @@ differs; `config_loader.py` deep-merges them.
   ≈ 2.5 s/frame at 512×288×9 channels) are far slower than the small bbox
   detectors. See `docs/PERFORMANCE_REPORT.md` for measured numbers; reduce
   `detection.imgsz` or raise `detection.conf_threshold` if you need more speed.
+* **Physical NVIDIA GPU validation has not been performed.** This release was
+  verified end-to-end on a CPU-only host (Linux sandbox, PyTorch CPU build, no
+  NVIDIA GPU). Automatic CUDA selection, explicit `--device cuda` fallback,
+  load-time CUDA fallback and runtime inference fallback are unit-tested with
+  simulated hardware/errors, but no real CUDA execution, benchmark or GPU-vs-CPU
+  throughput comparison has been run on physical NVIDIA hardware. Run
+  `python main.py --self-test`, `--device cpu` and `--device cuda` on a machine
+  with a manually installed NVIDIA driver + CUDA PyTorch build before relying on
+  GPU throughput numbers (see `docs/DEVICE_COMPATIBILITY.md` §7).
+* **The TrackNetV4 provenance refers to `training/train.py` from the prior
+  training workspace.** That script is not part of this application repository;
+  the resulting smoke checkpoint and its `best.pt.provenance.json` sidecar are
+  included. The v2.1.0 release package and application do not need the training
+  script to run.
 * **Licences**: Ultralytics (and the checkpoints trained with it) is AGPL-3.0;
   TrackNetV3/V4 and WASB-SBDT are MIT; DEIMv2 is custom non-commercial; see
   `LICENSES.md` before distributing.
