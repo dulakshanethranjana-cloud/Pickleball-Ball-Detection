@@ -1,0 +1,55 @@
+{
+  "combo": "TrackNetV3_BYTETRACK",
+  "config": "tests/configs/recorded_TrackNetV3_BYTETRACK.yaml",
+  "model": "tracknetv3",
+  "method": "bytetrack",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "TrackNetV3",
+  "wall_s": 715.7,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 285,
+      "detection_rate": 0.7364,
+      "total_detections": 285,
+      "mean_detections_per_frame": 0.736,
+      "mean_top_score": 0.727
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 285,
+      "coasted_frames": 102,
+      "continuity": 1.0,
+      "tracked_coverage": 0.7364,
+      "distinct_primary_ids": 10,
+      "id_switches": 14,
+      "mean_confidence": 0.587,
+      "mean_speed_px_s_tracked": 246.4,
+      "median_speed_px_s_tracked": 165.8,
+      "smoothness_accel_px_s2_mean": 1016.0,
+      "smoothness_accel_px_s2_p95": 1217.0
+    },
+    "performance": {
+      "fps_mean": 0.55,
+      "fps_median": 0.55,
+      "frame_ms_mean": 1832.56,
+      "frame_ms_p95": 1963.03,
+      "detect_ms_mean": 1826.74,
+      "track_ms_mean": 1.346,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 86.3,
+      "rss_mb_max": 840.5
+    },
+    "session": "TrackNetV3_BYTETRACK",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\TrackNetV3_BYTETRACK_20261228_011127\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\TrackNetV3_BYTETRACK_20261228_011127\\summary.json"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "combo": "WASB_SBDT_UKF",
+  "config": "tests/configs/recorded_WASB_SBDT_UKF.yaml",
+  "model": "wasb_sbdt",
+  "method": "ukf",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "WASB-SBDT",
+  "wall_s": 344.7,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 316,
+      "detection_rate": 0.8165,
+      "total_detections": 316,
+      "mean_detections_per_frame": 0.817,
+      "mean_top_score": 0.856
+    },
+    "tracking": {
+      "frames_with_primary": 386,
+      "tracked_frames": 316,
+      "coasted_frames": 70,
+      "continuity": 0.9974,
+      "tracked_coverage": 0.8165,
+      "distinct_primary_ids": 10,
+      "id_switches": 16,
+      "mean_confidence": 0.752,
+      "mean_speed_px_s_tracked": 231.3,
+      "median_speed_px_s_tracked": 165.0,
+      "smoothness_accel_px_s2_mean": 215.1,
+      "smoothness_accel_px_s2_p95": 669.6
+    },
+    "performance": {
+      "fps_mean": 1.14,
+      "fps_median": 1.15,
+      "frame_ms_mean": 880.78,
+      "frame_ms_p95": 1004.2,
+      "detect_ms_mean": 875.0,
+      "track_ms_mean": 1.466,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 76.1,
+      "rss_mb_max": 876.0
+    },
+    "session": "WASB_SBDT_UKF",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\WASB_SBDT_UKF_20261228_010419\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\WASB_SBDT_UKF_20261228_010419\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\WASB_SBDT_UKF_20261228_010419\\summary.json"
+    }
+  }
+}

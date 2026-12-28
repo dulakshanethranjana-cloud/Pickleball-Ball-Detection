@@ -1,0 +1,50 @@
+{
+  "model": "TrackNetV3",
+  "trained_on": "pickleball",
+  "source": "cloud GPU run via cloud/runners/cloud_runner.py",
+  "method": "fine-tune",
+  "created_at": "2026-12-22 12:17:44",
+  "epochs_completed": 5,
+  "best_val_loss": 5.8988390804870505e-05,
+  "init_checkpoint": "/kaggle/working/bd/Ball_Detection/models/TrackNetV3/pretrained/TrackNet_best.pt",
+  "init_trained_on": "other",
+  "note": "Fine-tuned on the annotated Pickleball dataset on a cloud GPU; installed by cloud/integrate_results.py. Metrics in the evaluation report compare against auto-generated pseudo-labels (NOT human-verified).",
+  "config": {
+    "export_only": false,
+    "init": "/kaggle/working/bd/Ball_Detection/models/TrackNetV3/pretrained/TrackNet_best.pt",
+    "from_scratch": false,
+    "resume": null,
+    "epochs": 10,
+    "batch_size": 10,
+    "lr": 0.001,
+    "freeze": [],
+    "device": "cuda",
+    "seed": 13,
+    "max_samples": null,
+    "val_every": 1,
+    "yes": true
+  },
+  "written_at": "2026-12-22 12:17:44",
+  "imported_at": "2026-12-23 01:06:47",
+  "cloud_trained_at": "2026-12-22 12:17:44",
+  "original_filename": "tracknetv3_finetune_20261222_094602_best.pt",
+  "best_rule": {
+    "rule": "lowest best_val_loss among *_best checkpoints",
+    "candidates": [
+      "tracknetv3_finetune_20261222_094602_best.pt"
+    ],
+    "best_val_loss": 5.8988390804870505e-05
+  },
+  "cloud_zip": "TrackNetV3_cloud_results_20261223_010634.zip",
+  "cloud_zip_sha256": "f186fbd03cf81c6a0269784740c8508f1be3616334dd01a154dbd086fee63d93",
+  "bundle_sha256": "7c3cb324a6d80affcef26749c1260f02b2ae5b372dae34dae52404c565927dc4",
+  "gpu": {
+    "name": "Tesla T4",
+    "total_memory_gb": 15.6,
+    "capability": "7.5",
+    "count": 2
+  },
+  "eval_report": "evaluation/reports/TrackNetV3_local_cpu_test_unseen_test.json",
+  "eval_tag": "local_cpu_test_unseen_test",
+  "eval_split": "test"
+}

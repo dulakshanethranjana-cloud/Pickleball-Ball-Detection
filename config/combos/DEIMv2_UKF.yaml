@@ -1,0 +1,16 @@
+# Combination: DEIMv2 (bbox detector, official Intellindust engine + ATTO COCO weights; generic
+#           COCO 'sports ball', NOT pickleball-trained; NON-COMMERCIAL licence) (detection)
+#           + UKF motion tracker (tracking)
+extends: ../settings.yaml
+
+name: "DEIMv2_UKF"
+
+detection:
+  model: deimv2
+
+tracking:
+  method: ukf
+  motion_filter: none
+
+output:
+  session_name: DEIMv2_UKF

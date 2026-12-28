@@ -1,0 +1,8 @@
+# Pickleball AI - runtime dependencies (CPU-only, no paid services, no GPU required)
+numpy>=1.26
+opencv-python>=4.8
+PyYAML>=6.0
+scipy>=1.10
+psutil>=5.9
+torch>=2.0
+ultralytics>=8.2

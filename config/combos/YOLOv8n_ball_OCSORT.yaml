@@ -1,0 +1,14 @@
+# Combination: YOLOv8n_ball (detection) + OC-SORT (ball-tuned) (tracking)
+extends: ../settings.yaml
+
+name: "YOLOv8n_ball_OCSORT"
+
+detection:
+  model: yolov8n_ball
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: YOLOv8n_ball_OCSORT

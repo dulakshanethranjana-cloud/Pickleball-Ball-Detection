@@ -1,0 +1,55 @@
+{
+  "combo": "YOLO26n_BYTETRACK",
+  "config": "tests/configs/recorded_YOLO26n_BYTETRACK.yaml",
+  "model": "yolo26n",
+  "method": "bytetrack",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "YOLO26n",
+  "wall_s": 60.6,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 387,
+      "detection_rate": 1.0,
+      "total_detections": 535,
+      "mean_detections_per_frame": 1.382,
+      "mean_top_score": 0.701
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 372,
+      "coasted_frames": 15,
+      "continuity": 1.0,
+      "tracked_coverage": 0.9612,
+      "distinct_primary_ids": 6,
+      "id_switches": 6,
+      "mean_confidence": 0.704,
+      "mean_speed_px_s_tracked": 243.6,
+      "median_speed_px_s_tracked": 171.7,
+      "smoothness_accel_px_s2_mean": 219.9,
+      "smoothness_accel_px_s2_p95": 586.7
+    },
+    "performance": {
+      "fps_mean": 7.15,
+      "fps_median": 7.24,
+      "frame_ms_mean": 145.53,
+      "frame_ms_p95": 197.42,
+      "detect_ms_mean": 138.75,
+      "track_ms_mean": 1.625,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 85.4,
+      "rss_mb_max": 871.0
+    },
+    "session": "YOLO26n_BYTETRACK",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLO26n_BYTETRACK_20261228_005629\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO26n_BYTETRACK_20261228_005629\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO26n_BYTETRACK_20261228_005629\\summary.json"
+    }
+  }
+}

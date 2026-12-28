@@ -1,0 +1,83 @@
+# Verified model card — DEIMv2 (Intellindust-AI-Lab/DEIMv2)
+# Facts checked against the official repository (vendored under third_party/DEIMv2-main),
+# its README model zoo, and a local CPU run of the official engine with the HuggingFace ATTO weights.
+model: DEIMv2
+display_name: "DEIMv2 (official engine, HGNetv2-ATTO COCO weights)"
+verified: true
+
+verification:
+  repo: "https://github.com/Intellindust-AI-Lab/DEIMv2"
+  paper: "https://arxiv.org/abs/2509.20787"
+  project_page: "https://intellindust-ai-lab.github.io/projects/DEIMv2/"
+  checked_on: "2026-12-21"
+  local_check: "Official engine imported on this host (torch 2.10 CPU, py3.13) after installing faster-coco-eval/safetensors/huggingface_hub. DEIMv2 ATTO built from HF config.json, loaded model.safetensors (0 unexpected keys), forward 320x320 -> 300 queries (labels, boxes, scores) in ~0.25 s on CPU."
+  note: "Official README pins Python 3.11 / torch 2.4.1-2.5.1 via conda; the engine also runs on this host's environment (verified). Larger sizes (S/M/L/X) need DINOv3 backbone weights; this project uses ATTO by default."
+
+license:
+  spdx: "LicenseRef-DEIMv2-NonCommercial"
+  applies_to: "code and weights (LICENSE.md, Copyright (c) 2026 INTELLINDUST INFORMATION TECHNOLOGY (SHENZHEN) CO., LTD.)"
+  commercial_use: "NOT allowed without a separate licence — 'No rights are granted for Commercial Use.'"
+  note: "Custom non-commercial licence. Review LICENSE.md before any commercial use."
+
+architecture:
+  family: "DEIMv2 real-time detection: HGNetv2 Atto backbone + LiteEncoder + DEIMTransformer + PostProcessor"
+  task: "bounding-box object detection (DETR-style query decoder, 300 queries)"
+  output_kind: "bbox"
+  params: 500000        # official model zoo: 0.5M (ATTO)
+  params_measured: 508985   # sum(p.numel()) of the built engine on this host
+  input_size: [320, 320]  # eval_spatial_size for ATTO
+  frame_stack: 1
+  classes_pretrained: 80
+  pretrained_ball_class: "COCO 'sports ball' (generic — NOT pickleball-specific)"
+  class_remap_on_finetune: "1-class COCO dataset: categories [{id:1, name:ball}], num_classes: 1"
+
+required_modules: ["torch", "torchvision", "huggingface_hub", "safetensors", "faster_coco_eval", "cv2", "numpy"]
+
+hardware:
+  min_ram_gb: 4
+  hard_block_below_min_ram: false
+  cpu_inference_ok: true
+  training_needs_gpu: true
+  gpu_note: "Official training uses torchrun with 4 GPUs and AMP (python 3.11, torch 2.5.1). CPU-only fine-tuning is impractical; use a CUDA GPU or cloud GPU, ideally in a separate Python 3.11 environment as pinned upstream."
+  measured_cpu_inference: "see reports/validation_report.md (measured on this host, CPU only)"
+
+case:
+  declared: 2
+  fallback: 3
+  rationale: "Official COCO checkpoints are published on HuggingFace and load into the official engine (CASE 2). No pickleball-trained DEIMv2 checkpoint exists (CASE 1 not met)."
+
+measured_limitation:
+  summary: "DEIMv2 is integrated, loads and runs on every frame, but returns ZERO ball detections on this project's recorded clip. This is a model-capability limit of the generic COCO release, NOT an integration defect. It is surfaced at runtime as known_limitation so no run can be mistaken for a capability measurement."
+  adapter_audit: "Every adapter step was checked against the official notebook (hf_models.ipynb) and the vendored engine and found faithful: PostProcessor.forward uses labels = mod(index, num_classes), so labels are 0-based 0..79; the notebook's label_map is indexed as label_map[label.item() + 1] and holds 33: 'sports ball', so 0-based 32 = 'sports ball' and COCO_BALL_INDEX = 32 is correct (no off-by-one); bbox_convert(..., out_fmt='xyxy') confirms the box format; transforms.Resize(IMAGE_SIZE) with a tuple squashes to eval_spatial_size exactly (not letterbox); only /255 normalisation; orig_target_sizes = torch.tensor([IMAGE_SIZE])."
+  evidence:
+    frames_sampled: 40
+    best_person_score: 0.81          # the engine localises other COCO classes correctly
+    best_sports_ball_score: 0.0922   # highest 'sports ball' score anywhere in the 40 frames
+    best_with_2x2_magnified_tiles: 0.1177   # 12-frame tile probe; still far below the official 0.4
+    candidates_at_official_threshold: 0
+    official_confidence_threshold: 0.4
+    recorded_clip_metrics: "detection_rate 0.0, total_detections 0 across all three trackers (results/test_results/comparison_five_models/)"
+  root_cause: "A pickleball is ~12 px at 1280x720, i.e. ~3 px after the squash to the checkpoint's fixed 320x320 input, and the head was never trained to see one. Lowering the threshold to ~0.09 would only add false positives with degenerate boxes."
+  input_size_is_locked: "Rebuilding ATTO with eval_spatial_size [640, 640] fails to load the official weights: 'size mismatch for decoder.anchors: [1,500,4] vs [1,2000,4]' and 'decoder.valid_mask: [1,500,1] vs [1,2000,1]'. The published anchors are built for 320x320, so a larger input is impossible with these weights."
+  only_real_fix: "Fine-tune DEIMv2 on annotated pickleball data. That needs a GPU (CPU-only fine-tuning is impractical upstream) and explicit approval under this project's training gate; it was NOT done."
+  reporting_rule: "Any DEIMv2 number in a report is a smoke-test result for this checkpoint, never a pickleball detection accuracy figure."
+
+pretrained:
+  pickleball:
+    local_files: []
+  other_sport:
+    local_files:
+      - "DEIMv2_HGNetv2_ATTO_COCO/model.safetensors"
+      - "DEIMv2_HGNetv2_ATTO_COCO/config.json"
+    filename_glob: ["DEIMv2_HGNetv2_ATTO_COCO/model.safetensors"]
+    trained_on: "MS COCO (80 classes incl. 'sports ball'); HuggingFace Intellindust/DEIMv2_HGNetv2_ATTO_COCO"
+    files:
+      DEIMv2_HGNetv2_ATTO_COCO/model.safetensors: "COCO ATTO checkpoint (0.5M params) — NOT pickleball-trained"
+    note: "COCO 'sports ball' is generic and not pickleball-specific. Fine-tune on pickleball data and validate before trusting results."
+
+data:
+  required_annotation: "Pickleball ball bounding boxes (or centres expanded to minimum boxes). COCO JSON is generated automatically from the shared canonical annotations (configs/dataset/custom_detection.yml)."
+  min_for_pipeline_test: "3 distinct videos/sessions for a leakage-safe train/val/test split"
+  expected_format_after_conversion: "COCO: images/{train,val,test}, annotations/instances_{split}.json, categories [{id:1,name:'ball'}]"
+
+training_defaults_file: "configs/train.yaml"

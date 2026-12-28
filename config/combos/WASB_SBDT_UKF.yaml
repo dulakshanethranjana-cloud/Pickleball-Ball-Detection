@@ -1,0 +1,16 @@
+# Combination: WASB_SBDT (HRNet heatmap ball localisation, 3-frame stack, official NTTCOM
+#           WASB-SBDT; badminton weights by default - NOT pickleball-trained) (detection)
+#           + UKF motion tracker (tracking)
+extends: ../settings.yaml
+
+name: "WASB_SBDT_UKF"
+
+detection:
+  model: wasb_sbdt
+
+tracking:
+  method: ukf
+  motion_filter: none
+
+output:
+  session_name: WASB_SBDT_UKF

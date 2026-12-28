@@ -1,0 +1,55 @@
+{
+  "combo": "WASB_SBDT_OCSORT",
+  "config": "tests/configs/recorded_WASB_SBDT_OCSORT.yaml",
+  "model": "wasb_sbdt",
+  "method": "ocsort",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "WASB-SBDT",
+  "wall_s": 437.7,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 316,
+      "detection_rate": 0.8165,
+      "total_detections": 316,
+      "mean_detections_per_frame": 0.817,
+      "mean_top_score": 0.856
+    },
+    "tracking": {
+      "frames_with_primary": 386,
+      "tracked_frames": 316,
+      "coasted_frames": 70,
+      "continuity": 0.9974,
+      "tracked_coverage": 0.8165,
+      "distinct_primary_ids": 4,
+      "id_switches": 5,
+      "mean_confidence": 0.754,
+      "mean_speed_px_s_tracked": 247.0,
+      "median_speed_px_s_tracked": 180.3,
+      "smoothness_accel_px_s2_mean": 189.2,
+      "smoothness_accel_px_s2_p95": 583.8
+    },
+    "performance": {
+      "fps_mean": 0.95,
+      "fps_median": 0.96,
+      "frame_ms_mean": 1115.99,
+      "frame_ms_p95": 1708.94,
+      "detect_ms_mean": 1109.21,
+      "track_ms_mean": 1.471,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 97.7,
+      "rss_mb_max": 520.6
+    },
+    "session": "WASB_SBDT_OCSORT",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\WASB_SBDT_OCSORT_20261228_003110\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\WASB_SBDT_OCSORT_20261228_003110\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\WASB_SBDT_OCSORT_20261228_003110\\summary.json"
+    }
+  }
+}

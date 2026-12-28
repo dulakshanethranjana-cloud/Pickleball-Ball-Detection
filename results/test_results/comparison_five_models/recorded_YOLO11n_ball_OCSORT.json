@@ -1,0 +1,55 @@
+{
+  "combo": "YOLO11n_ball_OCSORT",
+  "config": "tests/configs/recorded_YOLO11n_ball_OCSORT.yaml",
+  "model": "yolo11n_ball",
+  "method": "ocsort",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "YOLO11n-ball",
+  "wall_s": 41.7,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 333,
+      "detection_rate": 0.8605,
+      "total_detections": 451,
+      "mean_detections_per_frame": 1.165,
+      "mean_top_score": 0.462
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 308,
+      "coasted_frames": 79,
+      "continuity": 1.0,
+      "tracked_coverage": 0.7959,
+      "distinct_primary_ids": 7,
+      "id_switches": 10,
+      "mean_confidence": 0.406,
+      "mean_speed_px_s_tracked": 260.7,
+      "median_speed_px_s_tracked": 154.5,
+      "smoothness_accel_px_s2_mean": 763.0,
+      "smoothness_accel_px_s2_p95": 1085.9
+    },
+    "performance": {
+      "fps_mean": 10.93,
+      "fps_median": 11.46,
+      "frame_ms_mean": 99.76,
+      "frame_ms_p95": 139.95,
+      "detect_ms_mean": 94.19,
+      "track_ms_mean": 1.195,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 91.0,
+      "rss_mb_max": 539.3
+    },
+    "session": "YOLO11n_ball_OCSORT",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLO11n_ball_OCSORT_20261228_004026\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO11n_ball_OCSORT_20261228_004026\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO11n_ball_OCSORT_20261228_004026\\summary.json"
+    }
+  }
+}

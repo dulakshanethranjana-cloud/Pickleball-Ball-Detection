@@ -1,0 +1,16 @@
+# Combination: YOLOv8n_ball (detection) + MonoTrack adapter (UNAVAILABLE: no published weights) (tracking)
+# NOTE: MonoTrack adapter (UNAVAILABLE: no published weights)
+# This combination is configured for completeness; running it reports why it cannot execute.
+extends: ../settings.yaml
+
+name: "YOLOv8n_ball_MONOTRACK"
+
+detection:
+  model: yolov8n_ball
+
+tracking:
+  method: monotrack
+  motion_filter: none
+
+output:
+  session_name: YOLOv8n_ball_MONOTRACK

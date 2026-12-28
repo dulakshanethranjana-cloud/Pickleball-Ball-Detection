@@ -1,0 +1,16 @@
+# Combination: YOLO11n_ball (detection) + SynthNet adapter (UNAVAILABLE: no published weights) (tracking)
+# NOTE: SynthNet adapter (UNAVAILABLE: no published weights)
+# This combination is configured for completeness; running it reports why it cannot execute.
+extends: ../settings.yaml
+
+name: "YOLO11n_ball_SYNTHNET"
+
+detection:
+  model: yolo11n_ball
+
+tracking:
+  method: synthnet
+  motion_filter: none
+
+output:
+  session_name: YOLO11n_ball_SYNTHNET

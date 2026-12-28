@@ -1,0 +1,16 @@
+# Combination: YOLO26n (bbox detector, Ultralytics YOLO26n pickleball fine-tuned checkpoint whose
+#           stored class name is 'item', hence classes: [] accepts every class) (detection)
+#           + UKF motion tracker (tracking)
+extends: ../settings.yaml
+
+name: "YOLO26n_UKF"
+
+detection:
+  model: yolo26n
+
+tracking:
+  method: ukf
+  motion_filter: none
+
+output:
+  session_name: YOLO26n_UKF

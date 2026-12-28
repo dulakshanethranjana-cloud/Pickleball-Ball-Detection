@@ -1,0 +1,14 @@
+# Combination: YOLO11n_ball (detection) + OC-SORT (ball-tuned) (tracking)
+extends: ../settings.yaml
+
+name: "YOLO11n_ball_OCSORT"
+
+detection:
+  model: yolo11n_ball
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: YOLO11n_ball_OCSORT

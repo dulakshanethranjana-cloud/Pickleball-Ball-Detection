@@ -1,0 +1,15 @@
+# Combination: TrackNetV3 (heatmap ball localisation, 8-frame stack + running median background) (detection)
+#           + ByteTrack (tracking)
+extends: ../settings.yaml
+
+name: "TrackNetV3_BYTETRACK"
+
+detection:
+  model: tracknetv3
+
+tracking:
+  method: bytetrack
+  motion_filter: none
+
+output:
+  session_name: TrackNetV3_BYTETRACK

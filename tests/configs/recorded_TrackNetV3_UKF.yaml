@@ -1,0 +1,17 @@
+# Recorded real-footage monocular test profile for combination TrackNetV3_UKF.
+# Video: tests/fixtures/recorded/demo.mp4 (real pickleball footage, single camera,
+# no ground-truth labels - only detection counts, tracking continuity and performance).
+# Monocular only: 3D reconstruction is disabled because there is no second view/calibration.
+extends: ../../config/combos/TrackNetV3_UKF.yaml
+
+camera:
+  mode: files
+  files:
+    camera1: tests/fixtures/recorded/demo.mp4
+    camera2: null
+
+calibration:
+  mode: none
+
+display:
+  show: false

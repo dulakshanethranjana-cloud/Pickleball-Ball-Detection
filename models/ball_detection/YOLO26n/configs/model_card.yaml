@@ -1,0 +1,70 @@
+# Verified model card — YOLO26n (Ultralytics)
+# Facts below were checked against the official repository and this host's install
+# (ultralytics 8.4.154). Do not edit to claim anything that cannot be reproduced.
+model: YOLO26n
+display_name: "YOLO26n (Ultralytics)"
+verified: true
+
+verification:
+  repo: "https://github.com/ultralytics/yolo26"
+  docs: "https://docs.ultralytics.com/models/yolo26"
+  checked_on: "2026-12-21"
+  local_check: "ultralytics 8.4.154: YOLO('yolo26n.pt') loaded, task=detect, 80 classes, 2,572,280 parameters, class 32 = 'sports ball'"
+  note: "Official Ultralytics YOLO26 release (Jan 2026). Locally loaded and executed on CPU."
+
+license:
+  spdx: "AGPL-3.0"
+  applies_to: "Ultralytics code and YOLO26 weights"
+  commercial_use: "AGPL-3.0 obligations apply; review before commercial deployment"
+  note: "Ultralytics code is AGPL-3.0. Check Ultralytics licensing for commercial use."
+
+architecture:
+  family: "Ultralytics YOLO26, nano size (n)"
+  task: "bounding-box object detection"
+  output_kind: "bbox"
+  params_coco_pretrained: 2572280
+  params_pickleball_finetune: 2504190
+  input_size: [640, 640]
+  frame_stack: 1
+  classes_pretrained: 80
+  pretrained_ball_class: "COCO class 32 'sports ball' (generic — NOT pickleball-specific)"
+  class_remap_on_finetune: "1-class detection head; the class name stored inside checkpoints/best.pt is 'item' (not 'ball'), so detection.models.yolo26n.classes must accept it (the project uses classes: [] = accept every class)"
+
+required_modules: ["ultralytics", "torch", "cv2", "numpy"]
+
+hardware:
+  min_ram_gb: 4
+  hard_block_below_min_ram: false
+  cpu_inference_ok: true
+  training_needs_gpu: false
+  gpu_note: "Fine-tuning YOLO26n is possible on CPU but slow; a CUDA GPU or cloud GPU is recommended for real datasets. Inference at 640x640 runs on CPU."
+  measured_cpu_inference: "see reports/validation_report.md (measured on this host, CPU only)"
+
+case:
+  declared: 1
+  fallback: 3
+  rationale: "A pickleball fine-tuned checkpoint now exists locally (checkpoints/best.pt, cloud Tesla T4 run 2026-12-21, 60 epochs requested, initialised from the COCO yolo26n.pt) - CASE 1. The COCO pretrained weights remain as an alternative for the generic 'sports ball' class (CASE 2 fallback). Caveat: the fine-tune's evaluation metrics compare against auto-generated pseudo-labels, not human-verified ground truth."
+
+pretrained:
+  pickleball:
+    local_files: ["checkpoints/best.pt"]
+    sha256: "b56ffb7f00ac8386ab04ba1e6c8910c4a3c9e21703383b11facf2feb60313012"
+    bytes: 5363525
+    parameters: 2504190
+    class_name_in_file: "item"
+    provenance: "checkpoints/best.pt.provenance.json (cloud run cloud_ft, best checkpoint of that run)"
+    note: "Fine-tuned on the annotated pickleball dataset. Select it with detection.models.yolo26n.checkpoint (the project default) and classes: [] so the stored class name 'item' is accepted."
+  other_sport:
+    local_files: ["pretrained/yolo26n.pt"]
+    filename_glob: ["yolo26n.pt"]
+    trained_on: "MS COCO 2017 (80 generic classes; class 32 = 'sports ball')"
+    files:
+      yolo26n.pt: "COCO sports-ball/general detector; NOT pickleball-trained"
+    note: "COCO 'sports ball' is a generic ball class. It has not been trained to separate a pickleball from other round objects and must be fine-tuned and validated on pickleball footage."
+
+data:
+  required_annotation: "Pickleball ball bounding boxes (or ball centres, which are expanded to a minimum box) per frame; YOLO txt format is generated automatically from the shared canonical annotations."
+  min_for_pipeline_test: "3 distinct videos/sessions for a leakage-safe train/val/test split"
+  expected_format_after_conversion: "YOLO: images/{train,val,test} + labels/*.txt (class 0 = ball) + data.yaml"
+
+training_defaults_file: "configs/train.yaml"

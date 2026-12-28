@@ -1,0 +1,9 @@
+{
+  "combo": "YOLOv8n_ball_SYNTHNET",
+  "config": "tests/configs/recorded_YOLOv8n_ball_SYNTHNET.yaml",
+  "model": "yolov8n_ball",
+  "method": "synthnet",
+  "motion_filter": "none",
+  "available": false,
+  "reason": "SynthNet is not available in this build: No pretrained weights are published for SynthNet (the repository ships code only). The networks must be trained on synthetic data with the authors' pipeline, and the model is tennis-specific, so it cannot be claimed to work on pickleball without fine-tuning. Missing assets: hit_bounce_gru, trajectory_fc, ball_tracker_checkpoint, camera_calibration"
+}

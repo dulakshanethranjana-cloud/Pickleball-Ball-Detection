@@ -1,0 +1,16 @@
+# Combination: DEIMv2 (bbox detector, official Intellindust engine + ATTO COCO weights; generic
+#           COCO 'sports ball', NOT pickleball-trained; NON-COMMERCIAL licence) (detection)
+#           + ByteTrack (tracking)
+extends: ../settings.yaml
+
+name: "DEIMv2_BYTETRACK"
+
+detection:
+  model: deimv2
+
+tracking:
+  method: bytetrack
+  motion_filter: none
+
+output:
+  session_name: DEIMv2_BYTETRACK

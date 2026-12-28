@@ -1,0 +1,14 @@
+# Combination: YOLOv8n_ball (detection) + Physics UKF tracker (tracking)
+extends: ../settings.yaml
+
+name: "YOLOv8n_ball_UKF"
+
+detection:
+  model: yolov8n_ball
+
+tracking:
+  method: ukf
+  motion_filter: none
+
+output:
+  session_name: YOLOv8n_ball_UKF

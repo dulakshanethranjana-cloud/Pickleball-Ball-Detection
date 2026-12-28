@@ -1,0 +1,15 @@
+# Combination: TrackNetV3 (heatmap ball localisation, 8-frame stack + running median background) (detection)
+#           + OC-SORT (tracking)
+extends: ../settings.yaml
+
+name: "TrackNetV3_OCSORT"
+
+detection:
+  model: tracknetv3
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: TrackNetV3_OCSORT

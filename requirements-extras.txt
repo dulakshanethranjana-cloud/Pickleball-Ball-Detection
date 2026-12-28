@@ -1,0 +1,25 @@
+# Pickleball AI - OPTIONAL extras.
+# The base runtime (requirements.txt) is enough for every Ultralytics detector and for
+# TrackNetV3 / TrackNetV4 / WASB-SBDT (torch + numpy + opencv + PyYAML only).
+# These packages are needed by ONE model: DEIMv2, which runs the official
+# Intellindust engine (third_party/DEIMv2-main) instead of Ultralytics.
+#
+#   pip install -r requirements-extras.txt
+#
+# LICENCE NOTE: DEIMv2 code and weights are under a custom NON-COMMERCIAL licence
+# (c) 2026 INTELLINDUST INFORMATION TECHNOLOGY (SHENZHEN) CO., LTD.
+# See LICENSES.md before any commercial use.
+torchvision>=0.15
+safetensors>=0.4
+huggingface_hub>=0.20
+faster-coco-eval>=1.6
+# tensorboard is REQUIRED by the vendored official engine, not by this project's code:
+#   engine/core/_config.py:12  ->  from torch.utils.tensorboard import SummaryWriter
+# and torch/utils/tensorboard/__init__.py:1 does an unguarded `import tensorboard`
+# (raising ImportError unless version >= 1.15). Neither torch nor ultralytics declares
+# it (ultralytics only under its optional "logging" extra), so a clean install that
+# follows requirements.txt alone cannot load DEIMv2. Verified by simulation: with
+# tensorboard unimportable, DEIMv2 fails with
+#   "[deimv2] official engine imports failed (ImportError: tensorboard is not installed)".
+# >=2.18 is the floor that supports Python 3.13 as well as 3.10-3.12.
+tensorboard>=2.18

@@ -1,0 +1,16 @@
+# Combination: YOLO26n (bbox detector, Ultralytics YOLO26n pickleball fine-tuned checkpoint whose
+#           stored class name is 'item', hence classes: [] accepts every class) (detection)
+#           + OC-SORT (tracking)
+extends: ../settings.yaml
+
+name: "YOLO26n_OCSORT"
+
+detection:
+  model: yolo26n
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: YOLO26n_OCSORT

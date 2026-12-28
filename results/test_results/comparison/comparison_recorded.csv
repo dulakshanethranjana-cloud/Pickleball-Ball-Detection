@@ -1,0 +1,13 @@
+combo,model,tracker,motion_filter,available,detection_rate,mean_det_per_frame,mean_top_score,continuity,tracked_coverage,distinct_ids,id_switches,mean_confidence,accel_px_s2_p95,fps_mean,frame_ms_mean,detect_ms_mean,track_ms_mean,cpu_mean,rss_max_mb
+YOLO11n_ball_BYTETRACK,yolo11n_ball,bytetrack,none,YES,0.8605,1.165,0.462,1.0,0.7545,11,12,0.403,911.5,7.71,144.98,138.08,1.538,94.8,392.6
+YOLO11n_ball_MONOTRACK,yolo11n_ball,monotrack,none,NO,,,,,,,,,,,,,,,
+YOLO11n_ball_OCSORT,yolo11n_ball,ocsort,none,YES,0.8605,1.165,0.462,1.0,0.7959,7,10,0.406,1085.9,8.8,122.34,115.89,1.407,92.7,366.7
+YOLO11n_ball_OCSORT_UKFMOTION,yolo11n_ball,ocsort,ukf,YES,0.8605,1.165,0.462,1.0,0.7959,7,10,0.406,1085.9,9.48,110.81,103.71,1.351,89.8,355.5
+YOLO11n_ball_SYNTHNET,yolo11n_ball,synthnet,none,NO,,,,,,,,,,,,,,,
+YOLO11n_ball_UKF,yolo11n_ball,ukf,none,YES,0.8605,1.165,0.462,1.0,0.7752,12,14,0.406,966.4,10.23,101.79,95.61,1.805,87.7,359.7
+YOLOv8n_ball_BYTETRACK,yolov8n_ball,bytetrack,none,YES,0.907,1.003,0.625,1.0,0.876,5,4,0.588,626.0,10.46,98.27,92.59,1.22,88.5,363.5
+YOLOv8n_ball_MONOTRACK,yolov8n_ball,monotrack,none,NO,,,,,,,,,,,,,,,
+YOLOv8n_ball_OCSORT,yolov8n_ball,ocsort,none,YES,0.907,1.003,0.625,1.0,0.9044,3,2,0.587,647.7,9.82,107.57,101.6,1.346,90.0,354.4
+YOLOv8n_ball_OCSORT_UKFMOTION,yolov8n_ball,ocsort,ukf,YES,0.907,1.003,0.625,1.0,0.9044,3,2,0.587,647.7,9.75,111.66,104.8,1.37,90.3,361.8
+YOLOv8n_ball_SYNTHNET,yolov8n_ball,synthnet,none,NO,,,,,,,,,,,,,,,
+YOLOv8n_ball_UKF,yolov8n_ball,ukf,none,YES,0.907,1.003,0.625,1.0,0.9018,11,15,0.588,877.2,10.16,101.43,94.68,1.769,90.2,354.3

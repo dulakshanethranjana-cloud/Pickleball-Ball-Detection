@@ -1,0 +1,55 @@
+{
+  "combo": "YOLO26n_OCSORT",
+  "config": "tests/configs/recorded_YOLO26n_OCSORT.yaml",
+  "model": "yolo26n",
+  "method": "ocsort",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "YOLO26n",
+  "wall_s": 50.1,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 387,
+      "detection_rate": 1.0,
+      "total_detections": 535,
+      "mean_detections_per_frame": 1.382,
+      "mean_top_score": 0.701
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 374,
+      "coasted_frames": 13,
+      "continuity": 1.0,
+      "tracked_coverage": 0.9664,
+      "distinct_primary_ids": 4,
+      "id_switches": 4,
+      "mean_confidence": 0.706,
+      "mean_speed_px_s_tracked": 259.8,
+      "median_speed_px_s_tracked": 177.8,
+      "smoothness_accel_px_s2_mean": 209.0,
+      "smoothness_accel_px_s2_p95": 564.8
+    },
+    "performance": {
+      "fps_mean": 10.21,
+      "fps_median": 10.6,
+      "frame_ms_mean": 107.51,
+      "frame_ms_p95": 186.66,
+      "detect_ms_mean": 101.74,
+      "track_ms_mean": 1.406,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 92.2,
+      "rss_mb_max": 496.2
+    },
+    "session": "YOLO26n_OCSORT",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLO26n_OCSORT_20261228_003023\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO26n_OCSORT_20261228_003023\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO26n_OCSORT_20261228_003023\\summary.json"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+# Pickleball AI - central configuration (base profile).
+# Every test combination in config/combos/*.yaml inherits from this file via `extends:`.
+# Paths are relative to the PICKLEBALL_AI project root (never absolute machine paths).
+
+name: default
+
+detection:
+  # Model id registered in detection/detection_manager.py.
+  #   Required five : tracknetv3 | tracknetv4 | yolo26n | wasb_sbdt | deimv2
+  #   Optional baselines: yolov8n_ball | yolo11n_ball   (the original best.zip / pickleball_ball_best.pt)
+  # Default = the best verified combination on the bundled recorded clip (docs/PERFORMANCE_REPORT.md section 7):
+  # YOLO26n + OC-SORT below. tracknetv4's checkpoint is this project's own SMOKE-TEST artifact, so selecting it
+  # runs but detects nothing, and every report labels it as such (it is never presented as a trained detector).
+  model: yolo26n
+  imgsz: 640                  # Ultralytics adapters only (yolo26n / yolov8n_ball / yolo11n_ball)
+  conf_threshold: 0.05      # low on purpose: ByteTrack/OC-SORT split high/low confidence themselves
+  iou_threshold: 0.45
+  max_detections: 5
+  device: cpu               # target machine has no NVIDIA GPU
+  classes: ["ball"]
+  models:
+    # --- TrackNetV3: heatmap, 8-frame stack + median background (official qaz812345 model.py) ---
+    # checkpoints/best.pt = pickleball fine-tune (default). Alternative: pretrained/TrackNet_best.pt
+    # (official badminton release, NOT pickleball-trained).
+    tracknetv3:
+      checkpoint: models/ball_detection/TrackNetV3/checkpoints/best.pt
+      threshold: 0.5             # official predict.py threshold
+      heatmap_box_frac: 0.01     # synthesised box side = 1% of frame width (centre-only model)
+      threads: 0                 # 0 = leave torch at its default thread count
+    # --- TrackNetV4: architecture preserved; the official repo publishes NO weights ---
+    # checkpoints/best.pt is this project's own SMOKE-TEST artifact (training/train.py,
+    # 1 epoch, 8 samples, CPU, 2026-12-26). It loads strictly into the PyTorch port and
+    # runs, but its output is measured to be input-independent (~0.489 +/- 0.003, max
+    # deviation 0.0066 across real/black/white/noise inputs; peak 0.4946 < threshold),
+    # so it yields zero detections. Available != functional. A real result needs a
+    # proper fine-tune on annotated pickleball data (GPU, explicit approval).
+    tracknetv4:
+      checkpoint: models/ball_detection/TrackNetV4/checkpoints/best.pt
+      model_type: TrackNetV4_TypeA
+      threshold: 0.5
+      heatmap_box_frac: 0.01
+    # --- YOLO26n: Ultralytics bbox detector (pickleball fine-tune; class name in the ckpt is 'item') ---
+    yolo26n:
+      checkpoint: models/ball_detection/YOLO26n/checkpoints/best.pt
+      classes: []                # empty = accept every class the checkpoint outputs
+    # COCO alternative: checkpoint: models/ball_detection/YOLO26n/pretrained/yolo26n.pt, classes: ["sports ball"]
+    # --- WASB-SBDT: HRNet heatmap, 3-frame stack (official nttcom hrnet.py + wasb.yaml) ---
+    # Default = badminton weights: the only sport checkpoint that produced detections on the recorded
+    # clip in testing (the official "closest ball" default basketball produced none). None is pickleball-trained.
+    wasb_sbdt:
+      checkpoint: models/ball_detection/WASB_SBDT/pretrained/wasb_badminton_best.pth.tar
+      threshold: 0.5
+      heatmap_box_frac: 0.01
+    # --- DEIMv2: official Intellindust engine + HF ATTO COCO weights (NON-COMMERCIAL licence) ---
+    # Measured: generic COCO release, so its 'sports ball' head peaks at 0.09 on 1280x720
+    # footage (0.12 with 2x2 magnified tiles) and returns nothing at the official 0.4.
+    # The adapter is audited and faithful; this is a model-capability limit, not a defect.
+    deimv2:
+      checkpoint: models/ball_detection/DEIMv2/pretrained/DEIMv2_HGNetv2_ATTO_COCO/model.safetensors
+      conf_threshold: 0.4        # official notebook CONFIDENCE_THRESHOLD
+      classes: ["sports ball"]   # COCO 0-based class 32; generic, NOT pickleball-trained
+    # --- Optional original baselines (kept, not removed) ---
+    yolov8n_ball:
+      checkpoint: models/ball_detection/best.zip
+    yolo11n_ball:
+      checkpoint: models/ball_detection/pickleball_ball_best.pt
+
+tracking:
+  # method: ocsort | bytetrack | ukf | monotrack | synthnet
+  method: ocsort
+  # motion_filter: none | ukf  (UKF used as a motion-estimation component alongside the tracker)
+  motion_filter: none
+
+  ocsort:
+    high_conf: 0.25
+    low_conf: 0.05
+    iou_threshold: 0.2
+    center_weight: 0.5
+    gate_px: 120.0
+    rec_gate_px: 60.0
+    inertia: 0.2
+    max_age_s: 0.8
+    min_hits: 2
+    k_history: 5
+    accel_std_px: 600.0
+    init_vel_std_px: 300.0
+
+  bytetrack:
+    track_thresh: 0.25
+    low_thresh: 0.05
+    match_thresh: 0.8
+    second_match_thresh: 0.7
+    center_weight: 0.6
+    gate_px: 120.0
+    second_gate_px: 40.0
+    track_buffer_s: 0.8
+    min_box_area: 4.0
+    activated_after: 2
+    accel_std_px: 600.0
+    init_vel_std_px: 300.0
+
+  ukf:
+    high_conf: 0.25
+    low_conf: 0.05
+    new_track_conf: 0.2
+    gate_chi2: 16.0
+    gate_px: 80.0
+    second_gate_px: 30.0
+    meas_std_min: 2.0
+    meas_std_scale: 0.15
+    process_accel_std: 1500.0
+    coast_inflation: 2.0
+    init_vel_std: 400.0
+    drag: 0.0
+    max_age_s: 0.8
+    min_hits: 2
+    size_alpha: 0.5
+
+  # Adapters only: no pretrained weights exist (see docs/MONOTRACK_SYNTHNET_INVESTIGATION.md)
+  monotrack: {}
+  synthnet: {}
+
+camera:
+  # auto   - probe DirectShow indexes, pick two usable cameras (GoPro first)
+  # explicit - fixed indexes in `explicit`
+  # files  - iterate recorded video files (camera2 optional -> monocular)
+  mode: auto
+  auto:
+    width: 1280
+    height: 720
+    fps: 30
+    backend: dshow
+    probe_max_index: 6
+    prefer_tokens: ["gopro"]
+  # A USB camera can stop delivering frames without closing (unplug, driver reset,
+  # a GoPro leaving USB Webcam mode). The capture thread reopens the device a
+  # bounded number of times instead of ending the run; every attempt is counted in
+  # summary.json under cameras.<id>.reconnect. max_attempts: 0 disables reconnection.
+  reconnect:
+    max_attempts: 3
+    after_consecutive_failures: 60
+    cooldown_s: 0.5
+  explicit:
+    camera1:
+      source: null
+      width: 1280
+      height: 720
+      fps: 30
+      backend: dshow
+    camera2:
+      source: null
+      width: 1280
+      height: 720
+      fps: 30
+      backend: dshow
+  files:
+    camera1: null
+    camera2: null
+    camera1_timestamp_offset_ms: 0.0
+    camera2_timestamp_offset_ms: 0.0
+
+sync:
+  # Software timestamp pairing only (no hardware genlock): frames from both cameras
+  # are paired when their arrival timestamps differ by <= tolerance_ms.
+  tolerance_ms: 50.0
+  buffer_size: 300
+
+calibration:
+  # file             - load a saved StereoCalibration JSON
+  # court_homography - build relative pose from court corners in both views (assumed intrinsics)
+  # none             - 2D only
+  mode: file
+  file: config/stereo_calibration.json
+  cameras:
+    camera1:
+      hfov_deg: 70.0
+    camera2:
+      hfov_deg: 70.0
+  court:
+    auto_detect: false
+    corners_camera1_px: null
+    corners_camera2_px: null
+
+court:
+  # World frame: origin at court centre on the floor, +X across, +Y along court, +Z up.
+  length_m: 13.4112         # 44 ft
+  width_m: 6.096            # 20 ft
+  kitchen_half_length_m: 2.1336   # 7 ft
+  net_height_centre_m: 0.8636
+  net_height_post_m: 0.9144
+  ball_radius_m: 0.037
+
+trajectory:
+  gravity: 9.81
+  drag: 0.0                 # 3D UKF drag coefficient (1/m); 0 = gravity only
+  process_accel_std: 3.0
+  meas_std_min: 0.03
+  meas_std_scale: 0.005
+  init_vel_std: 5.0
+  gate_chi2: 16.0
+  max_predict_s: 0.5
+  history_s: 6.0
+  prediction_horizon_s: 0.6
+  prediction_step_s: 0.05
+  triangulation:
+    max_reproj_px: 8.0
+    max_epipolar_px: 6.0
+    min_depth_m: 0.3
+    max_depth_m: 45.0
+  prediction:
+    drag: 0.08
+    restitution: 0.75
+    horizontal_keep: 0.85
+    max_bounces: 3
+  trail2d:
+    max_points: 180
+    max_age_s: 4.0
+
+display:
+  show: true
+  window_name: "Pickleball AI - Live Dashboard"
+  dashboard_width: 1600
+  dashboard_height: 900
+
+output:
+  save_results: true
+  output_dir: results
+  save_tracking_jsonl: true
+  save_summary: true
+  save_dashboard_frames: false
+  dashboard_every_n: 30
+  save_dashboard_video: false
+  dashboard_video_fps: 15
+
+runtime:
+  max_frames: 0             # 0 = unlimited
+  duration_s: 0             # 0 = unlimited
+  warmup: true
+  progress_every: 0

@@ -1,0 +1,28 @@
+{
+  "model": "TrackNetV4",
+  "trained_on": "pickleball",
+  "source": "this project's training/train.py",
+  "method": "scratch",
+  "created_at": "2026-12-26 18:40:56",
+  "epochs_completed": 1,
+  "best_val_loss": 0.16119540482759476,
+  "init_checkpoint": null,
+  "init_trained_on": "none",
+  "note": "best validation-loss checkpoint trained on annotated Pickleball frames",
+  "config": {
+    "export_only": false,
+    "init": null,
+    "resume": null,
+    "model_type": "TrackNetV4_TypeA",
+    "epochs": 1,
+    "batch_size": 2,
+    "lr": 1.0,
+    "optimizer": "adadelta",
+    "freeze": [],
+    "device": "cpu",
+    "seed": 13,
+    "max_samples": 8,
+    "yes": true
+  },
+  "written_at": "2026-12-26 18:40:56"
+}

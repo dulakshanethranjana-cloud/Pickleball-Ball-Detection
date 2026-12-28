@@ -1,0 +1,19 @@
+# Synthetic stereo fixture test profile for combination WASB_SBDT_BYTETRACK.
+# Video pair: tests/fixtures/synthetic_dual (rendered court + simulated ball, exact virtual
+# cameras). NOT real footage; results measure pipeline behaviour and geometric accuracy only.
+extends: ../../config/combos/WASB_SBDT_BYTETRACK.yaml
+
+camera:
+  mode: files
+  files:
+    camera1: tests/fixtures/synthetic_dual/camera1.mp4
+    camera2: tests/fixtures/synthetic_dual/camera2.mp4
+    camera1_timestamp_offset_ms: 0.0
+    camera2_timestamp_offset_ms: 0.0
+
+calibration:
+  mode: file
+  file: tests/fixtures/synthetic_dual/stereo_calibration.json
+
+display:
+  show: false

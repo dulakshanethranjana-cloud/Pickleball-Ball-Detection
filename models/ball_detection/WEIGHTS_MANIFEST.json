@@ -1,0 +1,223 @@
+{
+  "description": "Original trained/pretrained ball-detection weights preserved byte-identical. Do not modify these files. Every entry records the SHA-256 measured on this machine; detection/detection_manager.py re-verifies them before a model is loaded.",
+  "models": {
+    "yolov8n_ball": {
+      "model_id": "yolov8n_ball",
+      "display_name": "YOLOv8n-ball",
+      "source_filename": "best.zip",
+      "source_location": "C:\\Users\\HP\\Downloads\\best.zip",
+      "local_path": "models/ball_detection/best.zip",
+      "bytes": 6482666,
+      "sha256": "95aa463c4160264183a4b2ddbc0c8b2a46d3bca749558ef0e2c6b528b9b45c0d",
+      "container": "PyTorch zip-serialised checkpoint (magic PK\\x03\\x04) - single ultralytics model, no nested archives",
+      "architecture": "Ultralytics YOLOv8n DetectionModel (yolov8n.pt base, C2f/Bottleneck/SPPF), nc=1, names={0: 'ball'}",
+      "parameters": 3138003,
+      "trained_on": "pickleball-ball-tracking-1/data.yaml (50 epochs, imgsz 640, batch 16, 2026-11-15, ultralytics 8.4.213)",
+      "input": "1 RGB frame, 640x640 letterbox",
+      "output": "bounding box + class confidence"
+    },
+    "yolo11n_ball": {
+      "model_id": "yolo11n_ball",
+      "display_name": "YOLO11n-ball",
+      "source_filename": "pickleball_ball_best.pt",
+      "source_location": "C:\\Users\\HP\\Downloads\\pickleball_ball_best.pt",
+      "local_path": "models/ball_detection/pickleball_ball_best.pt",
+      "bytes": 5505882,
+      "sha256": "b4c755620b78a91701c6b5d080ed19ebb6316f82ee43633e55da87e46b8c6326",
+      "container": "PyTorch/Ultralytics .pt checkpoint",
+      "architecture": "Ultralytics YOLO11n DetectionModel (yolo11n.yaml, C3k2/C2PSA), nc=1, names={0: 'ball'}",
+      "parameters": 2604883,
+      "trained_on": "pickleball-ball-tracking.v1i.yolov11/data.yaml (50 epochs, imgsz 640, batch 2, cpu, 2026-11-19, ultralytics 8.4.215)",
+      "input": "1 RGB frame, 640x640 letterbox",
+      "output": "bounding box + class confidence"
+    },
+    "tracknetv3": {
+      "model_id": "tracknetv3",
+      "display_name": "TrackNetV3",
+      "source_filename": "best.pt",
+      "source_location": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-21\\df26a9c5\\Ball_Detection\\models\\TrackNetV3\\checkpoints\\best.pt",
+      "local_path": "models/ball_detection/TrackNetV3/checkpoints/best.pt",
+      "bytes": 136209182,
+      "sha256": "832a52bce354c8e8e8e7dd975298391aff0f4aa7fbfcf0a090d1e58f1d077e26",
+      "container": "PyTorch checkpoint dict (epoch, model_state_dict, optimizer_state_dict, config, train_loss, val_loss)",
+      "architecture": "TrackNetV3 TrackNet (official qaz812345 model.py, vendored verbatim), in_dim=27 out_dim=8, 11,341,000 params",
+      "parameters": 11341000,
+      "trained_on": "pickleball (fine-tune, 5 epochs completed of 10 requested, best_val_loss 5.8988390804870505e-05, Tesla T4 x2, cloud GPU run 2026-12-22, initialised from the official badminton TrackNet_best.pt)",
+      "input": "9 RGB frames 512x288 (median background + 8 consecutive frames) concatenated on channels -> (1,27,288,512), scaled [0,1]",
+      "output": "8 sigmoid heatmaps 288x512; current frame = last slot; peak >= 0.5 (official predict.py threshold)",
+      "licence": "MIT (c) 2024 qaz812345 - covers code and the released checkpoints",
+      "provenance_file": "models/ball_detection/TrackNetV3/checkpoints/best.pt.provenance.json",
+      "provenance_note": "Evaluation metrics compare against auto-generated pseudo-labels (NOT human-verified).",
+      "status": "available",
+      "alternatives": {
+        "official_badminton": {
+          "local_path": "models/ball_detection/TrackNetV3/pretrained/TrackNet_best.pt",
+          "bytes": 136190877,
+          "sha256": "df867641a02712b021f04548ff4b1208ddfdb47f629ab2094ceb978667e83b1a",
+          "trained_on": "Badminton Shuttlecock Trajectory Dataset (official authors' release); NOT pickleball-trained",
+          "licence": "MIT (c) 2024 qaz812345"
+        },
+        "inpaintnet": {
+          "local_path": "models/ball_detection/TrackNetV3/pretrained/InpaintNet_best.pt",
+          "bytes": 6264451,
+          "sha256": "5749b66b8002f3ad9e0af841604004706fc796df30599e6bf01952696009688c",
+          "trained_on": "official TrackNetV3 trajectory-inpainting network; NOT used for ball detection",
+          "licence": "MIT (c) 2024 qaz812345"
+        }
+      }
+    },
+    "tracknetv4": {
+      "model_id": "tracknetv4",
+      "display_name": "TrackNetV4",
+      "source_filename": "tracknetv4_scratch_20261226_183859_best.pt",
+      "source_location": "this project's TrackNetV4 training package - smoke run of training/train.py (2026-12-26). The official TrackNetV4 repository publishes no checkpoint.",
+      "local_path": "models/ball_detection/TrackNetV4/checkpoints/best.pt",
+      "bytes": 136146169,
+      "sha256": "db0cd667624f74509901cc9180e9e21db74d7dbe69bf88bd5747e1fb905707a1",
+      "container": "PyTorch checkpoint dict (epoch, model_type, model_state_dict, optimizer_state_dict, config, train_loss, val_loss); 123 tensors, none all-zero",
+      "architecture": "TrackNetV4 (official TensorFlow repo; PyTorch port in model/architecture.py), 9-channel 3-frame input, 3 heatmaps 288x512, 11334149 params in the port",
+      "parameters": 11334149,
+      "trained_on": "NOT a trained detector. SMOKE ARTIFACT from this project's training/train.py: method=scratch, 1 epoch, batch 2, adadelta lr 1.0, device cpu, seed 13, 8 training + 8 validation annotated pickleball samples, best_val_loss 0.16119540482759476, created 2026-12-26 18:40:56. Provenance file shipped as checkpoints/best.pt.provenance.json",
+      "input": "3 consecutive RGB frames resized 512x288, scaled [0,1], stacked -> (1,9,288,512)",
+      "output": "3 sigmoid heatmaps 288x512; current frame = last slot",
+      "licence": "MIT (c) 2025 TrackNetV4 - code only; the official repository publishes no checkpoints",
+      "missing_files": [],
+      "status": "available but NOT functional as a detector (collapsed 1-epoch smoke checkpoint)",
+      "checkpoint_kind": "smoke artifact",
+      "known_limitation": "Measured input-independent: across a real frame, all-black, all-white and uniform-noise inputs the 3-heatmap output stays ~0.489 (std ~0.003) with a maximum deviation of 0.0066, and its peak 0.4946 is below the 0.5 threshold, so it returns zero detections on any input. The weights are intact and load strictly (strict=True) into the PyTorch port, which proves the architecture, the port and the training path work end to end - it does not prove detection ability. Any TrackNetV4 number in a report is a smoke-test result, not a capability measurement.",
+      "preserved_code": {
+        "official_tensorflow": "models/ball_detection/TrackNetV4/third_party/TrackNetV4-main/src/models/TrackNetV4.py",
+        "pytorch_port": "models/ball_detection/TrackNetV4/model/architecture.py"
+      }
+    },
+    "yolo26n": {
+      "model_id": "yolo26n",
+      "display_name": "YOLO26n",
+      "source_filename": "best.pt",
+      "source_location": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-21\\df26a9c5\\Ball_Detection\\models\\YOLO26n\\checkpoints\\best.pt",
+      "local_path": "models/ball_detection/YOLO26n/checkpoints/best.pt",
+      "bytes": 5363525,
+      "sha256": "b56ffb7f00ac8386ab04ba1e6c8910c4a3c9e21703383b11facf2feb60313012",
+      "container": "PyTorch/Ultralytics .pt checkpoint",
+      "architecture": "Ultralytics YOLO26n DetectionModel (yolo26n.yaml), 2,504,190 params measured on this checkpoint; single-class head whose class name inside the file is 'item'",
+      "parameters": 2504190,
+      "trained_on": "pickleball (fine-tune, 60 epochs requested, imgsz 640, lr0 0.01, batch 16, Tesla T4, cloud run 2026-12-21, initialised from yolo26n.pt COCO weights)",
+      "input": "1 RGB frame, 640x640 letterbox",
+      "output": "bounding box + class confidence",
+      "licence": "AGPL-3.0 (Ultralytics code and YOLO26 weights)",
+      "provenance_file": "models/ball_detection/YOLO26n/checkpoints/best.pt.provenance.json",
+      "provenance_note": "Evaluation metrics compare against auto-generated pseudo-labels (NOT human-verified).",
+      "status": "available",
+      "alternatives": {
+        "coco_pretrained": {
+          "local_path": "models/ball_detection/YOLO26n/pretrained/yolo26n.pt",
+          "bytes": 5544453,
+          "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+          "trained_on": "MS COCO 2017, 80 generic classes (2,572,280 params); ball = class 32 'sports ball'; NOT pickleball-trained",
+          "licence": "AGPL-3.0 (Ultralytics)"
+        }
+      }
+    },
+    "wasb_sbdt": {
+      "model_id": "wasb_sbdt",
+      "display_name": "WASB-SBDT",
+      "source_filename": "wasb_badminton_best.pth.tar",
+      "source_location": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-21\\df26a9c5\\Ball_Detection\\models\\WASB_SBDT\\pretrained",
+      "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_badminton_best.pth.tar",
+      "bytes": 6102633,
+      "sha256": "2856e3712560afac2be340303b7ff0195894bdfdfd963dcb61df7c284d4b93c8",
+      "container": "PyTorch .pth.tar checkpoint (state_dict under 'model')",
+      "architecture": "WASB-SBDT HRNet (official nttcom src/models/hrnet.py + configs/model/wasb.yaml, vendored verbatim), 1,481,427 params",
+      "parameters": 1481427,
+      "trained_on": "badminton shuttlecock (official MODEL_ZOO); NOT pickleball-trained. Default because it was the only sport checkpoint that produced detections on the recorded pickleball clip during testing (basketball, the official 'closest ball' default, produced none).",
+      "input": "3 consecutive RGB frames, affine to 512x288 (uniform scale 512/max(h,w), centred), ImageNet normalise -> (1,9,288,512)",
+      "output": "3 sigmoid heatmaps 288x512; current frame = last slot; peak >= 0.5",
+      "licence": "MIT (c) 2023 NTT Communications Corporation - code and released weights",
+      "status": "available",
+      "alternatives": {
+        "badminton": {
+          "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_badminton_best.pth.tar",
+          "bytes": 6102633,
+          "sha256": "2856e3712560afac2be340303b7ff0195894bdfdfd963dcb61df7c284d4b93c8",
+          "trained_on": "badminton ball (official nttcom MODEL_ZOO release); NOT pickleball-trained",
+          "licence": "MIT (c) 2023 NTT Communications Corporation"
+        },
+        "basketball": {
+          "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_basketball_best.pth.tar",
+          "bytes": 6102633,
+          "sha256": "8d1ba9870d0a6ab37b06ab82bed593c6c09133e713810bac475d0c000bb7e948",
+          "trained_on": "basketball ball (official nttcom MODEL_ZOO release); NOT pickleball-trained",
+          "licence": "MIT (c) 2023 NTT Communications Corporation"
+        },
+        "soccer": {
+          "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_soccer_best.pth.tar",
+          "bytes": 6102633,
+          "sha256": "d0369572807c2baf751880d6cdf3cce9fc6283fa8d153f18af6baf4e64d2646c",
+          "trained_on": "soccer ball (official nttcom MODEL_ZOO release); NOT pickleball-trained",
+          "licence": "MIT (c) 2023 NTT Communications Corporation"
+        },
+        "tennis": {
+          "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_tennis_best.pth.tar",
+          "bytes": 6102633,
+          "sha256": "9d391239ab10c733f8e5bfadf16ab72838e7a8ebc88e8ae2038501c03d42b4bb",
+          "trained_on": "tennis ball (official nttcom MODEL_ZOO release); NOT pickleball-trained",
+          "licence": "MIT (c) 2023 NTT Communications Corporation"
+        },
+        "volleyball": {
+          "local_path": "models/ball_detection/WASB_SBDT/pretrained/wasb_volleyball_best.pth.tar",
+          "bytes": 6102633,
+          "sha256": "26a4e383bfae3216efacf1c6d89107512d580a84fbe125364e72f1cce558a048",
+          "trained_on": "volleyball ball (official nttcom MODEL_ZOO release); NOT pickleball-trained",
+          "licence": "MIT (c) 2023 NTT Communications Corporation"
+        }
+      }
+    },
+    "deimv2": {
+      "model_id": "deimv2",
+      "display_name": "DEIMv2",
+      "source_filename": "model.safetensors",
+      "source_location": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-21\\df26a9c5\\Ball_Detection\\models\\DEIMv2\\pretrained\\DEIMv2_HGNetv2_ATTO_COCO",
+      "local_path": "models/ball_detection/DEIMv2/pretrained/DEIMv2_HGNetv2_ATTO_COCO/model.safetensors",
+      "bytes": 2120688,
+      "sha256": "774dd877ef7b90e10d4136f31555f34627a62dc00a0d6908d9b1a48574002730",
+      "container": "HuggingFace safetensors (config embedded in safetensors metadata; sidecar config.json present)",
+      "architecture": "DEIMv2 HGNetv2-Atto backbone + LiteEncoder + DEIMTransformer + PostProcessor (official Intellindust engine, vendored verbatim), 508,985 params measured on this checkpoint",
+      "parameters": 508985,
+      "trained_on": "MS COCO 2017 (80 classes); ball = COCO class 32 'sports ball'; NOT pickleball-trained",
+      "input": "1 RGB frame resized to 320x320 (config eval_spatial_size), /255, no mean/std",
+      "output": "300 queries -> labels, boxes, scores; boxes rescaled to source pixels; default conf 0.4",
+      "licence": "Custom NON-COMMERCIAL licence (c) 2026 INTELLINDUST INFORMATION TECHNOLOGY (SHENZHEN) CO., LTD. - 'No rights are granted for Commercial Use.'",
+      "status": "available",
+      "dependencies": [
+        "torch",
+        "torchvision",
+        "safetensors",
+        "huggingface_hub",
+        "faster_coco_eval",
+        "tensorboard"
+      ],
+      "alternatives": {
+        "torch_init": {
+          "local_path": "models/ball_detection/DEIMv2/training/pretrained_init/DEIMv2_HGNetv2_ATTO_COCO_torch.pth",
+          "bytes": 2232916,
+          "sha256": "1d7009deb22e1e4e36c0ef85df737b9d9ec28ee46b719a91193b28a6f142430d",
+          "trained_on": "same COCO ATTO weights as a plain torch checkpoint; documented fine-tune initialisation",
+          "licence": "Custom NON-COMMERCIAL licence (INTELLINDUST)"
+        }
+      },
+      "known_limitation": "Measured on tests/fixtures/recorded/demo.mp4 (1280x720): the highest 'sports ball' score anywhere in 40 sampled frames is 0.0922, and 0.1177 with 2x2 magnified tiles - both far below the official 0.4 threshold, so the model returns zero detections. The adapter is audited and faithful: PostProcessor uses labels = mod(index, num_classes) so labels are 0-based and the notebook's 1-based label_map indexed at label+1 puts 'sports ball' at 0-based 32; boxes are xyxy via box_convert; transforms.Resize((w,h)) squashes to eval_spatial_size exactly. The checkpoint's decoder.anchors / valid_mask are built for 320x320 ([1,500,4]) so a 640x640 config fails to load with a size mismatch. This is a model-capability limit of the generic MS COCO release (a pickleball is ~12 px at 1280x720, ~3 px at 320x320), not an integration defect; a pickleball fine-tune is required."
+    }
+  },
+  "source_project": "Ball_Detection (previous project folder, read-only source for these copies)",
+  "required_models": [
+    "tracknetv3",
+    "tracknetv4",
+    "yolo26n",
+    "wasb_sbdt",
+    "deimv2"
+  ],
+  "optional_baselines": [
+    "yolov8n_ball",
+    "yolo11n_ball"
+  ]
+}

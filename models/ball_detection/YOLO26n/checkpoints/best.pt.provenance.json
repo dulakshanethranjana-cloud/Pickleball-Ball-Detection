@@ -1,0 +1,48 @@
+{
+  "model": "YOLO26n",
+  "trained_on": "pickleball",
+  "source": "cloud GPU run via cloud/runners/cloud_runner.py",
+  "method": "fine-tune",
+  "created_at": "2026-12-21 21:12:42",
+  "epochs_requested": 60,
+  "init_checkpoint": "/content/Ball_Detection/models/YOLO26n/pretrained/yolo26n.pt",
+  "init_trained_on": "other",
+  "note": "Fine-tuned on the annotated Pickleball dataset on a cloud GPU; installed by cloud/integrate_results.py. Metrics in the evaluation report compare against auto-generated pseudo-labels (NOT human-verified).",
+  "config": {
+    "export_only": false,
+    "init": "/content/Ball_Detection/models/YOLO26n/pretrained/yolo26n.pt",
+    "resume": false,
+    "epochs": 60,
+    "batch_size": 16,
+    "imgsz": 640,
+    "lr0": 0.01,
+    "optimizer": "auto",
+    "patience": 15,
+    "device": "0",
+    "workers": 8,
+    "freeze": [],
+    "name": "cloud_ft",
+    "seed": 13,
+    "yes": true
+  },
+  "ultralytics_run_dir": "/content/Ball_Detection/models/YOLO26n/checkpoints/yolo_runs/cloud_ft",
+  "written_at": "2026-12-21 21:12:42",
+  "imported_at": "2026-12-22 02:48:44",
+  "cloud_trained_at": "2026-12-21 21:12:42",
+  "original_filename": "cloud_ft_best.pt",
+  "best_rule": {
+    "rule": "best checkpoint of run cloud_ft"
+  },
+  "cloud_zip": "YOLO26n_cloud_results_20261221_211324.zip",
+  "cloud_zip_sha256": "3d346d086d86a5695e8efc3b826ccbffb73acb2710066563939465bc23115224",
+  "bundle_sha256": "7c3cb324a6d80affcef26749c1260f02b2ae5b372dae34dae52404c565927dc4",
+  "gpu": {
+    "name": "Tesla T4",
+    "total_memory_gb": 15.6,
+    "capability": "7.5",
+    "count": 1
+  },
+  "eval_report": "evaluation/reports/YOLO26n_cloud_test_unseen_test.json",
+  "eval_tag": "cloud_test_unseen_test",
+  "eval_split": "test"
+}

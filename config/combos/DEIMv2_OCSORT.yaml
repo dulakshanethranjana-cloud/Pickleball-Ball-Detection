@@ -1,0 +1,16 @@
+# Combination: DEIMv2 (bbox detector, official Intellindust engine + ATTO COCO weights; generic
+#           COCO 'sports ball', NOT pickleball-trained; NON-COMMERCIAL licence) (detection)
+#           + OC-SORT (tracking)
+extends: ../settings.yaml
+
+name: "DEIMv2_OCSORT"
+
+detection:
+  model: deimv2
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: DEIMv2_OCSORT

@@ -1,0 +1,87 @@
+# Verified model card — TrackNetV4 (TrackNetV4/TrackNetV4)
+# Facts checked against the official repository (vendored under third_party/TrackNetV4-main).
+model: TrackNetV4
+display_name: "TrackNetV4 (official TensorFlow repo; faithful PyTorch port for this host)"
+verified: true
+
+checkpoint:
+  local_files: ["checkpoints/best.pt", "checkpoints/best.pt.provenance.json"]
+  bytes: 136146169
+  sha256: "db0cd667624f74509901cc9180e9e21db74d7dbe69bf88bd5747e1fb905707a1"
+  kind: "SMOKE ARTIFACT - not a trained detector"
+  origin: "Produced by this project's own training/train.py on 2026-12-26 as an end-to-end smoke test of the TrackNetV4 training path (the Kaggle training package). The official repository publishes no checkpoint."
+  training_run: "method=scratch, epochs=1, batch_size=2, optimizer=adadelta lr=1.0, device=cpu, seed=13, max_samples=8 (8 train + 8 validation annotated pickleball samples), best_val_loss=0.16119540482759476, 115.1 s for the epoch"
+  loads_strictly: true
+  parameters: 11334149
+  measured_behaviour: >-
+    Input-independent. Across a real recorded frame, an all-black frame, an all-white frame and
+    uniform noise, the 3-heatmap output stays at ~0.489 (std ~0.003) and the largest deviation
+    between any two inputs is 0.0066. Its peak (0.4946) is below the adapter's 0.5 threshold, so
+    it returns zero detections on any input.
+  weights_intact: "123 tensors, none all-zero, magnitudes consistent with the port - so this is a 1-epoch/8-sample collapse, not a corrupted export."
+  what_it_proves: "The architecture, the PyTorch port and the training path all work end to end. It does NOT prove detection ability."
+  reporting_rule: "Any TrackNetV4 detection/FPS/tracking number produced with this checkpoint is a smoke-test result and must never be presented as a capability measurement. A functional TrackNetV4 needs a proper fine-tune on annotated pickleball data (GPU, explicit approval)."
+
+verification:
+  repo: "https://github.com/AR4152/TrackNetV4"      # clone URL printed in the vendored official README
+  repo_alt: "https://github.com/TrackNetV4/TrackNetV4"   # organisation URL recorded during the 2026-12-21 web check
+  paper: "https://arxiv.org/abs/2409.14543"
+  venue: "ICASSP 2025 (https://ieeexplore.ieee.org/document/10889364)"
+  project_page: "https://tracknetv4.github.io/"
+  checked_on: "2026-12-21"
+  local_check: "Official TF implementation vendored; docs/RESULT.md checkpoint columns contain literal [Download](#) placeholders — no public weights are published."
+  port_note: "The official implementation is TensorFlow/Keras 2-style. This project ships a documented PyTorch port (models/ball_detection/TrackNetV4/model/architecture.py) that follows official src/models/TrackNetV4.py layer-for-layer so it can run and train on the shared CPU PyTorch environment. It is a PORT, not the official code; no weights are swapped or claimed. The port builds and runs: 11,334,149 parameters, input (1,9,288,512) -> 3 sigmoid heatmaps (1,3,288,512)."
+
+license:
+  spdx: "MIT"
+  applies_to: "code (Copyright (c) 2025 TrackNetV4), LICENSE in repository root"
+  commercial_use: "allowed under MIT"
+  note: "No pretrained checkpoints are published, so no third-party checkpoint licence applies. The bundled checkpoints/best.pt was produced by this project's own training code against the MIT-licensed port; it carries no third-party weight licence."
+
+architecture:
+  family: "TrackNetV4: TrackNetV2 U-Net + MotionPromptLayer + FusionLayerTypeA/B"
+  task: "heatmap ball localisation from 3 consecutive frames (9-channel input)"
+  output_kind: "heatmap"
+  input_size: [512, 288]   # width, height
+  in_channels: 9           # 3 RGB frames stacked channels-first
+  out_channels: 3          # 3 heatmaps at 288x512, stride 1
+  frame_stack: 3
+  motion_prompt: "grayscale (0.299/0.587/0.114) frame difference -> sigmoid power normalization with trainable scalars a,b; norm = x*0.225+0.45 inside the layer (as official)"
+  fusion: "TypeA: out1=f0, out2=f1*a0, out3=f2*a1 ; TypeB: out1=f0*a0, out2=f1*(a0+a1)/2, out3=f2*a1"
+  conv_order: "Conv2D -> ReLU -> BatchNormalization (reversed vs TrackNetV3)"
+  target_recipe: "binary disc radius 2.5 px (MAG=1, SIGMA=2.5), zero map when ball absent"
+  loss: "squared-weight BCE: -(1-p)^2*y*log(p) - p^2*(1-y)*log(1-p)"
+  optim_default: "Adadelta lr 1.0, batch 2, epochs 30 (official defaults)"
+  datasets_supported_officially: ["tennis_game_level_split", "tennis_clip_level_split", "badminton", "new_tennis"]
+  pickleball_supported_officially: false
+
+required_modules: ["torch", "cv2", "numpy"]
+
+hardware:
+  min_ram_gb: 4
+  hard_block_below_min_ram: false
+  cpu_inference_ok: true
+  training_needs_gpu: true
+  gpu_note: "No pretrained weights exist, so training from scratch is required (CASE 3). 3-frame 9-channel U-Net training is impractical on 8 GB CPU-only; use a CUDA GPU or cloud GPU."
+  measured_cpu_inference: "see reports/validation_report.md (measured on this host, CPU only)"
+
+case:
+  declared: 3
+  fallback: 3
+  rationale: "Official repository publishes no downloadable checkpoints (RESULT.md links are placeholders), and no functional pickleball TrackNetV4 checkpoint exists. The only TrackNetV4 weights in this project are a 1-epoch/8-sample CPU smoke artifact that loads and runs but cannot localise a ball (see the checkpoint: block). A real evaluation still requires training/fine-tuning on annotated pickleball data."
+
+pretrained:
+  pickleball:
+    local_files: []
+    note: "No functional pickleball-trained TrackNetV4 weights. checkpoints/best.pt is a 1-epoch/8-sample CPU smoke artifact (see the checkpoint: block above) and is deliberately excluded from this list."
+  other_sport:
+    local_files: []
+    filename_glob: []
+    note: "No public pretrained weights at all."
+
+data:
+  required_annotation: "Pickleball ball centre (cx, cy) per frame with visibility; consecutive-frame sequences of 3 are built within each video."
+  min_for_pipeline_test: "3 distinct videos/sessions for a leakage-safe train/val/test split"
+  expected_format_after_conversion: "manifest.json listing (image, balls[]) per split; the dataset class builds 9-channel 3-frame inputs and 3 binary-disc targets at runtime"
+
+training_defaults_file: "configs/train.yaml"

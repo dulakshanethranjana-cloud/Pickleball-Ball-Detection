@@ -1,0 +1,156 @@
+{
+  "combo": "YOLO11n_ball_UKF",
+  "config": "tests/configs/synthetic_YOLO11n_ball_UKF.yaml",
+  "model": "yolo11n_ball",
+  "method": "ukf",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "YOLO11n-ball",
+  "wall_s": 21.8,
+  "metrics": {
+    "suite": "synthetic",
+    "synthetic": true,
+    "note": "Synthetic fixture rendered by tools/make_synthetic_stereo.py: rendered court + simulated ballistic ball, exact virtual cameras. NOT real footage; results on it measure plumbing and geometric accuracy only.",
+    "frames_processed": 100,
+    "detection": {
+      "camera1": {
+        "frames": 100,
+        "frames_with_detection_matching_gt": 84,
+        "missed_frames": 16,
+        "false_detections": 0,
+        "total_detections": 84,
+        "recall": 0.84,
+        "precision": 1.0,
+        "f1": 0.913,
+        "mean_center_error_px": 1.066,
+        "mean_score": 0.479
+      },
+      "camera2": {
+        "frames": 100,
+        "frames_with_detection_matching_gt": 97,
+        "missed_frames": 3,
+        "false_detections": 0,
+        "total_detections": 97,
+        "recall": 0.97,
+        "precision": 1.0,
+        "f1": 0.9848,
+        "mean_center_error_px": 1.048,
+        "mean_score": 0.543
+      }
+    },
+    "tracking": {
+      "camera1": {
+        "frames": 100,
+        "frames_with_primary": 100,
+        "tracked_frames": 84,
+        "coasted_frames": 16,
+        "continuity": 1.0,
+        "tracked_coverage": 0.84,
+        "distinct_primary_ids": 1,
+        "id_switches": 0,
+        "reacquisitions_new_id": 0,
+        "mean_center_error_px_tracked": 1.6,
+        "rmse_center_error_px_tracked": 2.233,
+        "mean_center_error_px_all_primary": 2.075,
+        "mean_confidence": 0.419
+      },
+      "camera2": {
+        "frames": 100,
+        "frames_with_primary": 100,
+        "tracked_frames": 97,
+        "coasted_frames": 3,
+        "continuity": 1.0,
+        "tracked_coverage": 0.97,
+        "distinct_primary_ids": 1,
+        "id_switches": 0,
+        "reacquisitions_new_id": 0,
+        "mean_center_error_px_tracked": 1.621,
+        "rmse_center_error_px_tracked": 2.178,
+        "mean_center_error_px_all_primary": 1.831,
+        "mean_confidence": 0.534
+      }
+    },
+    "world_3d": {
+      "frames_measured_updates": 77,
+      "frames_estimated_ukf_filtered": 0,
+      "frames_coasted_predicted": 7,
+      "prediction_points": 1013,
+      "tri_ok_frames": 84,
+      "tri_attempts": 84,
+      "raw_triangulation_error_m": {
+        "n": 84,
+        "mean": 0.0135,
+        "rmse": 0.0179,
+        "median": 0.011,
+        "p95": 0.0327,
+        "max": 0.0738
+      },
+      "ukf_state_error_m": {
+        "n": 77,
+        "mean": 0.0118,
+        "rmse": 0.0138,
+        "median": 0.0109,
+        "p95": 0.0211,
+        "max": 0.0581
+      },
+      "ukf_coasted_error_m": {
+        "n": 7,
+        "mean": 0.0407,
+        "rmse": 0.0483,
+        "median": 0.047,
+        "p95": 0.0745,
+        "max": 0.0755
+      },
+      "prediction_error_m": {
+        "n": 1013,
+        "mean": 0.1274,
+        "rmse": 0.2881,
+        "median": 0.045,
+        "p95": 0.6476,
+        "max": 1.9281
+      },
+      "prediction_error_at_0.1s_m": {
+        "n": 89,
+        "mean": 0.0467,
+        "rmse": 0.0819,
+        "median": 0.0222,
+        "p95": 0.1928,
+        "max": 0.4352
+      },
+      "prediction_error_at_0.2s_m": {
+        "n": 86,
+        "mean": 0.076,
+        "rmse": 0.1437,
+        "median": 0.0383,
+        "p95": 0.2644,
+        "max": 0.8628
+      },
+      "prediction_error_at_0.3s_m": {
+        "n": 85,
+        "mean": 0.1159,
+        "rmse": 0.2295,
+        "median": 0.0436,
+        "p95": 0.5458,
+        "max": 1.2848
+      },
+      "mean_reconstruction_confidence": 0.9155
+    },
+    "performance": {
+      "fps_mean": 5.1,
+      "fps_median": 5.38,
+      "frame_ms_mean": 201.71,
+      "frame_ms_p95": 271.04,
+      "detect_ms_mean": 188.99,
+      "track_ms_mean": 2.7,
+      "tri_3d_ms_mean": 3.807,
+      "cpu_percent_mean": 89.3,
+      "rss_mb_max": 399.0
+    },
+    "session": "YOLO11n_ball_UKF",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLO11n_ball_UKF_20261227_202938\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO11n_ball_UKF_20261227_202938\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLO11n_ball_UKF_20261227_202938\\summary.json"
+    }
+  }
+}

@@ -1,0 +1,343 @@
+"""Pickleball AI - entry point for the automated dual-camera 3D ball system.
+
+Typical use (double-click run.bat or a tests/<combination>.bat):
+    python main.py --config config/settings.yaml
+
+Maintenance commands:
+    python main.py --list-cameras           probe and list capture devices
+    python main.py --list-models            list registered detection models
+    python main.py --verify-weights         verify detection checkpoint integrity
+    python main.py --list-combos            list every test combination + availability
+    python main.py --config <yaml> --dry-run   load model/tracker/calibration, no cameras
+    python main.py --config <yaml> --self-test static checks only (no heavy imports)
+"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+EXIT_OK = 0
+EXIT_CONFIG = 2
+EXIT_DEPS = 3
+EXIT_CAMERAS = 4
+EXIT_TRACKER = 5
+EXIT_RUNTIME = 6
+
+REQUIRED_MODULES = [
+    ("numpy", "numpy"),
+    ("cv2", "opencv-python"),
+    ("yaml", "PyYAML"),
+    ("scipy", "scipy"),
+    ("torch", "torch"),
+    ("ultralytics", "ultralytics"),
+    ("psutil", "psutil"),
+]
+
+
+def _missing_modules() -> list[str]:
+    missing = []
+    for mod, pkg in REQUIRED_MODULES:
+        try:
+            importlib.import_module(mod)
+        except Exception:
+            missing.append(pkg)
+    return missing
+
+
+def _load(path: str) -> dict:
+    from config_loader import load_config
+    return load_config(Path(path) if Path(path).is_absolute() else PROJECT_ROOT / path)
+
+
+# ---------------------------------------------------------------------- commands
+def cmd_list_models() -> int:
+    from detection import available_models
+    models = available_models()
+    print(f"{'model_id':<14} {'display':<12} {'output':<8} {'weights':<8} {'checkpoint':<62} licence")
+    for mid, spec in models.items():
+        weights = "YES" if spec.get("weights_available", True) else "NO"
+        print(f"{mid:<14} {spec['display_name']:<12} {spec.get('output_kind', 'bbox'):<8} {weights:<8} "
+              f"{spec['checkpoint_rel']:<62} {spec.get('licence', 'unknown')[:60]}")
+        print(f"{'':<14} {spec['architecture'][:150]}")
+        if spec.get("checkpoint_kind"):
+            print(f"{'':<14} checkpoint: {spec['checkpoint_kind']}")
+        if spec.get("known_limitation"):
+            print(f"{'':<14} limitation: {spec['known_limitation'][:200]}")
+    unavailable = [m for m, s in models.items() if not s.get("weights_available", True)]
+    if unavailable:
+        print(f"\nNo weights available for: {', '.join(unavailable)} "
+              "(adapter registered and runnable, but a checkpoint must be trained or supplied first).")
+    return EXIT_OK
+
+
+def cmd_verify_weights() -> int:
+    from detection import verify_weights
+    report = verify_weights(PROJECT_ROOT)
+    all_ok = True
+    for e in report:
+        if not e.get("weights_available", True):
+            print(f"[N/A]  {e['model_id']}  {e['display_name']} - no weights published or present")
+            for mf in e.get("missing_files", []):
+                print(f"       missing: {mf}")
+            continue
+        ok = e["exists"] and e.get("sha256_ok")
+        all_ok = all_ok and ok
+        print(f"[{'OK' if ok else 'FAIL'}] {e['model_id']}  {e['display_name']}")
+        print(f"       checkpoint : {e['checkpoint']}")
+        if e["exists"]:
+            print(f"       bytes      : {e['bytes']}")
+            print(f"       sha256     : {e.get('sha256')}")
+            print(f"       sha256 ok  : {e.get('sha256_ok')}")
+        else:
+            print("       MISSING - restore the original trained weights file "
+                  "(see models/ball_detection/WEIGHTS_MANIFEST.json)")
+        if e.get("checkpoint_kind"):
+            print(f"       kind       : {e['checkpoint_kind']}")
+        if e.get("known_limitation"):
+            print(f"       limitation : {e['known_limitation'][:200]}")
+    print(f"\nVerified {sum(1 for e in report if e.get('weights_available', True))} of {len(report)} "
+          f"registered models; {'all weights intact' if all_ok else 'SOME WEIGHTS MISSING OR MODIFIED'}")
+    return EXIT_OK if all_ok else EXIT_DEPS
+
+
+def cmd_list_cameras() -> int:
+    from camera import probe_cameras, go_pro_transport_status
+    info = go_pro_transport_status()
+    print("GoPro transport status:", json.dumps(info, indent=2))
+    print("\nProbing DirectShow camera indexes 0..5 (this can take a few seconds) ...")
+    devices = probe_cameras(max_index=6, backend="dshow")
+    usable = [d for d in devices if d.usable]
+    if not devices:
+        print("No DirectShow capture devices responded.")
+    for d in devices:
+        print(f"  index {d.index}: {'USABLE' if d.usable else 'not usable'}  kind={d.kind}  "
+              f"name={d.name!r}  resolution={d.width}x{d.height}")
+    print(f"\nUsable cameras detected: {len(usable)}")
+    if len(usable) < 2:
+        print("NOTE: the stereo pipeline needs TWO usable cameras. With fewer than two, "
+              "use cameras.mode=files on recorded videos or connect a second camera.")
+    else:
+        print("Selected pair (GoPro preferred):", [f"{d.index}:{d.name}" for d in usable[:2]])
+    return EXIT_OK
+
+
+def cmd_list_combos() -> int:
+    from config_loader import load_config
+    from detection import available_models
+    from tracking import describe_method
+    models = available_models()
+    combos = sorted((PROJECT_ROOT / "config" / "combos").glob("*.yaml"))
+    print(f"{'combination':<34} {'model':<14} {'tracker':<10} {'motion':<6} {'available':<9} note")
+    for c in combos:
+        cfg = load_config(c)
+        method = cfg["tracking"]["method"]
+        desc = describe_method(method, cfg, PROJECT_ROOT)
+        name = cfg.get("name") or c.stem
+        model_id = cfg["detection"]["model"]
+        spec = models.get(model_id, {})
+        det_avail = bool(spec.get("weights_available", True))
+        if det_avail:
+            override = ((cfg["detection"].get("models") or {}).get(model_id) or {}).get("checkpoint")
+            if override and not (PROJECT_ROOT / override).is_file():
+                det_avail = False
+                det_note = f"detection checkpoint not found: {override}"
+            else:
+                det_note = ""
+        else:
+            det_note = "; ".join(spec.get("missing_files") or ["detection weights not published"])
+        trk_avail = bool(desc.get("available"))
+        avail = det_avail and trk_avail
+        note = det_note if not det_avail else ("" if trk_avail else (desc.get("reason") or "unavailable"))
+        print(f"{name:<34} {model_id:<14} {method:<10} "
+              f"{str(cfg['tracking'].get('motion_filter', 'none')):<6} {'YES' if avail else 'NO':<9} {note[:96]}")
+    return EXIT_OK
+
+
+def cmd_self_test(config_path: str) -> int:
+    from config_loader import load_config, validate_config
+    from detection import verify_weights, available_models
+    from tracking import method_table
+    from calibration.auto_calibration import load_or_build_calibration
+    from calibration.court_model import CourtModel
+    ok = True
+
+    def check(cond: bool, label: str, detail: str = "") -> None:
+        nonlocal ok
+        ok = ok and bool(cond)
+        print(f"[{'PASS' if cond else 'FAIL'}] {label}" + (f" - {detail}" if detail else ""))
+
+    print("== Pickleball AI self-test ==")
+    missing = _missing_modules()
+    check(not missing, "python dependencies", "missing: " + ", ".join(missing) if missing else f"python {sys.version.split()[0]}")
+    weights = verify_weights(PROJECT_ROOT)
+    with_weights = [w for w in weights if w.get("weights_available", True)]
+    check(all(w["exists"] and w.get("sha256_ok") for w in with_weights),
+          "detection weights sha256 (models that have weights)",
+          ", ".join(f"{w['model_id']}={'ok' if w['exists'] and w.get('sha256_ok') else 'BAD'}" for w in with_weights))
+    models = available_models()
+    required = ("tracknetv3", "tracknetv4", "yolo26n", "wasb_sbdt", "deimv2")
+    missing_models = [m for m in required if m not in models]
+    check(not missing_models, "five required ball detection models registered",
+          "missing: " + ", ".join(missing_models) if missing_models else ", ".join(required))
+    no_weights = [m for m, s in models.items() if not s.get("weights_available", True)]
+    check(True, "models without published weights (reported, not failed)",
+          ", ".join(no_weights) if no_weights else "none")
+    try:
+        cfg = load_config(config_path)
+        issues = validate_config(cfg)
+        check(not issues, f"config {config_path}", "; ".join(issues) if issues else f"model={cfg['detection']['model']} "
+              f"tracker={cfg['tracking']['method']} motion_filter={cfg['tracking'].get('motion_filter', 'none')}")
+    except Exception as exc:  # noqa: BLE001
+        check(False, f"config {config_path}", str(exc))
+        cfg = None
+    rows = method_table(PROJECT_ROOT)
+    check(all(r.get("method") for r in rows), "tracker methods",
+          ", ".join(f"{r['method']}={'available' if r.get('available') else 'UNAVAILABLE'}" for r in rows))
+    if cfg is not None:
+        stereo, report = load_or_build_calibration(cfg, PROJECT_ROOT, None)
+        print(f"[INFO] calibration mode={report.get('mode')} stereo={'loaded' if stereo is not None else 'not available'}"
+              + (f" ({report.get('message')})" if report.get("message") else ""))
+        court = CourtModel.from_dict(cfg.get("court"))
+        check(abs(court.half_length - 6.7056) < 1e-3 and abs(court.half_width - 3.048) < 1e-3, "court dimensions",
+              f"{court.length_m:.4f} m x {court.width_m:.4f} m")
+    print("SELF-TEST:", "PASS" if ok else "FAIL")
+    return EXIT_OK if ok else EXIT_DEPS
+
+
+def cmd_run(args) -> int:
+    missing = _missing_modules()
+    if missing:
+        print("[error] missing Python packages: " + ", ".join(missing))
+        print("        install them with:  pip install -r requirements.txt")
+        return EXIT_DEPS
+    from config_loader import validate_config
+    from detection import DetectorError
+    from camera import CameraUnavailableError
+    from tracking import TrackerUnavailableError
+    from pipeline import PickleballPipeline
+
+    try:
+        cfg = _load(args.config)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[error] cannot load config {args.config}: {exc}")
+        return EXIT_CONFIG
+    issues = validate_config(cfg)
+    if issues:
+        print("[error] invalid configuration:")
+        for i in issues:
+            print("   -", i)
+        return EXIT_CONFIG
+
+    print("=" * 78)
+    print(" Pickleball AI - Dual-Camera 3D Ball Detection, Tracking & Trajectory")
+    print("=" * 78)
+    print(f" config : {cfg.get('_config_path')}")
+    print(f" combo  : {cfg.get('name')}")
+    print(f" model  : {cfg['detection']['model']}   tracker: {cfg['tracking']['method']}"
+          f"   motion filter: {cfg['tracking'].get('motion_filter', 'none')}")
+    print(f" camera : mode={cfg['camera']['mode']}   calibration: mode={cfg['calibration']['mode']}")
+
+    pipeline = PickleballPipeline(cfg, PROJECT_ROOT)
+    try:
+        desc = pipeline.prepare(warmup=not args.no_warmup)
+    except TrackerUnavailableError as exc:
+        print("\n[unavailable] " + str(exc))
+        print("This tracking combination cannot run in this build (no pretrained weights were invented).")
+        return EXIT_TRACKER
+    except DetectorError as exc:
+        print("\n[error] detector: " + str(exc))
+        return EXIT_DEPS
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[error] initialisation failed: {type(exc).__name__}: {exc}")
+        return EXIT_RUNTIME
+    m = desc["model"]
+    print(f" [ok] detector loaded: {m.get('display_name')}  sha256={str(m.get('sha256'))[:16]}...  "
+          f"params={m.get('parameters')}  classes={m.get('names')}  load={m.get('load_seconds')} s")
+    print(f" [ok] tracker ready   : {desc['tracker'].get('name')}  motion_filter={desc['motion_filter']}")
+    cal = desc["calibration"]
+    if pipeline.stereo is None:
+        print(f" [warn] calibration  : 3D unavailable ({cal.get('message', 'not configured')}) -> 2D tracking only")
+    else:
+        print(f" [ok] calibration    : source={cal.get('source')}  baseline={cal.get('baseline_m')} m")
+        for w in cal.get("warnings", []):
+            print(f"        warning: {w}")
+    if args.dry_run:
+        print("[dry-run] initialisation complete; cameras were not opened.")
+        pipeline.detector.unload()
+        return EXIT_OK
+
+    try:
+        summary = pipeline.run(display=not args.no_display, max_frames=args.max_frames,
+                               duration_s=args.duration, quiet=False)
+    except CameraUnavailableError as exc:
+        print("\n[error] camera: " + str(exc))
+        print("Check camera connections (GoPro must be in USB Webcam mode), close other apps using the camera,")
+        print("or set cameras.mode: files / explicit in the config.")
+        return EXIT_CAMERAS
+    except KeyboardInterrupt:
+        print("\n[stopped] interrupted by user")
+        return EXIT_OK
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[error] runtime failure: {type(exc).__name__}: {exc}")
+        return EXIT_RUNTIME
+
+    perf = summary["performance"]
+    print("-" * 78)
+    print(f" frames processed : {summary['frames_processed']}   runtime: {summary['runtime_s']} s")
+    print(f" throughput       : {perf['fps_mean']} fps mean / {perf['fps_median']} fps median")
+    print(f" timing per frame : total {perf['frame_ms_mean']} ms | detect {perf['detect_ms_mean']} ms | "
+          f"track {perf['track_ms_mean']} ms | tri+3D {perf['tri_3d_ms_mean']} ms")
+    print(f" resources        : cpu {perf['cpu_percent_mean']} %  rss max {perf['rss_mb_max']} MB")
+    for cid, tf in summary["tracker_frames"].items():
+        print(f" {cid}           : tracked={tf['tracked']} coasted={tf['coasted']} frames_with_primary={tf['frames_with_primary']}")
+    w3 = summary["world_3d"]
+    if w3["available"]:
+        print(f" 3D               : measured={w3['measured_updates']} coasted={w3['coasted_updates']} "
+              f"tri_ok={summary['triangulation']['ok']}/{summary['triangulation']['attempted']}"
+              f"  recon_conf={w3['mean_reconstruction_confidence']}")
+    print(f" sync             : mean dt {summary['sync']['mean_dt_ms']} ms, max dt {summary['sync']['max_dt_ms']} ms")
+    for k, v in summary.get("outputs", {}).items():
+        print(f" saved {k:<20}: {v}")
+    return EXIT_OK
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Pickleball AI - dual-camera 3D ball detection, tracking and trajectory reconstruction")
+    p.add_argument("--config", default="config/settings.yaml", help="config YAML (default: config/settings.yaml)")
+    p.add_argument("--list-cameras", action="store_true", help="probe DirectShow cameras and exit")
+    p.add_argument("--list-models", action="store_true", help="list registered detection models and exit")
+    p.add_argument("--verify-weights", action="store_true", help="verify model checkpoint sha256 and exit")
+    p.add_argument("--list-combos", action="store_true", help="list test combinations with availability and exit")
+    p.add_argument("--self-test", action="store_true", help="run static checks (config, weights, trackers, deps)")
+    p.add_argument("--no-display", action="store_true", help="run headless (no dashboard window)")
+    p.add_argument("--max-frames", type=int, default=None, help="stop after N frame pairs")
+    p.add_argument("--duration", type=float, default=None, help="stop after N seconds of stream time")
+    p.add_argument("--dry-run", action="store_true", help="load model/tracker/calibration only, do not open cameras")
+    p.add_argument("--no-warmup", action="store_true", help="skip detector warmup inference")
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.list_models:
+        return cmd_list_models()
+    if args.verify_weights:
+        return cmd_verify_weights()
+    if args.list_cameras:
+        return cmd_list_cameras()
+    if args.list_combos:
+        return cmd_list_combos()
+    if args.self_test:
+        return cmd_self_test(args.config)
+    return cmd_run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

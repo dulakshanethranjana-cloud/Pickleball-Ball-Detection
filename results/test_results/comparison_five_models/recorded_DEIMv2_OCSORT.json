@@ -1,0 +1,55 @@
+{
+  "combo": "DEIMv2_OCSORT",
+  "config": "tests/configs/recorded_DEIMv2_OCSORT.yaml",
+  "model": "deimv2",
+  "method": "ocsort",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "DEIMv2",
+  "wall_s": 60.8,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 0,
+      "detection_rate": 0.0,
+      "total_detections": 0,
+      "mean_detections_per_frame": 0.0,
+      "mean_top_score": null
+    },
+    "tracking": {
+      "frames_with_primary": 0,
+      "tracked_frames": 0,
+      "coasted_frames": 0,
+      "continuity": 0.0,
+      "tracked_coverage": 0.0,
+      "distinct_primary_ids": 0,
+      "id_switches": 0,
+      "mean_confidence": null,
+      "mean_speed_px_s_tracked": null,
+      "median_speed_px_s_tracked": null,
+      "smoothness_accel_px_s2_mean": null,
+      "smoothness_accel_px_s2_p95": null
+    },
+    "performance": {
+      "fps_mean": 11.12,
+      "fps_median": 10.77,
+      "frame_ms_mean": 102.08,
+      "frame_ms_p95": 179.63,
+      "detect_ms_mean": 99.24,
+      "track_ms_mean": 0.158,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 94.0,
+      "rss_mb_max": 561.3
+    },
+    "session": "DEIMv2_OCSORT",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\DEIMv2_OCSORT_20261228_003845\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\DEIMv2_OCSORT_20261228_003845\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\DEIMv2_OCSORT_20261228_003845\\summary.json"
+    }
+  }
+}

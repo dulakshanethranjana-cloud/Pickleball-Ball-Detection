@@ -1,0 +1,16 @@
+# Recorded real-footage monocular test profile for combination YOLOv8n_ball_BYTETRACK.
+# Video: tests/fixtures/recorded/demo.mp4 (real pickleball footage, single camera, no ground-truth labels).
+# Monocular only: 3D reconstruction is disabled because there is no second view / calibration.
+extends: ../../config/combos/YOLOv8n_ball_BYTETRACK.yaml
+
+camera:
+  mode: files
+  files:
+    camera1: tests/fixtures/recorded/demo.mp4
+    camera2: null
+
+calibration:
+  mode: none
+
+display:
+  show: false

@@ -1,0 +1,14 @@
+# Combination: YOLO11n_ball (detection) + ByteTrack (ball-tuned) (tracking)
+extends: ../settings.yaml
+
+name: "YOLO11n_ball_BYTETRACK"
+
+detection:
+  model: yolo11n_ball
+
+tracking:
+  method: bytetrack
+  motion_filter: none
+
+output:
+  session_name: YOLO11n_ball_BYTETRACK

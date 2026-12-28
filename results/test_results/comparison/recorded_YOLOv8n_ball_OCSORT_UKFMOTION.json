@@ -1,0 +1,55 @@
+{
+  "combo": "YOLOv8n_ball_OCSORT_UKFMOTION",
+  "config": "tests/configs/recorded_YOLOv8n_ball_OCSORT_UKFMOTION.yaml",
+  "model": "yolov8n_ball",
+  "method": "ocsort",
+  "motion_filter": "ukf",
+  "available": true,
+  "model_display_name": "YOLOv8n-ball",
+  "wall_s": 46.4,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 351,
+      "detection_rate": 0.907,
+      "total_detections": 388,
+      "mean_detections_per_frame": 1.003,
+      "mean_top_score": 0.625
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 350,
+      "coasted_frames": 37,
+      "continuity": 1.0,
+      "tracked_coverage": 0.9044,
+      "distinct_primary_ids": 3,
+      "id_switches": 2,
+      "mean_confidence": 0.587,
+      "mean_speed_px_s_tracked": 255.4,
+      "median_speed_px_s_tracked": 174.7,
+      "smoothness_accel_px_s2_mean": 206.3,
+      "smoothness_accel_px_s2_p95": 647.7
+    },
+    "performance": {
+      "fps_mean": 9.75,
+      "fps_median": 10.58,
+      "frame_ms_mean": 111.66,
+      "frame_ms_p95": 188.81,
+      "detect_ms_mean": 104.8,
+      "track_ms_mean": 1.37,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 90.3,
+      "rss_mb_max": 361.8
+    },
+    "session": "YOLOv8n_ball_OCSORT_UKFMOTION",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLOv8n_ball_OCSORT_UKFMOTION_20261227_203629\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_OCSORT_UKFMOTION_20261227_203629\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_OCSORT_UKFMOTION_20261227_203629\\summary.json"
+    }
+  }
+}

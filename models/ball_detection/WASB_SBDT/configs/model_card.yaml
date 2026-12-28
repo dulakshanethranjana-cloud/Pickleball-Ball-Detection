@@ -1,0 +1,78 @@
+# Verified model card — WASB-SBDT (nttcom/WASB-SBDT)
+# Facts checked against the official repository (vendored under third_party/WASB-SBDT-main)
+# and the released MODEL_ZOO checkpoints downloaded from the official Google Drive links.
+model: WASB_SBDT
+display_name: "WASB-SBDT (HRNet heatmap baseline, official nttcom/WASB-SBDT)"
+verified: true
+
+verification:
+  repo: "https://github.com/nttcom/WASB-SBDT"
+  paper: "https://arxiv.org/abs/2311.05237"
+  venue: "BMVC 2023 (https://proceedings.bmvc2023.org/310/)"
+  model_zoo: "third_party/WASB-SBDT-main/MODEL_ZOO.md"
+  checked_on: "2026-12-21"
+  local_check: "Official src/models/hrnet.py + configs/model/wasb.yaml built on CPU: 1,481,427 params, output {0: (1,3,288,512)} heatmaps. All 5 official checkpoint files (soccer/tennis/badminton/volleyball/basketball) load strictly into HRNet."
+  note: "Official README tested Python 3.8 + CUDA 11.3 on Ubuntu 18.04 (4x V100) with a Dockerfile. Official detector asserts device=cuda; this project provides its own CPU-capable inference wrapper around the official HRNet class."
+
+license:
+  spdx: "MIT"
+  applies_to: "code (LICENSE.md) and released weights"
+  commercial_use: "allowed under MIT"
+  note: "MIT — see third_party/WASB-SBDT-main/LICENSE.md"
+
+architecture:
+  family: "HRNet (low-resolution, fused SUM) per configs/model/wasb.yaml"
+  task: "heatmap ball localisation from 3 consecutive frames"
+  output_kind: "heatmap"
+  params: 1481427
+  input_size: [512, 288]   # width, height
+  in_channels: 9           # 3 frames x 3 RGB
+  out_channels: 3          # 3 heatmaps at 288x512 (out_scales [0])
+  frame_stack: 3
+  target_recipe: "binary disc radius 2.5 px (default dataloader heatmap: binary_fixed_size, sigmas [2.5], mags [1.0]); a Gaussian generator also exists in official utils/heatmap.py"
+  loss_official: "heatmap loss (mse / bce / wbce / focal / quality_focal / combo selectable; default config wbce auto_weight)"
+  optim_official: "Adadelta lr 1.0 (or Adam lr 0.001) with step decay, per configs/optimizer"
+  output_note: "WASB emits heatmaps (not bounding boxes) although it is listed among ball detectors."
+
+required_modules: ["torch", "cv2", "numpy", "yaml"]
+
+hardware:
+  min_ram_gb: 4
+  hard_block_below_min_ram: false
+  cpu_inference_ok: true
+  training_needs_gpu: true
+  gpu_note: "Official training ran on 4x V100. Training or fine-tuning WASB on this 8 GB CPU-only machine is impractical; use a CUDA GPU (local/cloud). Inference runs on CPU."
+  measured_cpu_inference: "see reports/validation_report.md (measured on this host, CPU only)"
+
+case:
+  declared: 2
+  fallback: 3
+  rationale: "Official MIT checkpoints exist for five sports and load strictly, but none is trained on pickleball. Fine-tuning required."
+
+pretrained:
+  pickleball:
+    local_files: []
+  other_sport:
+    local_files:
+      - "wasb_soccer_best.pth.tar"
+      - "wasb_tennis_best.pth.tar"
+      - "wasb_badminton_best.pth.tar"
+      - "wasb_volleyball_best.pth.tar"
+      - "wasb_basketball_best.pth.tar"
+    filename_glob: ["wasb_*_best.pth.tar"]
+    trained_on: "Five sports: soccer, tennis, badminton, volleyball, basketball (official MODEL_ZOO)"
+    files:
+      wasb_soccer_best.pth.tar: "Soccer ball model — NOT pickleball-trained"
+      wasb_tennis_best.pth.tar: "Tennis ball model — NOT pickleball-trained"
+      wasb_badminton_best.pth.tar: "Badminton shuttlecock model — NOT pickleball-trained"
+      wasb_volleyball_best.pth.tar: "Volleyball model — NOT pickleball-trained"
+      wasb_basketball_best.pth.tar: "Basketball model — NOT pickleball-trained"
+    note: "Pickleball is not one of the five trained sports. Pick the closest ball (basketball/tennis) as initialisation, then fine-tune and validate on pickleball footage."
+
+data:
+  required_annotation: "Pickleball ball centre (cx, cy) per frame with visibility; frames grouped by video."
+  min_for_pipeline_test: "3 distinct videos/sessions for a leakage-safe train/val/test split"
+  expected_format_after_conversion: "manifest.json listing (image, balls[]) per split; the WASB dataset class builds 3-frame inputs and heatmap targets at runtime"
+
+training_defaults_file: "configs/train.yaml"
+inference_default: "wasb_basketball_best.pth.tar"   # closest ball size/shape among the five sport weights; NOT pickleball-trained

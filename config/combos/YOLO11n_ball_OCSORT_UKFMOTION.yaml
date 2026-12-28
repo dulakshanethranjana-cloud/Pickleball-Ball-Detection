@@ -1,0 +1,14 @@
+# Combination: YOLO11n_ball (detection) + OC-SORT (tracking) + UKF motion filter (motion estimation)
+extends: ../settings.yaml
+
+name: "YOLO11n_ball_OCSORT_UKFMOTION"
+
+detection:
+  model: yolo11n_ball
+
+tracking:
+  method: ocsort
+  motion_filter: ukf
+
+output:
+  session_name: YOLO11n_ball_OCSORT_UKFMOTION

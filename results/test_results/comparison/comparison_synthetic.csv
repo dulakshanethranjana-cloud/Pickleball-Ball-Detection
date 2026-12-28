@@ -1,0 +1,13 @@
+combo,model,tracker,motion_filter,available,cam1_recall,cam1_precision,cam1_tracked_coverage,cam2_recall,cam2_precision,cam2_tracked_coverage,id_switches_cam1,id_switches_cam2,track_px_rmse_cam1,track_px_rmse_cam2,raw_tri_rmse_m,ukf_state_rmse_m,ukf_coasted_mean_m,pred_err_0.2s_m,recon_conf,fps_mean,frame_ms_mean,detect_ms_mean,track_ms_mean,tri_ms_mean,cpu_mean,rss_max_mb
+YOLO11n_ball_BYTETRACK,yolo11n_ball,bytetrack,none,YES,0.84,1.0,0.82,0.97,1.0,0.97,0,0,3.325,3.111,0.0249,0.0194,0.0335,0.0689,0.9344,3.35,332.99,317.9,2.553,4.158,97.4,506.7
+YOLO11n_ball_MONOTRACK,yolo11n_ball,monotrack,none,NO,,,,,,,,,,,,,,,,,,,,
+YOLO11n_ball_OCSORT,yolo11n_ball,ocsort,none,YES,0.84,1.0,0.84,0.97,1.0,0.97,0,0,3.29,3.112,0.0248,0.0194,0.0413,0.0731,0.9142,4.72,227.89,214.91,2.534,4.058,91.3,412.3
+YOLO11n_ball_OCSORT_UKFMOTION,yolo11n_ball,ocsort,ukf,YES,0.84,1.0,0.84,0.97,1.0,0.97,0,0,3.29,3.112,0.0384,0.0288,0.0398,0.0851,0.9239,4.77,221.06,206.75,2.469,3.891,90.6,410.8
+YOLO11n_ball_SYNTHNET,yolo11n_ball,synthnet,none,NO,,,,,,,,,,,,,,,,,,,,
+YOLO11n_ball_UKF,yolo11n_ball,ukf,none,YES,0.84,1.0,0.84,0.97,1.0,0.97,0,0,2.233,2.178,0.0179,0.0138,0.0407,0.076,0.9155,5.1,201.71,188.99,2.7,3.807,89.3,399.0
+YOLOv8n_ball_BYTETRACK,yolov8n_ball,bytetrack,none,YES,0.74,1.0,0.68,1.0,1.0,1.0,0,0,3.107,3.141,0.0246,0.0192,0.0197,0.1483,0.8646,5.47,187.03,176.35,2.018,2.991,87.2,405.0
+YOLOv8n_ball_MONOTRACK,yolov8n_ball,monotrack,none,NO,,,,,,,,,,,,,,,,,,,,
+YOLOv8n_ball_OCSORT,yolov8n_ball,ocsort,none,YES,0.74,1.0,0.74,1.0,1.0,1.0,0,0,2.996,3.141,0.024,0.0188,0.0212,0.1418,0.8399,5.05,211.46,199.21,2.36,3.589,89.7,404.7
+YOLOv8n_ball_OCSORT_UKFMOTION,yolov8n_ball,ocsort,ukf,YES,0.74,1.0,0.74,1.0,1.0,1.0,0,0,2.996,3.141,0.0383,0.0291,0.0297,0.156,0.8366,4.59,259.4,245.65,2.509,3.435,90.9,404.9
+YOLOv8n_ball_SYNTHNET,yolov8n_ball,synthnet,none,NO,,,,,,,,,,,,,,,,,,,,
+YOLOv8n_ball_UKF,yolov8n_ball,ukf,none,YES,0.74,1.0,0.74,1.0,1.0,1.0,0,0,2.12,2.221,0.0175,0.0126,0.0134,0.1343,0.8575,4.2,258.14,244.27,3.053,4.023,92.8,395.2

@@ -1,0 +1,55 @@
+{
+  "combo": "YOLOv8n_ball_BYTETRACK",
+  "config": "tests/configs/recorded_YOLOv8n_ball_BYTETRACK.yaml",
+  "model": "yolov8n_ball",
+  "method": "bytetrack",
+  "motion_filter": "none",
+  "available": true,
+  "model_display_name": "YOLOv8n-ball",
+  "wall_s": 41.0,
+  "metrics": {
+    "suite": "recorded_monocular",
+    "synthetic": false,
+    "note": "Real recorded pickleball clip (tests/fixtures/recorded/demo.mp4), single camera, NO ground-truth labels: only detection counts, tracking continuity and performance are reported.",
+    "frames_processed": 387,
+    "detection": {
+      "frames": 387,
+      "frames_with_detection": 351,
+      "detection_rate": 0.907,
+      "total_detections": 388,
+      "mean_detections_per_frame": 1.003,
+      "mean_top_score": 0.625
+    },
+    "tracking": {
+      "frames_with_primary": 387,
+      "tracked_frames": 339,
+      "coasted_frames": 48,
+      "continuity": 1.0,
+      "tracked_coverage": 0.876,
+      "distinct_primary_ids": 5,
+      "id_switches": 4,
+      "mean_confidence": 0.588,
+      "mean_speed_px_s_tracked": 247.6,
+      "median_speed_px_s_tracked": 172.9,
+      "smoothness_accel_px_s2_mean": 205.2,
+      "smoothness_accel_px_s2_p95": 626.0
+    },
+    "performance": {
+      "fps_mean": 10.46,
+      "fps_median": 10.83,
+      "frame_ms_mean": 98.27,
+      "frame_ms_p95": 140.91,
+      "detect_ms_mean": 92.59,
+      "track_ms_mean": 1.22,
+      "tri_3d_ms_mean": 0.0,
+      "cpu_percent_mean": 88.5,
+      "rss_mb_max": 363.5
+    },
+    "session": "YOLOv8n_ball_BYTETRACK",
+    "outputs": {
+      "tracking_jsonl": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\tracking_data\\YOLOv8n_ball_BYTETRACK_20261227_203502\\frames.jsonl",
+      "dashboard_final_png": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203502\\dashboard_final.png",
+      "summary_json": "C:\\Users\\HP\\Documents\\Qoder\\2026-12-23\\399710a7\\PICKLEBALL_AI\\results\\test_results\\YOLOv8n_ball_BYTETRACK_20261227_203502\\summary.json"
+    }
+  }
+}

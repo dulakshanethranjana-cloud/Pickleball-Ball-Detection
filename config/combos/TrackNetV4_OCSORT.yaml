@@ -1,0 +1,25 @@
+# Combination: TrackNetV4 (heatmap ball localisation, 3-frame TypeA stack, official PyTorch port;
+#           the official repository publishes NO checkpoint) (detection)
+#           + OC-SORT (tracking)
+extends: ../settings.yaml
+
+# NOTE: the official TrackNetV4 repository ships no weights (its docs/RESULT.md download links are
+# literal `[Download](#)` placeholders). The checkpoint used here is this project's own 1-epoch /
+# 8-sample / CPU SMOKE ARTIFACT found under _build/kaggle_work (RESOURCE_INVENTORY.md section 2B).
+# It loads strictly into the PyTorch port and RUNS, but its output is measured to be
+# input-independent (peak 0.4946 < the 0.5 threshold), so this combination detects nothing.
+# Every report labels it as a smoke test - never as a trained detector. A functional TrackNetV4
+# needs a fine-tune on annotated pickleball data (GPU, explicit approval); point
+# detection.models.tracknetv4.checkpoint at the result.
+
+name: "TrackNetV4_OCSORT"
+
+detection:
+  model: tracknetv4
+
+tracking:
+  method: ocsort
+  motion_filter: none
+
+output:
+  session_name: TrackNetV4_OCSORT

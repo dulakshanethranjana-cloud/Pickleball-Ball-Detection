@@ -1,0 +1,9 @@
+{
+  "combo": "YOLOv8n_ball_MONOTRACK",
+  "config": "tests/configs/recorded_YOLOv8n_ball_MONOTRACK.yaml",
+  "model": "yolov8n_ball",
+  "method": "monotrack",
+  "motion_filter": "none",
+  "available": false,
+  "reason": "MonoTrack is not available in this build: No pretrained checkpoints are published for MonoTrack and the original implementation code is not vendored in this project. The repository requires dataset preparation and training of HitNet before any trajectory recovery can run. Missing assets: court_detection_checkpoint, pose_checkpoint, tracknet_checkpoint, hitnet_checkpoint"
+}

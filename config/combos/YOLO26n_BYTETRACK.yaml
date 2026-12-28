@@ -1,0 +1,16 @@
+# Combination: YOLO26n (bbox detector, Ultralytics YOLO26n pickleball fine-tuned checkpoint whose
+#           stored class name is 'item', hence classes: [] accepts every class) (detection)
+#           + ByteTrack (tracking)
+extends: ../settings.yaml
+
+name: "YOLO26n_BYTETRACK"
+
+detection:
+  model: yolo26n
+
+tracking:
+  method: bytetrack
+  motion_filter: none
+
+output:
+  session_name: YOLO26n_BYTETRACK
