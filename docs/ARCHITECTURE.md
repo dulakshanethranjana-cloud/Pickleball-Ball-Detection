@@ -68,23 +68,24 @@ overlay + dashboard → per-frame JSONL record.
 
 | Path | Responsibility |
 |---|---|
-| `main.py` | Entry point. Sub-commands via flags: `--list-cameras`, `--list-models`, `--verify-weights`, `--list-combos`, `--self-test`, `--dry-run`, `--no-display`, `--max-frames`, `--duration`, `--device auto/cpu/cuda[:N]`, `--no-warmup`. Exit codes: 0 OK, 2 config, 3 dependencies/weights, 4 cameras, 5 tracker unavailable, 6 runtime. |
+| `main.py` | Entry point. Sub-commands via flags: `--list-cameras`, `--check-cameras`, `--phone-url URL` (repeatable), `--list-models`, `--verify-weights`, `--list-combos`, `--self-test`, `--dry-run`, `--no-display`, `--max-frames`, `--duration`, `--device auto/cpu/cuda[:N]`, `--no-warmup`. Exit codes: 0 OK, 2 config, 3 dependencies/weights, 4 external cameras (no valid GoPro/phone pair or open failure), 5 tracker unavailable, 6 runtime. |
 | `pipeline.py` | `PickleballPipeline` — owns the frame loop, timing, per-frame JSONL record, dashboard rendering, summary, outputs, cleanup (camera release, detector unload). |
 | `config_loader.py` | YAML loading with `extends:` single inheritance and deep merge, `_config_path`, `validate_config(config)`. |
 | `hardware.py` | Hardware probe and automatic execution-device selection: `detect_hardware()` (CPU/RAM, CUDA build, `torch.cuda` functional probe, `nvidia-smi`), `resolve_device()` (`auto` → `cuda:0` when usable else `cpu`; requested CUDA falls back to CPU), `ultralytics_device_arg()`, `apply_cpu_threads()`. `build_detector()` retries a CUDA load failure on CPU; detectors use `DetectorBase._fallback_to_cpu()` for runtime CUDA errors. See `docs/DEVICE_COMPATIBILITY.md`. |
 | `config/settings.yaml` | Central configuration: detection, tracking, camera, sync, calibration, court, trajectory, display, output, runtime. |
 | `config/combos/*.yaml` | The 25 test combinations (5 required models × 3 trackers, TrackNetV4 × OC-SORT, plus the 12 original baseline combinations). |
 | `detection/` | `base.py` (`Detection`, `DetectorBase`: SHA-256 integrity check, lazy load, warmup, unload, `info()`, timing counters), `nn_base.py` (`NeuralDetectorBase` for non-Ultralytics models: vendored-source loading, **independent per-camera temporal frame windows**, heatmap peak → synthesised box), `detector_tracknetv3.py`, `detector_tracknetv4.py`, `detector_yolo26n.py`, `detector_wasb_sbdt.py`, `detector_deimv2.py`, `detector_1.py` (baseline YOLOv8n-ball from `best.zip`), `detector_2.py` (baseline YOLO11n-ball from `pickleball_ball_best.pt`), `detection_manager.py` (7-entry registry, `build_detector`, `verify_weights`, `available_models`). |
-| `camera/` | `camera_detection.py` (DirectShow probing, GoPro/UVC classification, `select_two_cameras`, GoPro transport status), `camera_manager.py` (`LiveCamera` capture threads with **bounded stream-loss reconnection** — after `camera.reconnect.after_consecutive_failures` consecutive failed reads it reopens the device, at most `max_attempts` times, with a `cooldown_s` between attempts, exposes `reconnecting` to relax the stall guard and reports `reconnect {max_attempts, attempts, succeeded, failed, in_progress}` in `stats()`; `CameraManager` with modes `auto` / `explicit` / `files`), `camera_sync.py` (`FrameSynchronizer` timestamp pairing with dropped-frame accounting). |
+| `camera/` | `camera_detection.py` (`classify_name` → `gopro`/`phone`/`builtin`/`other`/`unknown`; `probe_cameras` with ordered DirectShow names via optional Windows-only `pygrabber`; `select_cameras` implementing Scenario A GoPro+GoPro, B GoPro+Phone, C Phone+Phone with built-in webcam permanently excluded; `CameraSelection`; `scan_external_cameras` combining DirectShow and phone discovery; `select_two_cameras` backward-compatible wrapper; GoPro transport status), `phone_streams.py` (`OFFICIAL_APPS` official links, `probe_phone_url` HTTP MJPEG/RTSP probe, `discover_phone_streams` configured + parallel local /24 port scan for 8080/4747, `local_ipv4`, `subnet_hosts`), `camera_manager.py` (`LiveCamera` accepts index or URL, `CAP_FFMPEG`/`CAP_ANY` for network streams, open/read timeouts, transport stats, and **bounded stream-loss reconnection** — after `camera.reconnect.after_consecutive_failures` consecutive failed reads it reopens the source, at most `max_attempts` times, with a `cooldown_s` between attempts, exposes `reconnecting` to relax the stall guard and reports `reconnect {max_attempts, attempts, succeeded, failed, in_progress}` in `stats()`; `CameraManager` with modes `auto` / `explicit` / `files`, auto scan → select → verify both feeds, `describe_assignment()`, selection/role metadata in `source_info`), `camera_sync.py` (`FrameSynchronizer` timestamp pairing with dropped-frame accounting). |
 | `tracking/` | `base.py` (`Track`, `TrackerBase`, `select_primary`), `kalman.py` (Kalman box filter, IoU / centre-distance cost matrices, Hungarian assignment via SciPy), `ocsort/`, `bytetrack/`, `ukf/{ukf, tracker, motion_filter}.py`, `monotrack/adapter.py`, `synthnet/adapter.py`, `__init__.py` (registry + factories). |
 | `calibration/` | `court_model.py` (World Athletics-style court geometry, regions, line segments, corners), `camera_calibration.py` (intrinsics, chessboard calibration), `stereo_calibration.py` (`StereoCalibration`: projection, validation, rectification, save/load, `extrinsics_from_look_at`), `auto_calibration.py` (`load_or_build_calibration`, `solve_pose_from_corners`, court-based pose with assumed intrinsics). |
 | `trajectory/` | `triangulation.py` (DLT triangulation with undistortion + gates), `trajectory_2d.py` (measured vs estimated 2D trails per camera), `trajectory_3d.py` (world-frame 3D UKF estimator + labelling), `motion_prediction.py` (`predict_ballistic` with bounce, `fit_ballistic`). |
 | `visualization/` | `trajectory_display.py` (overlay primitives, colour convention), `dashboard.py` (1600×900 composite canvas), `live_display.py` (OpenCV window wrapper). |
-| `tools/` | `make_synthetic_stereo.py` (calibrated synthetic stereo fixture with exact ground truth), `run_test_matrix.py` (automated evaluation matrix + reports; `--suite`, `--combos`, `--out-dir`), `update_weights_manifest.py` (recomputes the SHA-256 manifest). |
+| `tools/` | `make_synthetic_stereo.py` (calibrated synthetic stereo fixture with exact ground truth), `run_test_matrix.py` (automated evaluation matrix + reports; `--suite`, `--combos`, `--out-dir`), `update_weights_manifest.py` (recomputes the SHA-256 manifest), `install_dependencies.py` (automatic PC Python dependency check/install used by `run.bat`; never installs GPU drivers or phone apps), `generate_phone_qr.py` (regenerates QR codes from `phone_setup/OFFICIAL_APPS.json`). |
+| `phone_setup/` | `PHONE_CAMERA_SETUP.md` (Android/iPhone setup, Wi-Fi/USB streaming, two-phone guidance, troubleshooting, manual-install notice), `OFFICIAL_APPS.json` (official store/download links; no APK/installer bundled), `OPEN_PHONE_APP_LINKS.bat`, `qr/*.png` (7 QR codes). |
 | `tests/` | `test_units.py`, `run_unit_tests.bat`, `run_test_matrix.bat`, 25 `ACTUAL_MODEL_NAME_TRACKER.bat` launchers, `configs/` (25 recorded + 25 synthetic suite configs), `fixtures/`. |
 | `models/ball_detection/` | The five required model trees (`TrackNetV3/`, `TrackNetV4/`, `YOLO26n/`, `WASB_SBDT/`, `DEIMv2/` — each with `checkpoints/` or `pretrained/`, `configs/model_card.yaml`, and `third_party/` holding the official unmodified source), the two optional baseline checkpoints (`best.zip`, `pickleball_ball_best.pt`), and `WEIGHTS_MANIFEST.json` (SHA-256, provenance, licence notes). |
 | `results/` | `tracking_data/<session>_<ts>/frames.jsonl`, `test_results/<session>_<ts>/{summary.json,dashboard_final.png}`, `test_results/comparison/*`, optional `recorded_videos/`. |
-| `docs/` | This file, device compatibility, performance report, testing results, MonoTrack/SynthNet investigation. |
+| `docs/` | This file, camera setup, device compatibility, performance report, testing results, MonoTrack/SynthNet investigation. |
 
 ## 3. Detection models — five required, two optional baselines
 
@@ -185,23 +186,57 @@ the investigation document for why.
 
 ## 5. Camera management and synchronisation
 
-* `probe_cameras(max_index, backend)` opens each DirectShow index briefly,
-  reads a frame to confirm it actually streams, reads its reported name and
-  resolution/FPS. Devices with names containing `ivcam`, `virtual`, `obs`,
-  `manycam`, `droidcam`, `xsplit` are flagged as virtual; `gopro` / `hero`
-  are flagged as GoPro (UVC "GoPro Webcam").
-* `select_two_cameras(devices, prefer_tokens)` picks two distinct usable devices
-  (non-virtual preferred, GoPro preferred if present). Fewer than two usable
-  devices → `CameraUnavailableError` → `main.py` exit code 4 with a clear
-  message (no hardcoded device IDs).
-* `mode: auto` uses discovery; `mode: explicit` uses configured `camera1` /
-  `camera2` indexes; `mode: files` reads recorded video files in lockstep
-  (monocular when only `camera1` is set) — used by the test suites.
+Rules (see `docs/CAMERA_SETUP.md` for setup and troubleshooting):
+
+| Scenario | Available | Camera 1 | Camera 2 |
+|---|---|---|---|
+| A | Two GoPro cameras | GoPro 1 | GoPro 2 |
+| B | One GoPro + external phone | GoPro | External phone |
+| C | No GoPro, two external phones | External phone 1 | External phone 2 |
+
+* **Classification:** `probe_cameras(max_index, backend)` opens each DirectShow
+  index briefly, reads a frame to confirm it streams, and reads its name,
+  resolution and FPS. `classify_name()` maps names to `gopro` (`gopro`, `hero`),
+  `phone` (`droidcam`, `iriun`, `ivcam`, `epoccam`, `camo`, …), `builtin`
+  (`integrated`, `built-in`, `laptop`, `easycamera`, `truevision`, `HD webcam`,
+  …), `other` (generic USB, OBS/virtual, capture cards) or `unknown`. On Windows,
+  ordered DirectShow names from optional `pygrabber` are used when installed;
+  otherwise PnP names are queried.
+* **Phone streams:** `phone_streams.discover_phone_streams()` probes explicit
+  `camera.phone.streams`, `camera.phone.hosts` on ports 8080/4747, and (when
+  `scan_subnet: true`) the local private /24 network in parallel with a bounded
+  total timeout. `probe_phone_url()` accepts an HTTP 2xx response with a
+  multipart/image/video content type (MJPEG) or an RTSP OPTIONS 200. Default
+  URLs: IP Webcam `http://<ip>:8080/video`, DroidCam `http://<ip>:4747/video`.
+  Explicit failures are returned with a reason; automatic-scan misses are
+  dropped. The phone apps are proprietary and installed manually by the user;
+  official links and QR codes ship in `phone_setup/`.
+* **Selection:** `select_cameras(devices)` implements A/B/C strictly. Only
+  `gopro` and `phone` devices are eligible — **built-in/laptop webcams are never
+  selected and never used as a fallback**; generic/virtual non-phone devices are
+  also ignored. `CameraSelection` records the scenario, role assignment and every
+  ignored device with a reason, exposed as `laptop_webcam_excluded: true`.
+  Fewer than two valid external feeds → `CameraUnavailableError` → `main.py`
+  exit code 4 with a clear message naming what is missing (no hardcoded device
+  IDs, no built-in substitution).
+* **Opening and verification:** `LiveCamera` accepts a DirectShow index or a
+  stream URL (OpenCV `CAP_FFMPEG`/`CAP_ANY`, configurable open/read timeouts,
+  `transport` in stats). `CameraManager` `mode: auto` scans external cameras,
+  selects by the rules, opens both, verifies a first frame and prints scenario,
+  camera names, connection types and roles; `summary.json` stores
+  `cameras.selection` and per-source role records. `mode: explicit` uses
+  configured indexes/URLs and refuses a built-in name; `mode: files` reads
+  recorded video files in lockstep (monocular when only `camera1` is set) — used
+  by the test suites.
 * **Bounded capture buffer**: each `LiveCamera` thread keeps only the 3 newest
   frames under a lock (`_max_backlog = 3`); older unread frames are discarded
   and counted in `dropped_stale`. Detection is slower than the camera, so
   without this the queue would grow without bound and add latency (measured
   during a live smoke test: RSS 1357 MB → 561 MB).
+* **Reconnection**: after `camera.reconnect.after_consecutive_failures`
+  consecutive failed reads, `LiveCamera` reopens the same source (index or URL)
+  up to `max_attempts` times with `cooldown_s` between attempts; counters are
+  exposed in `stats()["reconnect"]` and `summary.json`.
 * **GoPro**: a Hero 9+ over USB exposes video only in **USB Webcam mode**
   (Quik / Open GoPro); it then appears as a standard UVC device and is read
   through OpenCV DirectShow like a webcam. HDMI capture dongle is the
@@ -214,9 +249,10 @@ the investigation document for why.
   Stats (`paired`, unmatched per camera, max/mean delta, ratio) are shown live
   and stored in `summary.json`. In `files` mode timestamp = frame index / fps
   plus optional per-camera offset, so file tests are exactly paired.
-  **Limits**: USB webcams expose no hardware trigger or frame counter to
-  OpenCV; at ~30 m/s a ball moves ~30 cm in 10 ms, so 3D accuracy is limited by
-  host-side timestamp jitter. Hardware sync is not available via this interface.
+  **Limits**: USB webcams and phone MJPEG streams expose no hardware trigger or
+  frame counter to OpenCV; at ~30 m/s a ball moves ~30 cm in 10 ms, so 3D
+  accuracy is limited by host-side timestamp jitter and network latency.
+  Hardware sync is not available via this interface.
 
 ## 6. Calibration and 3D reconstruction
 
@@ -335,6 +371,6 @@ kept separately per test configuration.
 | 0 | Success |
 | 2 | Configuration error (invalid/unknown config; **includes a selected model whose weights are missing — the message lists the exact missing files**; every one of the five required models ships a checkpoint, so this only fires if a weight file is deleted or a config points at a non-existent one) |
 | 3 | Dependency or weight problem (missing package, SHA mismatch, unreadable checkpoint, missing DEIMv2 extras) |
-| 4 | Fewer than two usable cameras in `auto` mode / camera open failure |
+| 4 | Fewer than two valid external cameras (GoPro/phone) in `auto` mode / camera open failure; built-in laptop webcam is never substituted |
 | 5 | Selected tracking method unavailable (MonoTrack / SynthNet) |
 | 6 | Runtime error |

@@ -76,6 +76,18 @@ def validate_config(config: dict) -> list[str]:
     cam = config.get("camera") or {}
     if str(cam.get("mode", "auto")).lower() not in ("auto", "explicit", "files"):
         issues.append(f"camera.mode {cam.get('mode')!r} must be auto | explicit | files")
+    phone = cam.get("phone") or {}
+    if phone:
+        if not isinstance(phone, dict):
+            issues.append("camera.phone must be a mapping")
+        else:
+            for key in ("hosts", "ports", "streams"):
+                val = phone.get(key, [])
+                if val is not None and not isinstance(val, list):
+                    issues.append(f"camera.phone.{key} must be a list")
+            for url in phone.get("streams") or []:
+                if not isinstance(url, str) or not url.startswith(("http://", "https://", "rtsp://")):
+                    issues.append(f"camera.phone.streams entry {url!r} must be an http:// or rtsp:// URL")
     cal = config.get("calibration") or {}
     if str(cal.get("mode", "file")).lower() not in ("file", "court_homography", "none"):
         issues.append(f"calibration.mode {cal.get('mode')!r} must be file | court_homography | none")

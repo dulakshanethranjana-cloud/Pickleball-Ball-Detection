@@ -132,9 +132,15 @@ tracking:
   synthnet: {}
 
 camera:
-  # auto   - probe DirectShow indexes, pick two usable cameras (GoPro first)
-  # explicit - fixed indexes in `explicit`
-  # files  - iterate recorded video files (camera2 optional -> monocular)
+  # auto      - discover external cameras and apply the strict selection rules:
+  #               A: GoPro 1 + GoPro 2            (two GoPro cameras)
+  #               B: GoPro + external phone camera (only one GoPro)
+  #               C: external phone 1 + phone 2    (no GoPro)
+  #             The laptop's built-in webcam is NEVER used (not even as a fallback).
+  #             Only GoPro cameras and external phone cameras are eligible.
+  # explicit  - manually fixed indexes/URLs in `explicit` (advanced override;
+  #             built-in webcams are refused)
+  # files     - iterate recorded video files (camera2 optional -> monocular)
   mode: auto
   auto:
     width: 1280
@@ -142,7 +148,28 @@ camera:
     fps: 30
     backend: dshow
     probe_max_index: 6
+    # Kept for compatibility; GoPro-first selection is now the fixed rule above.
     prefer_tokens: ["gopro"]
+  # Phone cameras are discovered automatically on the local network:
+  #   Android "IP Webcam" -> http://<phone-ip>:8080/video  (direct MJPEG, no PC app)
+  #   Android/iPhone "DroidCam" -> http://<phone-ip>:4747/video (direct WiFi) or
+  #   phone virtual webcam via DroidCam/Iriun Windows client (USB/Wi-Fi DirectShow)
+  # The phone app itself must be installed by the user (official links + QR codes
+  # in phone_setup/); mobile apps cannot be silently installed from a PC.
+  phone:
+    auto_discover: true
+    scan_subnet: true          # scan the local private /24 on ports 8080 and 4747
+    hosts: []                  # extra phone IPs/hostnames to probe (e.g. ["192.168.1.50"])
+    ports: [8080, 4747]
+    streams: []                # explicit URLs override/supplement discovery, e.g.
+                               # ["http://192.168.1.50:8080/video"]
+    connect_timeout_s: 0.15
+    probe_timeout_s: 0.8
+    total_timeout_s: 3.0
+    max_workers: 64
+    network:
+      open_timeout_s: 8.0      # time allowed to open/read a phone stream
+      read_timeout_s: 5.0      # documented reference for stream readers
   # A USB camera can stop delivering frames without closing (unplug, driver reset,
   # a GoPro leaving USB Webcam mode). The capture thread reopens the device a
   # bounded number of times instead of ending the run; every attempt is counted in

@@ -2,9 +2,9 @@
 setlocal
 rem ===========================================================================
 rem  Pickleball AI - one-click launcher for the dual-camera 3D ball system.
-rem  Steps: check Python -> verify dependencies -> verify model weights ->
-rem         detect cameras -> load model -> track -> reconstruct 3D -> dashboard
-rem         -> save results.  Extra arguments are passed to main.py, e.g.:
+rem  Steps: check Python -> install/verify dependencies -> verify model weights ->
+rem         scan external cameras (GoPro + phone; built-in webcam NEVER used) ->
+rem         load model -> track -> reconstruct 3D -> dashboard -> save results.  Extra arguments are passed to main.py, e.g.:
 rem         run.bat --config config\combos\TrackNetV3_OCSORT.yaml --no-display
 rem         run.bat --config config\combos\YOLO26n_BYTETRACK.yaml
 rem  Models: the five required detectors (TrackNetV3, TrackNetV4, YOLO26n,
@@ -36,15 +36,11 @@ if errorlevel 1 (
 )
 echo [1/4] Python environment OK
 python --version
-python -c "import numpy, cv2, yaml, scipy, torch, ultralytics, psutil" >nul 2>nul
+python tools\install_dependencies.py
 if errorlevel 1 (
-  echo [SETUP] Required Python packages are missing. Installing from requirements.txt ...
-  python -m pip install -r requirements.txt
-  if errorlevel 1 (
-    echo [ERROR] Dependency installation failed. Run manually: python -m pip install -r requirements.txt
-    pause
-    exit /b 1
-  )
+  echo [ERROR] Dependency installation failed. Run manually: python -m pip install -r requirements.txt
+  pause
+  exit /b 1
 )
 echo [2/4] Dependencies OK
 python main.py --verify-weights
@@ -63,8 +59,10 @@ if "%RC%"=="0" (
   echo [CONFIG] Configuration problem - or the selected detection model has no weights available.
   echo           See the message above, "python main.py --list-combos" and RESOURCE_INVENTORY.md.
 ) else if "%RC%"=="4" (
-  echo [CAMERAS] Two working cameras were not found. Connect both cameras ^(GoPro: USB Webcam mode^),
-  echo           run "python main.py --list-cameras" for details, or choose another camera.mode in config\settings.yaml.
+  echo [CAMERAS] Two valid EXTERNAL cameras were not found ^(built-in laptop webcam is never used^).
+  echo           GoPro: connect by USB and enable USB Webcam mode.
+  echo           Phone: install/start IP Webcam or DroidCam; see phone_setup\PHONE_CAMERA_SETUP.md
+  echo           Run check_cameras.bat ^(or: python main.py --check-cameras^) for a full scan.
 ) else if "%RC%"=="5" (
   echo [TRACKER] The selected tracking method is not available in this build ^(see message above^).
 ) else (

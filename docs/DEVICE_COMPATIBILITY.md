@@ -2,7 +2,8 @@
 
 The application runs on **both** GPU-equipped and CPU-only computers with no
 manual code changes. A GPU is an accelerator, never a requirement. This document
-describes v2.1.0 (stable release, 2026-12-28).
+describes v2.2.0 (stable release, 2026-12-28). Device selection/fallback logic is
+unchanged from v2.1.0; the camera rules are in `docs/CAMERA_SETUP.md`.
 
 ## 1. Automatic selection (`detection.device: auto`)
 
@@ -146,7 +147,7 @@ python main.py --config tests\configs\recorded_YOLO26n_OCSORT.yaml --no-display 
 Use the same config, frame count, and models so the comparison is apples-to-apples.
 Accuracy is unchanged by device selection; only throughput differs.
 
-## 7. Verification status in this release (v2.1.0, 2026-12-28)
+## 7. Verification status in this release (v2.2.0, 2026-12-28)
 
 **Physical NVIDIA GPU validation has NOT been performed.** No NVIDIA GPU was
 present on the verification host (a CPU-only Linux sandbox: Intel Xeon 4 threads,
@@ -163,10 +164,11 @@ Verified on that CPU-only host:
 * All 7 registered detectors load in dry-run on CPU and the five required models
   run recorded smoke tests on CPU (all exit 0); a synthetic calibrated stereo
   smoke run (12 frames) completes with 11/11 triangulations OK.
-* Unit tests 22/22 pass, including `test_device_selection_and_cuda_fallback`
-  (simulated CPU/GPU hardware dicts) and
+* Unit tests 26/26 pass, including `test_device_selection_and_cuda_fallback`
+  (simulated CPU/GPU hardware dicts),
   `test_detector_cuda_error_falls_back_to_cpu` (simulated CUDA inference error,
-  load-time CUDA error, temporal-window reuse).
+  load-time CUDA error, temporal-window reuse), and the v2.2.0 camera
+  classification/selection/phone-stream tests (tests 23–26).
 * `summary.json` contains the `execution` block and detector `device*` fields.
 
 Not verified (requires hardware): actual CUDA execution on a physical NVIDIA GPU,

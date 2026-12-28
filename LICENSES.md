@@ -92,6 +92,17 @@ reference repositories and none of them is imported at runtime.
   **USB Webcam mode** (UVC). Optional GoPro control SDKs (`open_gopro`,
   `gopro-wifi`) are not bundled and not installed; if added, their own licences
   apply.
+* **Phone camera apps (NOT bundled)**: `phone_setup/OFFICIAL_APPS.json` and the
+  QR codes link only to official download pages for **IP Webcam** (Pavel
+  Khlebnikov, Android), **DroidCam** (Dev47Apps, Android/iOS/Windows client) and
+  **Iriun Webcam** (Iriun Oy, Android/iOS/Windows driver). These applications are
+  proprietary; **no APK or installer binary is redistributed** with this
+  project. Users install them manually from the official store/page and are
+  bound by those vendors' own licences and terms. The project communicates with
+  the phone's own HTTP MJPEG / RTSP stream or recognises the vendor virtual
+  camera through OpenCV; no vendor code is vendored.
+* **Optional `pygrabber`** (Windows only, `requirements.txt` marker): MIT-licensed
+  helper used only to read ordered DirectShow device names.
 * **Court geometry** (20 ft × 44 ft, 7 ft kitchen, 2 in lines, net heights) is
   standard public rulebook geometry of USA Pickleball; the values are factual
   dimensions, no third-party code or data was copied.

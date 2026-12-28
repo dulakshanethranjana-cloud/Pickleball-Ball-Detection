@@ -17,3 +17,8 @@ scipy>=1.10
 psutil>=5.9
 torch>=2.0
 ultralytics>=8.2
+# Windows-only optional helper that returns DirectShow device names in OpenCV
+# index order (used to reliably identify GoPro / phone / built-in webcam names).
+# If unavailable or on non-Windows systems, the app falls back to Windows PnP
+# names and still never selects a built-in webcam.
+pygrabber>=0.2; sys_platform == "win32"

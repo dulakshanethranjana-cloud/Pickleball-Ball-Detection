@@ -898,6 +898,286 @@ def test_detector_cuda_error_falls_back_to_cpu():
             dm.REGISTRY.pop(key, None)
 
 
+# ---------------------------------------------------------------------- camera selection / phone setup
+def test_camera_classification_and_selection_rules():
+    from camera.camera_detection import (CameraDevice, CameraUnavailableError, classify_name,
+                                         select_cameras, select_two_cameras, scan_external_cameras)
+    from camera.phone_streams import OFFICIAL_APPS
+
+    # name classification: GoPro first, phone next, built-in explicitly recognised
+    assert classify_name("GoPro Webcam") == "gopro"
+    assert classify_name("GoPro Hero 12") == "gopro"
+    assert classify_name("DroidCam Source 3") == "phone"
+    assert classify_name("Iriun Webcam") == "phone"
+    assert classify_name("Integrated Camera") == "builtin"
+    assert classify_name("HP TrueVision HD Camera") == "builtin"
+    assert classify_name("USB2.0 HD UVC WebCam") == "builtin"
+    assert classify_name("EasyCamera") == "builtin"
+    assert classify_name("USB Video Capture") == "other"
+    assert classify_name(None) == "unknown"
+
+    def dev(idx, name, kind, usable=True, url=None, app=""):
+        return CameraDevice(index=idx, backend="dshow", name=name, kind=kind,
+                            width=1280, height=720, fps=30.0, usable=usable,
+                            url=url, app=app, transport="network" if url else "usb")
+
+    builtin = dev(0, "Integrated Camera", "builtin")
+
+    # Scenario A: two GoPros win, built-in is ignored and never selected
+    g1 = dev(1, "GoPro Webcam 1", "gopro")
+    g2 = dev(2, "GoPro Webcam 2", "gopro")
+    sel = select_cameras([builtin, g1, g2])
+    assert sel.scenario == "gopro_gopro" and sel.camera1 is g1 and sel.camera2 is g2
+    assert any(i["kind"] == "builtin" and "NEVER" in i["not_selected_reason"] for i in sel.ignored)
+    assert sel.to_dict()["laptop_webcam_excluded"] is True
+    assert sel.to_dict()["camera1"]["role"] == "Camera 1"
+    assert sel.to_dict()["camera2"]["connection"].startswith("USB")
+
+    # Scenario B: one GoPro + phone (phone is a network stream or virtual camera)
+    ph = dev(-1, "IP Webcam phone stream (192.168.1.50:8080)", "phone", url="http://192.168.1.50:8080/video", app="IP Webcam")
+    sel = select_cameras([builtin, g1, ph, dev(3, "GoPro extra", "gopro", usable=False)])
+    # extra GoPro is not usable, so still scenario B
+    assert sel.scenario == "gopro_phone" and sel.camera1 is g1 and sel.camera2 is ph
+    assert sel.to_dict()["camera2"]["connection"].startswith("Wi-Fi/LAN")
+    assert "Scenario B" in sel.label
+
+    # Scenario C: two phone streams, no GoPro
+    ph2 = dev(-1, "DroidCam phone stream (192.168.1.51:4747)", "phone", url="http://192.168.1.51:4747/video", app="DroidCam")
+    sel = select_cameras([builtin, ph, ph2])
+    assert sel.scenario == "phone_phone" and sel.camera1 is ph and sel.camera2 is ph2
+    assert "Scenario C" in sel.label
+    assert select_two_cameras([builtin, ph, ph2]) == (ph, ph2)
+
+    # STRICT: built-in webcam is never a fallback even when nothing else works
+    try:
+        select_cameras([builtin])
+        raise AssertionError("built-in webcam must never be selected")
+    except CameraUnavailableError as exc:
+        msg = str(exc)
+        assert "NEVER" in msg and "built-in" in msg.lower()
+        assert "two external" in msg.lower() or "two external cameras" in msg.lower()
+
+    # STRICT: one GoPro alone does not fall back to built-in; clear missing-phone error
+    try:
+        select_cameras([builtin, g1])
+        raise AssertionError("one GoPro + builtin must not start")
+    except CameraUnavailableError as exc:
+        msg = str(exc)
+        assert "phone" in msg.lower() and "Scenario B" in msg
+
+    # STRICT: only one phone -> clear two-phone error
+    try:
+        select_cameras([builtin, ph])
+        raise AssertionError("one phone + builtin must not start")
+    except CameraUnavailableError as exc:
+        assert "ONE external phone" in str(exc) or "one external phone" in str(exc).lower()
+
+    # generic external USB camera / OBS are not eligible either
+    other = dev(4, "USB Video Capture", "other")
+    try:
+        select_cameras([builtin, other, g1])
+        raise AssertionError("only GoPro + phone are eligible")
+    except CameraUnavailableError:
+        pass
+    # official app links exist for both Android and iPhone + PC clients; no APK bundled
+    urls = " ".join(v["url"] for v in OFFICIAL_APPS.values())
+    assert "play.google.com" in urls and "apps.apple.com" in urls
+    assert all(v["url"].startswith("https://") for v in OFFICIAL_APPS.values())
+
+
+def test_phone_stream_probing_and_discovery():
+    import socket
+    import threading
+    import time as _time
+    from camera.phone_streams import (default_stream_url, discover_phone_streams,
+                                      probe_phone_url, subnet_hosts)
+
+    assert default_stream_url("192.168.1.50", 8080) == "http://192.168.1.50:8080/video"
+    assert default_stream_url("192.168.1.50", 4747) == "http://192.168.1.50:4747/video"
+    assert "192.168.1.50" not in subnet_hosts("192.168.1.50")
+    assert len(subnet_hosts("192.168.1.50")) == 253
+    assert subnet_hosts("127.0.0.1") == []
+
+    def serve_once(response: bytes):
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(5)
+        port = srv.getsockname()[1]
+        stop = threading.Event()
+
+        def run():
+            srv.settimeout(2.0)
+            while not stop.is_set():
+                try:
+                    conn, _ = srv.accept()
+                except socket.timeout:
+                    break
+                except OSError:
+                    break
+                try:
+                    conn.settimeout(1.0)
+                    try:
+                        conn.recv(2048)
+                    except Exception:
+                        pass
+                    conn.sendall(response)
+                finally:
+                    conn.close()
+        t = threading.Thread(target=run, daemon=True)
+        t.start()
+        return srv, port, stop
+
+    # real local socket test: MJPEG headers accepted, HTML rejected
+    srv, port, stop = serve_once(
+        b"HTTP/1.0 200 OK\r\nContent-Type: multipart/x-mixed-replace; boundary=frame\r\n\r\n--frame\r\n")
+    try:
+        res = probe_phone_url(f"http://127.0.0.1:{port}/video", connect_timeout_s=1.0, read_timeout_s=1.0)
+        assert res.ok is True and "multipart" in res.content_type
+    finally:
+        stop.set()
+        srv.close()
+    srv, port, stop = serve_once(b"HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<html></html>")
+    try:
+        res = probe_phone_url(f"http://127.0.0.1:{port}/video", connect_timeout_s=1.0, read_timeout_s=1.0)
+        assert res.ok is False and "not an MJPEG" in res.error
+    finally:
+        stop.set()
+        srv.close()
+    # RTSP OPTIONS probe
+    srv, port, stop = serve_once(b"RTSP/1.0 200 OK\r\nCSeq: 1\r\n\r\n")
+    try:
+        res = probe_phone_url(f"rtsp://127.0.0.1:{port}/live", connect_timeout_s=1.0, read_timeout_s=1.0)
+        assert res.ok is True and res.content_type == "video/rtsp"
+    finally:
+        stop.set()
+        srv.close()
+    # closed port yields a clean error, never raises
+    dead_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    dead_sock.bind(("127.0.0.1", 0))
+    dead_port = dead_sock.getsockname()[1]
+    dead_sock.close()
+    res = probe_phone_url(f"http://127.0.0.1:{dead_port}/video", connect_timeout_s=0.3, read_timeout_s=0.3)
+    assert res.ok is False and res.error
+
+    # discovery with mocked probe: only working streams returned from LAN scan,
+    # explicit failing streams reported with reason
+    from camera.phone_streams import PhoneStream
+
+    def fake_probe(url, *, connect_timeout_s=0.15, read_timeout_s=0.8):
+        ok = ("192.168.1.50" in url and ":8080" in url) or ("192.168.1.51" in url and ":4747" in url)
+        return PhoneStream(url=url, host=url.split("//")[1].split(":")[0],
+                           port=int(url.split(":")[2].split("/")[0]),
+                           app="IP Webcam" if ":8080" in url else "DroidCam",
+                           ok=ok, error="" if ok else "connection refused")
+
+    found = discover_phone_streams(auto_discover=True, hosts=["192.168.1.50", "192.168.1.51"],
+                                   streams=["http://192.168.1.99:8080/video"], ports=[8080, 4747],
+                                   scan_subnet=False, local_ip="127.0.0.1", probe_fn=fake_probe)
+    good = [s for s in found if s.ok]
+    bad = [s for s in found if not s.ok]
+    assert {s.url for s in good} == {
+        "http://192.168.1.50:8080/video", "http://192.168.1.51:4747/video"}
+    assert len(bad) == 1 and bad[0].configured is True and "refused" in bad[0].error
+
+
+def test_camera_manager_auto_selects_and_never_uses_builtin():
+    import camera.camera_manager as cm
+    from camera.camera_detection import CameraDevice
+
+    builtin = CameraDevice(index=0, backend="dshow", name="Integrated Camera", kind="builtin",
+                           width=1280, height=720, fps=30.0, usable=True)
+    gopro = CameraDevice(index=1, backend="dshow", name="GoPro Webcam", kind="gopro",
+                         width=1280, height=720, fps=30.0, usable=True)
+    phone = CameraDevice(index=-1, backend="network", name="IP Webcam phone stream (192.168.1.50:8080)",
+                         kind="phone", width=0, height=0, fps=0.0, usable=True,
+                         url="http://192.168.1.50:8080/video", app="IP Webcam", transport="network")
+
+    class FakeLive:
+        init_calls = []
+
+        def __init__(self, cam_id, source, *a, **kw):
+            FakeLive.init_calls.append((cam_id, source, kw))
+            self.cam_id, self.source = cam_id, source
+            self.width, self.height, self.actual_fps = 1280, 720, 30.0
+
+        def open(self):
+            return self
+
+        def start(self):
+            pass
+
+        def stop(self):
+            pass
+
+        def stats(self):
+            return {"cam_id": self.cam_id, "source": self.source, "transport":
+                    "network" if isinstance(self.source, str) else "usb"}
+
+    orig_scan = cm.scan_external_cameras
+    orig_live = cm.LiveCamera
+    cm.scan_external_cameras = lambda _auto, _phone: [builtin, gopro, phone]
+    cm.LiveCamera = FakeLive
+    try:
+        mgr = cm.CameraManager({"mode": "auto", "auto": {"width": 1280, "height": 720, "fps": 30},
+                                "phone": {"streams": []}}, ROOT)
+        mgr.open()
+        try:
+            assert mgr.selection is not None
+            assert mgr.selection.scenario == "gopro_phone"
+            src = mgr.source_info["sources"]
+            assert src["camera1"]["name"] == "GoPro Webcam"
+            assert src["camera1"]["role"] == "Camera 1" and src["camera1"]["kind"] == "gopro"
+            assert src["camera2"]["name"].startswith("IP Webcam phone stream")
+            assert src["camera2"]["url"] == "http://192.168.1.50:8080/video"
+            assert src["camera2"]["kind"] == "phone"
+            assert any(i["kind"] == "builtin" for i in mgr.selection.ignored)
+            # indexed camera uses dshow; network stream passes URL string
+            calls = {cid: (srcv, kw) for cid, srcv, kw in FakeLive.init_calls}
+            assert calls["camera1"][0] == 1
+            assert calls["camera2"][0] == "http://192.168.1.50:8080/video"
+            lines = "\n".join(mgr.describe_assignment())
+            assert "Scenario B" in lines and "Camera 1: GoPro Webcam" in lines
+            assert "Camera 2:" in lines and "Wi-Fi/LAN" in lines
+            assert mgr.status()["selection"]["scenario"] == "gopro_phone"
+        finally:
+            mgr.close()
+
+        # Auto mode with only a built-in webcam never starts / never falls back
+        cm.scan_external_cameras = lambda _auto, _phone: [builtin]
+        mgr2 = cm.CameraManager({"mode": "auto"}, ROOT)
+        try:
+            mgr2.open()
+            raise AssertionError("built-in-only auto mode must fail")
+        except Exception as exc:
+            assert "NEVER" in str(exc) or "never" in str(exc).lower()
+        finally:
+            mgr2.close()
+    finally:
+        cm.scan_external_cameras = orig_scan
+        cm.LiveCamera = orig_live
+
+
+def test_phone_setup_assets_and_cli_commands():
+    import main
+    from camera.phone_streams import OFFICIAL_APPS
+
+    for key, app in OFFICIAL_APPS.items():
+        qr = ROOT / app["qr"]
+        assert qr.is_file() and qr.stat().st_size > 100, (key, qr)
+        assert qr.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", qr
+    assert (ROOT / "phone_setup" / "PHONE_CAMERA_SETUP.md").is_file()
+    assert (ROOT / "phone_setup" / "OFFICIAL_APPS.json").is_file()
+    assert (ROOT / "phone_setup" / "OPEN_PHONE_APP_LINKS.bat").is_file()
+    assert (ROOT / "docs" / "CAMERA_SETUP.md").is_file()
+    assert (ROOT / "check_cameras.bat").is_file()
+    assert (ROOT / "tools" / "install_dependencies.py").is_file()
+    p = main.build_parser()
+    opts = {o.lstrip("-") for a in p._actions for o in a.option_strings}
+    assert "check-cameras" in opts and "phone-url" in opts and "list-cameras" in opts
+    assert "list-cameras" in opts
+
+
 # ---------------------------------------------------------------------- runner
 def main() -> int:
     tests = [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]

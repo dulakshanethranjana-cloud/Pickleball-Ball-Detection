@@ -1,8 +1,10 @@
 """Dual-camera lifecycle management: auto-detection, opening, threading, pairing.
 
 Modes (config section `camera`, passed to this class as a flat dict; `camera.mode`):
-  * auto      - probe DirectShow indexes, pick two usable cameras (GoPro first);
-  * explicit  - use `camera.explicit.camera1/camera2` sources (indexes);
+  * auto      - probe DirectShow devices + discover phone streams, then apply
+                the strict external-camera rules (GoPro+GoPro, GoPro+Phone,
+                Phone+Phone). The laptop built-in webcam is NEVER considered.
+  * explicit  - use `camera.explicit.camera1/camera2` sources (indexes or URLs);
   * files     - iterate one or two recorded video files in lockstep (monocular
                 when only camera1 is given); used for recorded/synthetic tests.
 """
@@ -17,8 +19,9 @@ from typing import Any, Iterator
 import cv2
 import numpy as np
 
-from .camera_detection import (BACKENDS, CameraDevice, CameraUnavailableError, go_pro_transport_status,
-                               probe_cameras, select_two_cameras)
+from .camera_detection import (BACKENDS, CameraDevice, CameraSelection, CameraUnavailableError,
+                               classify_name, go_pro_transport_status, scan_external_cameras,
+                               select_cameras)
 from .camera_sync import FramePair, FrameSynchronizer
 
 CAMERA_IDS = ("camera1", "camera2")
@@ -32,15 +35,16 @@ class LiveCamera:
     the device a bounded number of times and reports every attempt in `stats()`.
     """
 
-    def __init__(self, cam_id: str, source: int, width: int = 1280, height: int = 720, fps: int = 30,
+    def __init__(self, cam_id: str, source: int | str, width: int = 1280, height: int = 720, fps: int = 30,
                  backend: str = "dshow", *, max_reconnects: int = 3, reconnect_after: int = 60,
-                 reconnect_cooldown_s: float = 0.5) -> None:
+                 reconnect_cooldown_s: float = 0.5, open_timeout_s: float = 5.0) -> None:
         self.cam_id = cam_id
-        self.source = int(source)
+        self.source = str(source) if isinstance(source, str) else int(source)
         self.req_width = int(width)
         self.req_height = int(height)
         self.req_fps = int(fps)
         self.backend = backend
+        self.open_timeout_s = float(open_timeout_s)
         self.max_reconnects = int(max_reconnects)
         self.reconnect_after = int(reconnect_after)
         self.reconnect_cooldown_s = float(reconnect_cooldown_s)
@@ -67,20 +71,40 @@ class LiveCamera:
         self.actual_fps = 0.0
         self._first_frame_ts: float | None = None
 
-    def open(self) -> "LiveCamera":
+    @property
+    def is_network(self) -> bool:
+        return isinstance(self.source, str)
+
+    def _connection_label(self) -> str:
+        return "network" if self.is_network else "usb"
+
+    def _open_capture(self) -> cv2.VideoCapture:
+        if isinstance(self.source, str):
+            # Direct phone stream: OpenCV's FFmpeg backend reads MJPEG/RTSP URLs.
+            first = cv2.CAP_FFMPEG if hasattr(cv2, "CAP_FFMPEG") else cv2.CAP_ANY
+            cap = cv2.VideoCapture(self.source, first)
+            if not cap.isOpened():
+                cap.release()
+                cap = cv2.VideoCapture(self.source, cv2.CAP_ANY)
+            return cap
         api = BACKENDS.get(self.backend, cv2.CAP_DSHOW)
-        cap = cv2.VideoCapture(self.source, api)
+        return cv2.VideoCapture(self.source, api)
+
+    def open(self) -> "LiveCamera":
+        cap = self._open_capture()
         if not cap.isOpened():
             cap.release()
+            kind = "phone stream URL" if self.is_network else "camera index"
             raise CameraUnavailableError(
-                f"{self.cam_id}: could not open camera index {self.source} (backend {self.backend}). "
-                "Check that the camera is connected, in USB Webcam mode for GoPro, and not in use elsewhere."
+                f"{self.cam_id}: could not open {kind} {self.source!r} (backend {self.backend}). "
+                "Check that the camera is connected / the phone app is streaming, "
+                "a GoPro must be in USB Webcam mode, and the device is not in use elsewhere."
             )
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.req_width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.req_height)
         if self.req_fps:
             cap.set(cv2.CAP_PROP_FPS, self.req_fps)
-        deadline = time.perf_counter() + 5.0
+        deadline = time.perf_counter() + max(1.0, self.open_timeout_s)
         frame = None
         while time.perf_counter() < deadline:
             ok, f = cap.read()
@@ -91,8 +115,10 @@ class LiveCamera:
         if frame is None:
             cap.release()
             raise CameraUnavailableError(
-                f"{self.cam_id}: camera index {self.source} opened but produced no frame within 5 s. "
-                "A virtual camera without an active feed or a busy device behaves like this."
+                f"{self.cam_id}: camera {self.source!r} opened but produced no frame within "
+                f"{max(1.0, self.open_timeout_s):.0f} s. "
+                "A virtual camera without an active feed, a phone stream that is not sending frames, "
+                "or a busy device behaves like this."
             )
         self.cap = cap
         self.width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or frame.shape[1])
@@ -176,6 +202,7 @@ class LiveCamera:
 
     def stats(self) -> dict[str, Any]:
         return {"cam_id": self.cam_id, "source": self.source, "backend": self.backend,
+                "transport": self._connection_label(),
                 "requested": [self.req_width, self.req_height, self.req_fps],
                 "actual": [self.width, self.height, round(self.actual_fps, 1)],
                 "frames_read": self.frames_read, "read_failures": self.read_failures,
@@ -200,6 +227,7 @@ class CameraManager:
         self.caps: dict[str, cv2.VideoCapture | None] = {}
         self.opened = False
         self.devices: list[CameraDevice] = []
+        self.selection: CameraSelection | None = None
         self.source_info: dict[str, Any] = {}
         self.file_fps = {"camera1": 30.0, "camera2": 30.0}
         self.file_frames = {"camera1": 0, "camera2": 0}
@@ -225,35 +253,80 @@ class CameraManager:
     def _open_live(self) -> None:
         if self.mode == "auto":
             auto = self.cfg.get("auto") or {}
-            self.devices = probe_cameras(max_index=int(auto.get("probe_max_index", 8)),
-                                         backend=str(auto.get("backend", "dshow")))
+            phone = self.cfg.get("phone") or {}
+            self.devices = scan_external_cameras(auto, phone)
             self.source_info["probed"] = [d.to_dict() for d in self.devices]
+            self.source_info["phone_scan"] = {
+                "auto_discover": bool(phone.get("auto_discover", True)),
+                "scan_subnet": bool(phone.get("scan_subnet", True)),
+                "configured_streams": list(phone.get("streams") or []),
+            }
             try:
-                dev1, dev2 = select_two_cameras(self.devices, prefer_tokens=auto.get("prefer_tokens", ["gopro"]))
+                sel = select_cameras(self.devices)
             except CameraUnavailableError as exc:
-                self.source_info["error"] = str(exc)
+                self.source_info["selection_error"] = str(exc)
                 raise
-            width, height, fps = int(auto.get("width", 1280)), int(auto.get("height", 720)), int(auto.get("fps", 30))
+            self.selection = sel
+            self.source_info["selection"] = sel.to_dict()
+            width = int(auto.get("width", 1280))
+            height = int(auto.get("height", 720))
+            fps = int(auto.get("fps", 30))
             backend = str(auto.get("backend", "dshow"))
-            specs = {"camera1": (dev1.index, dev1.name, dev1.kind, width, height, fps, backend),
-                     "camera2": (dev2.index, dev2.name, dev2.kind, width, height, fps, backend)}
-        else:
-            explicit = self.cfg.get("explicit") or {}
-            specs = {}
-            for cid in CAMERA_IDS:
-                c = explicit.get(cid) or {}
-                if c.get("source") is None:
-                    raise CameraUnavailableError(
-                        f"cameras.explicit.{cid}.source is not set; set it to a camera index or use cameras.mode: auto")
-                specs[cid] = (int(c["source"]), c.get("name"), "explicit",
-                              int(c.get("width", 1280)), int(c.get("height", 720)),
-                              int(c.get("fps", 30)), str(c.get("backend", "dshow")))
+            net = phone.get("network") or {}
+            open_timeout = float(net.get("open_timeout_s", phone.get("open_timeout_s", 8.0)))
+            assignments = {"camera1": sel.camera1, "camera2": sel.camera2}
+            sources: dict[str, Any] = {}
+            try:
+                for cid, dev in assignments.items():
+                    if dev.url:
+                        cam = LiveCamera(cid, dev.url, width, height, fps, "ffmpeg",
+                                         open_timeout_s=open_timeout, **self.reconnect_cfg).open()
+                    else:
+                        cam = LiveCamera(cid, dev.index, width, height, fps, backend,
+                                         **self.reconnect_cfg).open()
+                    self.live[cid] = cam
+                    cam.start()
+                    role = sel.role_record(cid, dev)
+                    # refresh measured resolution/fps after open
+                    role["resolution"] = [cam.width, cam.height]
+                    role["fps"] = round(cam.actual_fps, 1)
+                    role["verified"] = True
+                    sources[cid] = role
+                self.source_info["sources"] = sources
+            except Exception:
+                self.close()
+                raise
+            return
+
+        explicit = self.cfg.get("explicit") or {}
+        specs = {}
+        for cid in CAMERA_IDS:
+            c = explicit.get(cid) or {}
+            if c.get("source") is None:
+                raise CameraUnavailableError(
+                    f"cameras.explicit.{cid}.source is not set; set it to a camera index or use cameras.mode: auto")
+            if c.get("name") and classify_name(str(c["name"])) == "builtin":
+                raise CameraUnavailableError(
+                    f"cameras.explicit.{cid} points to a laptop built-in webcam ({c.get('name')!r}); "
+                    "built-in webcams are never used. Use a GoPro or an external phone camera.")
+            src = c["source"]
+            src_val = str(src) if isinstance(src, str) and "://" in str(src) else int(src)
+            specs[cid] = (src_val, c.get("name"), "explicit",
+                          int(c.get("width", 1280)), int(c.get("height", 720)),
+                          int(c.get("fps", 30)), str(c.get("backend", "dshow")))
         try:
             for cid, (src, name, kind, w, h, fps, backend) in specs.items():
                 cam = LiveCamera(cid, src, w, h, fps, backend, **self.reconnect_cfg).open()
                 self.live[cid] = cam
                 cam.start()
-            self.source_info["sources"] = {cid: {"index": s[0], "name": s[1], "kind": s[2]} for cid, s in specs.items()}
+            self.source_info["sources"] = {
+                cid: {"role": "Camera 1" if cid == "camera1" else "Camera 2",
+                      "index": s[0] if not isinstance(s[0], str) else -1,
+                      "url": s[0] if isinstance(s[0], str) else None,
+                      "name": s[1], "kind": s[2], "transport": "explicit",
+                      "connection": "explicit source", "verified": True}
+                for cid, s in specs.items()
+            }
         except Exception:
             self.close()
             raise
@@ -393,11 +466,43 @@ class CameraManager:
     def status(self) -> dict[str, Any]:
         st: dict[str, Any] = {"mode": self.mode, "monocular": self.monocular, "opened": self.opened,
                               "sync": self.sync.stats()}
+        if self.selection is not None:
+            st["selection"] = self.selection.to_dict()
         if self.live:
             st["cameras"] = {cid: cam.stats() for cid, cam in self.live.items()}
         if self.caps:
             st["files"] = {"fps": self.file_fps, "frames": self.file_frames}
         return st
+
+    def describe_assignment(self) -> list[str]:
+        """Startup lines showing scenario, camera names, connection types and roles."""
+        lines: list[str] = []
+        if self.mode == "files":
+            files = self.source_info.get("files") or {}
+            for cid in CAMERA_IDS:
+                role = "Camera 1" if cid == "camera1" else "Camera 2"
+                p = files.get(cid)
+                if p:
+                    lines.append(f"{role}: {Path(str(p)).name} | type=file | connection=recorded file | "
+                                 f"feed={p}")
+                else:
+                    lines.append(f"{role}: not provided | type=file | connection=recorded file | "
+                                 f"monocular mode")
+            return lines
+        if self.selection is not None:
+            lines.append(f"camera scenario: {self.selection.label}")
+        sources = self.source_info.get("sources") or {}
+        for cid in CAMERA_IDS:
+            s = sources.get(cid) or {}
+            role = s.get("role") or ("Camera 1" if cid == "camera1" else "Camera 2")
+            name = s.get("name") or f"camera {s.get('index', '?')}"
+            conn = s.get("connection") or s.get("transport") or "unknown"
+            verified = "feed verified" if s.get("verified") else "feed not verified"
+            res = s.get("resolution")
+            res_txt = f" {res[0]}x{res[1]}" if isinstance(res, (list, tuple)) and len(res) == 2 else ""
+            lines.append(f"{role}: {name} | type={s.get('kind', 'unknown')} | connection={conn} | "
+                         f"{verified}{res_txt}")
+        return lines
 
     def __enter__(self) -> "CameraManager":
         return self.open()

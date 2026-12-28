@@ -307,6 +307,8 @@ class PickleballPipeline:
                 print(f"[init] device={self.detector.device}  requested={self.detector.device_requested or 'auto'}"
                       f"  fallback={bool(self.detector.device_fallback)}")
                 print(f"[init] cameras mode={cam_cfg.get('mode')}  monocular={mono}  3D={'stereo ready' if self.stereo else 'unavailable'}")
+                for cam_line in self.cam_mgr.describe_assignment():
+                    print(f"[init] {cam_line}")
                 limitation = getattr(self.detector, "known_limitation", "")
                 if limitation:
                     print(f"[init] LIMITATION ({self.detector.display_name}): {limitation}")
@@ -573,7 +575,10 @@ class PickleballPipeline:
         sources = src_info.get("sources") or {}
         for cid, frame in (("camera1", f1), ("camera2", f2)):
             s = sources.get(cid) or {}
-            desc = f"index {s.get('index')}  {s.get('name') or 'camera'}"
+            role = s.get("role") or ("Camera 1" if cid == "camera1" else "Camera 2")
+            src = s.get("url") if s.get("url") else f"index {s.get('index')}"
+            conn = s.get("connection") or s.get("transport") or "unknown"
+            desc = f"{role}  {s.get('name') or 'camera'}  [{src}, {conn}]"
             if frame is not None:
                 desc += f"  ({frame.shape[1]}x{frame.shape[0]})"
             out[cid] = desc
@@ -611,6 +616,8 @@ class PickleballPipeline:
             "motion_filter": self.motion_filter_name,
             "calibration": self.calibration_report,
             "cameras": {"mode": src_info.get("mode"), "monocular": mono, "sources": src_info,
+                        "selection": src_info.get("selection"),
+                        "laptop_webcam_excluded": True,
                         "status": cam_status},
             "frames_processed": n,
             "tracker_frames": tracker_frames,

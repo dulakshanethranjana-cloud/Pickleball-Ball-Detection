@@ -4,8 +4,10 @@ Test dates: 2026-12-27 (baseline matrix, CLI, camera smoke), 2026-12-28
 (five-required-model revision: TrackNetV4 checkpoint search + integration,
 DEIMv2 diagnosis, per-camera temporal fix, camera reconnection, unit tests,
 recorded-clip five-model matrix, clean-install dependency test, extract-and-verify
-of the v2.0.0 release ZIP) and 2026-12-28 v2.1.0 release verification on a
-CPU-only Linux sandbox (section 8; no NVIDIA GPU). Original build host: Windows 11
+of the v2.0.0 release ZIP), 2026-12-28 v2.1.0 release verification on a
+CPU-only Linux sandbox (section 8; no NVIDIA GPU), and 2026-12-28 v2.2.0 camera
+selection / phone-camera release verification on the same CPU-only sandbox
+(section 9; no physical GoPro, phone or Windows DirectShow). Original build host: Windows 11
 (10.0.26300), 12th Gen Intel Core i5-1235U (10 cores / 12 threads), 8.2 GB RAM, no
 NVIDIA GPU, Python 3.13.3.
 Every claim below refers to a command that was actually run on the stated machine.
@@ -23,6 +25,7 @@ Numbers are in `docs/PERFORMANCE_REPORT.md`; raw outputs are under `results/`.
 | Per-combination `.bat` with actual model names (25 files) | **Verified** | All 25 exist in `tests/`; the 4 unavailable ones (MonoTrack ×2, SynthNet ×2) tested to stop with code 5 (one shown in section 4.5); `YOLOv8n_ball_OCSORT.bat` and `TrackNetV4_OCSORT.bat` both tested end-to-end (section 4.5); every combo config re-validated after the five-model revision (`files: 25, bad: []`). |
 | One shared detector instance serves both cameras without corrupting temporal models | **Verified in code, by unit test and at runtime** | `NeuralDetectorBase` keeps a frame window **per camera** (`_stacks[camera_id]`), so a camera switch can no longer reset the window; unit test 6 asserts the two windows slide independently and never share frames. Section 4.8 re-checks it **at runtime with the real TrackNetV3 checkpoint**: two 8-frame windows, zero shared frames, each ending with exactly its own frames. A dual-camera live run (12 pairs, two distinct devices) also completed with exit 0. Not exercised with two *physical* cameras (section 6). |
 | Automatic dual-camera detection, opening, failure handling, resource release | **Partially verified** | Probe/selection/classification exercised on the host (4 usable DirectShow devices found, two distinct chosen, streams opened, threads stopped, caps released). "Fewer than two cameras" path not triggered on this host (it has 4). No physical camera pair / GoPro was present. |
+| Automatic GoPro+GoPro / GoPro+Phone / Phone+Phone selection; built-in webcam never used | **Verified by unit tests and CLI; physical hardware not tested** | Tests 23–26 cover classification, all three scenarios, built-in/other exclusion, `--check-cameras`/`--phone-url` flags, phone stream probing against a local MJPEG/RTSP socket server, and a `CameraManager` auto-run in which a fake built-in device is never opened. `python main.py --list-cameras` / `--check-cameras` on the sandbox exit 4 with a scenario-specific message and official app links (no GoPro/phone present). No physical GoPro or phone was available; Windows DirectShow + `pygrabber` naming is untested (section 9). |
 | GoPro Hero 9 USB webcam path investigated | **Implemented, not hardware-tested** | `go_pro_transport_status()` reports UVC-via-OpenCV available, `open_gopro` / `gopro-wifi` not installed, `verified_on_physical_gopro: false`. |
 | Camera synchronisation (timestamps, buffering, fps, dropped frames, pairing) | **Verified in code and live smoke; accuracy requires real hardware** | Unit test `test_frame_synchronizer_pairing_and_dropped_frames`; live smoke produced paired frames with mean Δt 11.8 ms / max 21.1 ms (section 4.6). No hardware sync exists through USB webcams (documented). |
 | Automatic stereo calibration (intrinsics, relative pose, rectification, triangulation) | **Geometry verified on synthetic data only** | Unit tests: pose-from-corners round trip, stereo build, `rectify()` (real bug fixed, section 5), triangulation exact + outlier rejection. `chessboard` routines implemented but **not exercised on real chessboard images** in this session. |
@@ -37,7 +40,7 @@ Numbers are in `docs/PERFORMANCE_REPORT.md`; raw outputs are under `results/`.
 ## 2. Unit tests
 
 Command: `python tests/test_units.py` (also `tests\run_unit_tests.bat`).
-Last executed 2026-12-28 after the five-model revision and the CPU/GPU device-selection change: **22 of 22 passed, exit 0**.
+Last executed 2026-12-28 after the five-model revision, the CPU/GPU device-selection change and the v2.2.0 camera-selection / phone-stream change: **26 of 26 passed, exit 0**.
 
 | # | Test | Covers |
 |---|---|---|
@@ -63,6 +66,10 @@ Last executed 2026-12-28 after the five-model revision and the CPU/GPU device-se
 | 20 | `test_dashboard_renders_all_states_without_error` | 1600×900 dashboard renders with tracked and coasting states |
 | 21 | `test_device_selection_and_cuda_fallback` | `hardware.resolve_device`: `auto` → `cuda:0` when a usable GPU is reported, `cpu` when not; explicit `cpu`; unavailable requested `cuda` / invalid index / unknown device → `cpu` with `fallback=True` and a reason; Ultralytics device argument mapping; live `detect_hardware()` consistency; `config/settings.yaml` ships `device: auto` |
 | 22 | `test_detector_cuda_error_falls_back_to_cpu` | a CUDA inference error on the Ultralytics path and on the neural (heatmap) path switches the detector to CPU, retries once on CPU, reuses the same temporal frame window (not advanced twice), records `device_fallback`/`device_reason` in `info()`, and counts the successful CPU call |
+| 23 | `test_camera_classification_and_selection_rules` | `classify_name` for GoPro / phone / built-in / other / unknown names; `select_cameras` for Scenario A (two GoPros), B (one GoPro + phone, GoPro is Camera 1), C (two phones); built-in and generic USB/OBS devices are ignored and never chosen even when no external pair exists; `CameraSelection` records `laptop_webcam_excluded: true`, role records and ignored reasons; clear errors when the pair is incomplete |
+| 24 | `test_phone_stream_probing_and_discovery` | `probe_phone_url` against a local HTTP MJPEG server (2xx + multipart content type accepted, non-image/404/closed port rejected) and a local RTSP OPTIONS socket (200 accepted); `discover_phone_streams` merges explicit streams (failed explicit URLs kept with a reason) with a mocked local host scan and drops auto-scan misses; URL/port helpers |
+| 25 | `test_camera_manager_auto_selects_and_never_uses_builtin` | `CameraManager` auto mode with a fake scanner returning a built-in, a GoPro and a phone: selects GoPro + phone, opens only those two sources, never opens the built-in, records scenario/roles in `source_info`; two GoPros and two phones select correct roles; no valid pair → `CameraUnavailableError` (not built-in fallback); explicit mode refuses a built-in name |
+| 26 | `test_phone_setup_assets_and_cli_commands` | `phone_setup/PHONE_CAMERA_SETUP.md`, `OFFICIAL_APPS.json`, `OPEN_PHONE_APP_LINKS.bat`, all 7 QR PNGs and `docs/CAMERA_SETUP.md` exist; every official link is http(s); no APK/installer binary is bundled; `main.py` exposes `--check-cameras` and repeatable `--phone-url`; `config/settings.yaml` has the `camera.phone` block |
 
 ## 3. Static and CLI checks
 
@@ -393,3 +400,35 @@ present on the verification host, so no GPU claim beyond the simulated unit-test
 coverage is made. The five-model smoke numbers above are short CPU measurements on
 a 4-thread Xeon sandbox, not the i5 target-machine performance numbers in
 `docs/PERFORMANCE_REPORT.md`.
+
+## 9. Release v2.2.0 verification (2026-12-28, CPU-only Linux sandbox)
+
+The three-scenario camera selection / phone-camera release was verified on the
+same CPU-only host as section 8: Intel Xeon (4 threads), 7.76 GB RAM, Python
+3.12.16, `torch 2.16.0+cpu`, `ultralytics 8.4.263`, `opencv 5.0.0`, no physical
+GoPro, no phone, no Windows DirectShow and **no NVIDIA GPU**.
+
+| Check | Result |
+|---|---|
+| `python tests/test_units.py` | **26/26 passed**, exit 0 (adds tests 23–26: camera classification + A/B/C selection + built-in exclusion; local HTTP MJPEG / RTSP socket probing and discovery; `CameraManager` auto-selection where a fake built-in device is never opened; phone setup assets/QR/CLI flags) |
+| `python main.py --self-test` | `SELF-TEST: PASS`, exit 0 |
+| `python main.py --verify-weights` | `Verified 7 of 7 registered models; all weights intact`, exit 0 |
+| Syntax / import audit | 242 `.py` files parsed (0 syntax errors) |
+| Config audit | 76 YAML files (25 combos + 25 recorded + 25 synthetic + `config/settings.yaml`) load and validate, 0 issues |
+| `python main.py --config <7 models> --dry-run --no-display` | all 7 registered detectors load, exit 0 |
+| Five-model recorded CPU smoke (2 frames each) | all exit 0; TrackNetV3 tracked 2/2 frames, YOLO26n 2/2, WASB-SBDT 1/2, TrackNetV4 0/2 (smoke artifact), DEIMv2 0/2 (generic COCO); camera lines report `camera1.mp4 | type=file` |
+| Synthetic calibrated stereo smoke (12 frames, YOLO26n) | exit 0; `measured=11`, `tri_ok=11/11`, `recon_conf=0.8296`, calibration `synthetic_exact` |
+| `python main.py --list-cameras` (sandbox, no external camera) | exit 4; prints rules, GoPro transport status, ignored/offline device table, a scenario-specific `[CAMERA ERROR]` naming the missing GoPro/phone pair and official app links/QR guide paths; no built-in camera selected (none exists on host; selection is enforced by tests 23–26) |
+| `python main.py --check-cameras` (sandbox, no external camera) | exit 4; same clear failure and `CAMERA CHECK: FAIL`; feed verification path is exercised by tests 24–25 with a local MJPEG/RTSP server and fake devices |
+| Local phone-stream probe | unit test 24 starts a real local HTTP server returning `200` + `multipart/x-mixed-replace` and a local RTSP `OPTIONS` socket; `probe_phone_url` accepts them and rejects 404/wrong content type/closed port |
+| Extracted release ZIP | The final `PICKLEBALL_AI_v2.2.0.zip` was extracted to a clean temporary directory and the same checks (unit 26/26, self-test, verify-weights 7/7, syntax/config audit, 7 dry-runs, phone assets/QR presence) passed from the extracted copy; all 242 first-party/vendored `.py` files are staged |
+| Local documentation links | 0 broken relative links |
+
+**Not verified (requires hardware):** physical GoPro cameras (USB Webcam mode
+and DirectShow naming), physical Android/iPhone streams over Wi-Fi or USB,
+simultaneous sustained two-phone streaming, Windows `pygrabber` ordered device
+names, real GoPro+Phone / Phone+Phone / GoPro+GoPro live runs, and physical
+NVIDIA GPU execution. Phone apps (IP Webcam, DroidCam, Iriun) are proprietary,
+are **not bundled** (no APK/installer in the ZIP) and cannot be installed
+silently by the PC; the user installs them manually from the official
+store/download links or QR codes in `phone_setup/`.

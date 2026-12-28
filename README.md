@@ -1,14 +1,22 @@
 # Pickleball AI — Dual-Camera 3D Ball Detection, Tracking & Trajectory Reconstruction
 
-**Stable release v2.1.0 (2026-12-28).** This release integrates automatic
-CPU/CUDA execution-device selection with safe CPU fallback across every supported
-AI component, while preserving the complete existing project, architecture,
-pretrained weights and configurations. The five required ball-detection models
-are TrackNetV3, TrackNetV4, YOLO26n, WASB-SBDT and DEIMv2 (section 3); all five
-checkpoints are present, SHA-256 verified and load/run on CPU. TrackNetV4's
-checkpoint is a labelled smoke artifact and DEIMv2 uses generic MS COCO weights,
-so those two return zero ball detections on the bundled clip (section 11). The two
-original user-trained YOLO checkpoints are kept as optional baselines. See
+**Stable release v2.2.0 (2026-12-28).** This release adds **automatic external
+camera detection and phone-camera support** with strict selection rules —
+Scenario A (two GoPro cameras), Scenario B (one GoPro + one external phone),
+Scenario C (two external phone cameras) — while **never using the laptop's
+built-in webcam**. Phone cameras stream over Wi-Fi (IP Webcam / DroidCam direct
+MJPEG URLs) or USB/Wi-Fi virtual webcam; LAN discovery, connection status,
+automatic reconnect and a connection checker (`check_cameras.bat`) are included.
+Phone setup guides, official app links and QR codes are shipped in
+[`phone_setup/`](phone_setup/PHONE_CAMERA_SETUP.md). It also includes the v2.1.0
+automatic CPU/CUDA execution-device selection with safe CPU fallback and
+preserves the complete existing project, architecture, pretrained weights and
+configurations. The five required ball-detection models are TrackNetV3,
+TrackNetV4, YOLO26n, WASB-SBDT and DEIMv2 (section 3); all five checkpoints are
+present, SHA-256 verified and load/run on CPU. TrackNetV4's checkpoint is a
+labelled smoke artifact and DEIMv2 uses generic MS COCO weights, so those two
+return zero ball detections on the bundled clip (section 11). The two original
+user-trained YOLO checkpoints are kept as optional baselines. See
 [`RESOURCE_INVENTORY.md`](RESOURCE_INVENTORY.md) section 2A for the re-audit and
 section 2B for the TrackNetV4 missing-weight report.
 
@@ -21,13 +29,13 @@ NVIDIA CUDA GPU when a working one is available; a GPU is never required.
 
 | | |
 |---|---|
-| One-click launcher | [`run.bat`](run.bat) |
+| One-click launcher | [`run.bat`](run.bat), camera checker [`check_cameras.bat`](check_cameras.bat) |
 | Per-combination launchers | `tests/<Model>_<Tracker>.bat` (25 files: 21 available, 4 unavailable) |
 | Entry point | [`main.py`](main.py) — `python main.py --help` |
 | Config | [`config/settings.yaml`](config/settings.yaml), [`config/combos/`](config/combos) (25 combinations) |
-| Docs | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DEVICE_COMPATIBILITY.md`](docs/DEVICE_COMPATIBILITY.md), [`docs/PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md), [`docs/TESTING_RESULTS.md`](docs/TESTING_RESULTS.md), [`docs/MONOTRACK_SYNTHNET_INVESTIGATION.md`](docs/MONOTRACK_SYNTHNET_INVESTIGATION.md) |
+| Docs | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/CAMERA_SETUP.md`](docs/CAMERA_SETUP.md), [`phone_setup/PHONE_CAMERA_SETUP.md`](phone_setup/PHONE_CAMERA_SETUP.md), [`docs/DEVICE_COMPATIBILITY.md`](docs/DEVICE_COMPATIBILITY.md), [`docs/PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md), [`docs/TESTING_RESULTS.md`](docs/TESTING_RESULTS.md), [`docs/MONOTRACK_SYNTHNET_INVESTIGATION.md`](docs/MONOTRACK_SYNTHNET_INVESTIGATION.md) |
 | Licences | [`LICENSES.md`](LICENSES.md), [`models/ball_detection/WEIGHTS_MANIFEST.json`](models/ball_detection/WEIGHTS_MANIFEST.json) |
-| Release | [`CHANGELOG.md`](CHANGELOG.md), [`RELEASE_ASSETS.md`](RELEASE_ASSETS.md) — stable v2.1.0 complete ZIP |
+| Release | [`CHANGELOG.md`](CHANGELOG.md), [`RELEASE_ASSETS.md`](RELEASE_ASSETS.md) — stable v2.2.0 complete ZIP |
 | Resource audit | [`RESOURCE_INVENTORY.md`](RESOURCE_INVENTORY.md) — section 2A lists the five required models |
 
 ---
@@ -35,21 +43,35 @@ NVIDIA CUDA GPU when a working one is available; a GPU is never required.
 ## 1. Quick start
 
 Requirements: Windows 10/11 (64-bit), Python 3.10+ (verified on Python 3.12.16
-and 3.13.3), two cameras (USB webcams, or GoPro cameras in USB Webcam mode). No GPU
-is required; the build/target machines are Intel i5-class CPUs with 8 GB RAM and
-no NVIDIA GPU. An NVIDIA CUDA GPU is optional and selected automatically when
-usable. `requirements.txt` covers every model except DEIMv2, which additionally
-needs [`requirements-extras.txt`](requirements-extras.txt) (`torchvision`,
-`safetensors`, `huggingface_hub`, `faster_coco_eval`, `tensorboard`) — its launcher
-installs it automatically on first use. No GPU driver or GPU package is ever
-installed automatically.
+and 3.13.3), and **two valid external cameras**: two GoPro cameras, or one GoPro
++ one external phone camera, or two external phone cameras. **The laptop's
+built-in webcam is never used, never selected and never a fallback.** See
+[`docs/CAMERA_SETUP.md`](docs/CAMERA_SETUP.md) and the phone setup guide with
+official app links + QR codes in
+[`phone_setup/PHONE_CAMERA_SETUP.md`](phone_setup/PHONE_CAMERA_SETUP.md).
+No GPU is required; the build/target machines are Intel i5-class CPUs with
+8 GB RAM and no NVIDIA GPU. An NVIDIA CUDA GPU is optional and selected
+automatically when usable. `requirements.txt` covers every model except DEIMv2,
+which additionally needs [`requirements-extras.txt`](requirements-extras.txt)
+(`torchvision`, `safetensors`, `huggingface_hub`, `faster_coco_eval`,
+`tensorboard`) — its launcher installs it automatically on first use. No GPU
+driver or GPU package is ever installed automatically. PC-side Python
+dependencies (including the optional Windows `pygrabber` name helper) are
+installed automatically on first launch by `run.bat` /
+`tools/install_dependencies.py`.
 
-1. Connect two cameras.
+1. Connect cameras according to the rules above (GoPro in USB Webcam mode, or
+   start the phone camera app; see `phone_setup/PHONE_CAMERA_SETUP.md`).
+   Optionally double-click **`check_cameras.bat`** to scan and verify both feeds.
 2. Double-click **`run.bat`**. It performs the whole flow automatically:
    1. checks Python (≥ 3.10) and installs `requirements.txt` if a package is missing;
    2. verifies the SHA-256 of every registered weight file that exists (`--verify-weights`);
-   3. detects usable cameras (DirectShow probe, two distinct devices);
-   4. opens both streams through `CameraManager`;
+   3. scans DirectShow devices and discovers phone streams, applies the strict
+      rules (A GoPro+GoPro / B GoPro+Phone / C Phone+Phone), excludes laptop
+      built-in webcams permanently, and prints camera names, connection types
+      and roles;
+   4. opens both selected streams and verifies a first frame from each; the AI
+      pipeline starts only when two valid external feeds are available;
    5. loads the selected detection model — **default `yolo26n` + `ocsort`**, the
       best verified combination on the bundled recorded clip
       (`docs/PERFORMANCE_REPORT.md` §7.5);
@@ -88,7 +110,9 @@ auto` will then select the GPU, and fall back to CPU if anything fails.
 Useful commands:
 
 ```bat
-python main.py --list-cameras          :: probe DirectShow devices and GoPro transport status
+python main.py --list-cameras          :: scan GoPro/phone cameras + selection rules (no feed open)
+python main.py --check-cameras         :: connection checker: scan, select, verify both feeds
+python main.py --check-cameras --phone-url http://192.168.1.50:8080/video  :: test one phone URL
 python main.py --list-models           :: the seven registered detection models (5 required + 2 baselines)
 python main.py --verify-weights        :: check SHA-256 of every checkpoint that exists
 python main.py --list-combos           :: the 25 test combinations + availability (incl. missing weights)
@@ -127,26 +151,66 @@ physical cameras, set `camera.mode: files` with `camera.files.camera1` /
 
 ---
 
-## 2. Cameras (including GoPro Hero 9)
+## 2. Cameras — strict external-camera rules (GoPro / phone; built-in webcam forbidden)
 
-* **Auto mode** (`camera.mode: auto`): `camera/camera_detection.py` probes
-  DirectShow indexes 0..`probe_max_index`, keeps only devices that deliver a
-  frame, reads their names, and flags virtual cameras (iVCam, OBS, …) and
-  GoPro/Hero devices. Two distinct usable devices are selected (real cameras
-  first, GoPro preferred when present). If fewer than two work, the app exits
-  with code 4 and lists what was found. No device index is hardcoded.
-* **Explicit mode**: `camera.mode: explicit` with `camera.explicit.camera1/2`.
+The system automatically detects external cameras and selects them by exact rules:
+
+| Scenario | Available | Camera 1 | Camera 2 |
+|---|---|---|---|
+| **A** | Two GoPro cameras | GoPro 1 | GoPro 2 |
+| **B** | Only one GoPro | GoPro | External phone camera |
+| **C** | No GoPro | External phone camera 1 | External phone camera 2 |
+
+**The laptop's built-in webcam is NEVER used** — it is not selected, not a
+fallback and not offered as a choice. Only GoPro cameras and external phone
+cameras are eligible; generic USB webcams/OBS/capture cards are ignored too.
+Every scan lists ignored devices and the reason (`laptop built-in webcam -
+NEVER used or considered`). If two valid external cameras cannot be found, the
+app exits with code 4 and a clear error explaining what is missing; the AI
+pipeline does not start.
+
+* **Auto mode** (`camera.mode: auto`, default): `camera/camera_detection.py`
+  probes DirectShow indexes 0..`probe_max_index` (ordered friendly names via
+  optional Windows `pygrabber`, falling back to PnP names) and
+  `camera/phone_streams.py` discovers phone streams on the local private /24
+  network on ports **8080** (Android IP Webcam `http://<ip>:8080/video`) and
+  **4747** (DroidCam `http://<ip>:4747/video`), plus configured
+  `camera.phone.hosts` / `camera.phone.streams`. Devices are classified
+  `gopro` / `phone` / `builtin` / `other`; only `gopro` and `phone` are
+  eligible. Both selected feeds are opened and a first frame is verified from
+  each; scenario, camera names, connection types and assigned roles are printed
+  at startup and saved under `cameras.selection` in `summary.json`.
+* **Explicit mode**: `camera.mode: explicit` with `camera.explicit.camera1/2`
+  (advanced override; a configured built-in name is refused).
 * **Files mode**: `camera.mode: files` reads one or two video files in lockstep
-  (single file → monocular 2D run).
+  (single file → monocular 2D run; used by recorded/synthetic tests).
 * **GoPro**: a Hero 9 (or later) over USB does **not** stream by default. Put
   it into **USB Webcam mode** (GoPro Quik / Open GoPro → Webcam); Windows then
-  shows it as a UVC device (usually “GoPro Webcam”), which is opened through
-  OpenCV DirectShow exactly like a webcam. An HDMI capture dongle is the
-  alternative. `go_pro_transport_status()` reports the optional SDK paths
-  (`open_gopro`, `gopro-wifi`): they are **not installed** and not required for
-  USB Webcam mode. **No physical GoPro was available on the build machine — the
-  GoPro path is implemented and its enumeration/classification is unit-tested,
-  but real GoPro streaming was not tested.**
+  shows it as a UVC device (usually “GoPro Webcam”), classified `gopro`. An HDMI
+  capture dongle works if its name contains GoPro/Hero. `go_pro_transport_status()`
+  reports the optional SDK paths (`open_gopro`, `gopro-wifi`): they are **not
+  installed** and not required for USB Webcam mode. **No physical GoPro was
+  available on the verification host — GoPro classification/selection is
+  unit-tested, but real GoPro streaming was not tested.**
+* **External phone cameras**: two supported paths — (1) direct Wi-Fi MJPEG URL:
+  Android **IP Webcam** (`:8080/video`) or Android/iPhone **DroidCam**
+  (`:4747/video`), no PC app required; (2) USB/Wi-Fi virtual webcam via the
+  official **DroidCam Windows client** or **Iriun Webcam** driver (DirectShow
+  names `DroidCam Source ...` / `Iriun Webcam`, classified `phone`).
+  Phone apps must be installed by the user from the official store links/QR
+  codes in [`phone_setup/`](phone_setup/PHONE_CAMERA_SETUP.md); Android/iOS
+  cannot be silently installed and **no APK or vendor installer is bundled**
+  (proprietary third-party apps). Automatic LAN discovery, connection status,
+  simultaneous two-phone streaming and per-camera automatic reconnect are
+  implemented; phone hardware and vendor clients were not available here and
+  must be validated with `check_cameras.bat` on your PC.
+* **Connection checker**: `check_cameras.bat` / `python main.py --check-cameras`
+  prints every device/stream with kind, connection type, status and name, marks
+  built-in webcams `EXCLUDED`, shows the selected scenario/roles, opens both
+  selected feeds and verifies a frame from each (exit 0 = ready, exit 4 = fail).
+  `--list-cameras` performs the scan without opening feeds; `--phone-url URL`
+  probes one explicit stream. Troubleshooting: [`docs/CAMERA_SETUP.md`](docs/CAMERA_SETUP.md)
+  and [`phone_setup/PHONE_CAMERA_SETUP.md`](phone_setup/PHONE_CAMERA_SETUP.md).
 * **Synchronisation** (`camera/camera_sync.py`): both camera threads push
   frames with a host receive timestamp; frames are paired FIFO when
   `|t1 − t2| ≤ sync.tolerance_ms` (default 50 ms); unmatched frames are
@@ -407,11 +471,22 @@ tests\run_test_matrix.bat       :: every combo x both fixtures -> results\test_r
 
 | Suite | Fixture | What can legitimately be concluded |
 |---|---|---|
-| Unit tests | none (synthetic data in code) | **22 of 22 passed** (2026-12-28). Components behave as specified: config, sync pairing, camera reconnection, trackers, UKF, triangulation, calibration geometry, 3D labelling, dashboard render, the five required models' registration/ports/geometry (heatmap threshold + synthesised box, WASB affine inverse, DEIMv2 ball-class selection, TrackNetV4 checkpoint labelling), empty class filter, automatic CPU/CUDA device selection and runtime CUDA-error fallback to CPU |
+| Unit tests | none (synthetic data in code) | **26 of 26 passed** (2026-12-28). Components behave as specified: config, sync pairing, camera reconnection, external camera classification + all three selection scenarios + built-in webcam never selected, phone URL probing/discovery, camera manager selection, phone setup assets/CLI, trackers, UKF, triangulation, calibration geometry, 3D labelling, dashboard render, the five required models' registration/ports/geometry (heatmap threshold + synthesised box, WASB affine inverse, DEIMv2 ball-class selection, TrackNetV4 checkpoint labelling), empty class filter, automatic CPU/CUDA device selection and runtime CUDA-error fallback to CPU |
 | Synthetic stereo | `tests/fixtures/synthetic_dual/` — calibrated dual-camera clip with exact generated ground truth | detection recall vs GT projection, tracking coverage, raw triangulation / UKF 3D error, prediction error, FPS / CPU / RAM. **Synthetic validation, not real-world accuracy.** |
 | Recorded monocular | `tests/fixtures/recorded/demo.mp4` — real public footage, 1 camera, **no labels** | detector runs on real footage, tracking continuity / ID switches, 2D smoothness, speed, per-model FPS / CPU / RAM. Descriptive only — **not** accuracy against manual ground truth. |
 | Five-model comparison | the recorded clip, identical for every model | **15 runs, all exit 0** (five required models × their available trackers + both baselines), written to `results/test_results/comparison_five_models/`. Apples-to-apples detection volume, tracking continuity, FPS, CPU %, RSS, and the measured basis for the shipped default (**YOLO26n + OC-SORT**, `docs/PERFORMANCE_REPORT.md` §7.5). **No ground truth exists for this clip**, so detection *quality* can only be compared through consistency, score distributions and tracking continuity — never as accuracy. Two of the five required models (`tracknetv4`, `deimv2`) return zero detections and their rows are smoke tests. |
-| Live cameras | host DirectShow devices | enumeration only on this machine; **two real cameras and GoPro hardware were not tested here.** |
+| Live cameras | host DirectShow devices | enumeration only on this machine; **no physical GoPro camera, phone, USB/Wi-Fi camera or vendor virtual-camera client was available on the verification host.** Selection rules, classification, phone URL probing (local MJPEG test server), built-in exclusion and reconnection are unit-tested; use `check_cameras.bat` on your PC for physical hardware validation. |
+
+**v2.2.0 release verification (2026-12-28, CPU-only Linux sandbox, no camera
+hardware):** 26/26 unit tests passed (includes camera classification, scenarios
+A/B/C, built-in webcam never selected, phone MJPEG/RTSP probing against a local
+test server, LAN discovery with mocked hosts, camera-manager selection and phone
+setup assets); `--self-test` PASS; `--verify-weights` 7/7; CLI `--list-cameras`
+and `--check-cameras` report a clear "no GoPro / phone camera found" error on
+this camera-less host and exit 4; recorded/synthetic pipeline smoke tests still
+pass unchanged. **Physical GoPro, phone, USB/Wi-Fi and Windows DirectShow
+hardware were not available, so live camera hardware operation was not
+validated here** — see `docs/TESTING_RESULTS.md` §9 and `docs/CAMERA_SETUP.md` §9.
 
 **v2.1.0 release verification (2026-12-28, CPU-only Linux sandbox: Intel Xeon
 4 threads, 7.76 GB RAM, PyTorch 2.16.0+cpu, no NVIDIA GPU):** 22/22 unit tests
@@ -435,7 +510,7 @@ recommendation; `docs/ARCHITECTURE.md` for the design.
 |---|---|
 | `detection` | `model` (the five required: `tracknetv3` / `tracknetv4` / `yolo26n` / `wasb_sbdt` / `deimv2`; optional baselines `yolov8n_ball` / `yolo11n_ball`), `imgsz` (Ultralytics adapters only), `conf_threshold`, `iou_threshold`, `max_detections`, `device` (`auto` default; `cpu`; `cuda[:N]` — auto falls back to CPU), `cpu_threads` (optional PyTorch CPU threads), `classes` (`[]` = accept every class), and the per-model `models.<id>` block (checkpoint, `threshold`, `heatmap_box_frac`, `threads`, `conf_threshold`, `model_type`) |
 | `tracking` | `method` (`ocsort` / `bytetrack` / `ukf` / `monotrack` / `synthnet`), `motion_filter` (`none` / `ukf`), per-method parameter blocks |
-| `camera` | `mode` (`auto` / `explicit` / `files`), probing range, preferred tokens, explicit indexes, files and timestamp offsets |
+| `camera` | `mode` (`auto` / `explicit` / `files`), `auto` (width/height/fps/backend/probe_max_index), `phone` (auto_discover, scan_subnet, hosts, ports, streams, timeouts, network.open_timeout_s), `reconnect`, `explicit` indexes/URLs, `files` and timestamp offsets. Auto rule: A GoPro+GoPro, B GoPro+Phone, C Phone+Phone; built-in webcam never used |
 | `sync` | `tolerance_ms`, `buffer_size` |
 | `calibration` | `mode`, `file`, assumed per-camera FOV, court corner pixels, `auto_detect` |
 | `court` | court dimensions, net heights, ball radius |
@@ -511,10 +586,19 @@ differs; `config_loader.py` deep-merges them.
   (c) 2026 INTELLINDUST — "No rights are granted for Commercial Use." It also needs
   `requirements-extras.txt` (`torchvision`, `safetensors`, `huggingface_hub`,
   `faster_coco_eval`, `tensorboard`). See `LICENSES.md`.
-* **No real dual-camera hardware test** was possible on the build host: no
-  physical GoPro, and the host's DirectShow devices are virtual webcams. Live
-  camera operation is implemented, enumeration is tested, real hardware
-  validation remains for you.
+* **No real camera hardware test** was possible on the build host: no physical
+  GoPro, no physical phone, no USB/Wi-Fi camera and no Windows DirectShow
+  devices. External-camera selection rules, classification, phone URL/MJPEG
+  probing, LAN discovery, built-in webcam exclusion, connection-check logic and
+  reconnection are implemented and unit-tested with simulated devices and a
+  local test server; physical GoPro/phone streaming, vendor Windows virtual
+  camera drivers (DroidCam/Iriun) and `pygrabber` name ordering remain to be
+  validated on your Windows PC with `check_cameras.bat`.
+* **Phone app installation is manual by platform design.** Android and iOS do
+  not permit silent PC-side app installation. This ZIP includes official
+  download links, QR codes, detailed phone setup and troubleshooting guides and
+  an automatic Python dependency installer, but no APK/vendor installer binary
+  (third-party proprietary apps are not redistributed).
 * **Software timestamp sync only** — hardware sync is unavailable through USB
   webcams; 3D accuracy is bounded by host timestamp jitter.
 * **3D accuracy is only demonstrated on synthetic data with exact calibration.**
@@ -538,7 +622,7 @@ differs; `config_loader.py` deep-merges them.
 * **The TrackNetV4 provenance refers to `training/train.py` from the prior
   training workspace.** That script is not part of this application repository;
   the resulting smoke checkpoint and its `best.pt.provenance.json` sidecar are
-  included. The v2.1.0 release package and application do not need the training
+  included. The v2.2.0 release package and application do not need the training
   script to run.
 * **Licences**: Ultralytics (and the checkpoints trained with it) is AGPL-3.0;
   TrackNetV3/V4 and WASB-SBDT are MIT; DEIMv2 is custom non-commercial; see

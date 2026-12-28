@@ -1,0 +1,68 @@
+{
+  "note": "Official download pages only. No APK or installer binary is bundled; mobile apps must be installed by the user from the store.",
+  "apps": {
+    "ip_webcam_android": {
+      "name": "IP Webcam",
+      "platform": "Android",
+      "company": "Pavel Khlebnikov",
+      "purpose": "Direct Wi-Fi MJPEG stream at http://<phone-ip>:8080/video (no PC client)",
+      "url": "https://play.google.com/store/apps/details?id=com.pas.webcam",
+      "qr": "phone_setup/qr/qr_android_ip_webcam.png",
+      "qr_exists": true
+    },
+    "droidcam_android": {
+      "name": "DroidCam Webcam & OBS Camera",
+      "platform": "Android",
+      "company": "Dev47Apps",
+      "purpose": "Direct Wi-Fi stream at http://<phone-ip>:4747/video or USB/Wi-Fi virtual webcam via Windows client",
+      "url": "https://play.google.com/store/apps/details?id=com.dev47apps.obsdroidcam",
+      "qr": "phone_setup/qr/qr_android_droidcam.png",
+      "qr_exists": true
+    },
+    "droidcam_ios": {
+      "name": "DroidCam Webcam & OBS Camera",
+      "platform": "iPhone / iPad",
+      "company": "Dev47Apps",
+      "purpose": "DroidCam iPhone app (direct WiFi video URL / virtual webcam with Windows client)",
+      "url": "https://apps.apple.com/us/app/droidcam-webcam-obs-camera/id1510258102",
+      "qr": "phone_setup/qr/qr_ios_droidcam.png",
+      "qr_exists": true
+    },
+    "droidcam_windows": {
+      "name": "DroidCam Windows Client",
+      "platform": "Windows PC",
+      "company": "Dev47Apps",
+      "purpose": "Optional USB/Wi-Fi virtual webcam driver for DroidCam phones (install manually)",
+      "url": "https://droidcam.app/windows/",
+      "qr": "phone_setup/qr/qr_windows_droidcam.png",
+      "qr_exists": true
+    },
+    "iriun_android": {
+      "name": "Iriun 4K Webcam",
+      "platform": "Android",
+      "company": "Iriun Oy",
+      "purpose": "Optional USB/Wi-Fi virtual webcam (needs Iriun Windows driver)",
+      "url": "https://play.google.com/store/apps/details?id=com.jacksoftw.webcam",
+      "qr": "phone_setup/qr/qr_android_iriun.png",
+      "qr_exists": true
+    },
+    "iriun_ios": {
+      "name": "Iriun Webcam for PC and Mac",
+      "platform": "iPhone / iPad",
+      "company": "Iriun Oy",
+      "purpose": "Optional USB/Wi-Fi virtual webcam for iPhone (needs Iriun Windows driver)",
+      "url": "https://apps.apple.com/us/app/iriun-webcam-for-pc-and-mac/id1439303579",
+      "qr": "phone_setup/qr/qr_ios_iriun.png",
+      "qr_exists": true
+    },
+    "iriun_windows": {
+      "name": "Iriun Webcam for Windows",
+      "platform": "Windows PC",
+      "company": "Iriun Oy",
+      "purpose": "Optional virtual webcam driver for Iriun phones (install manually)",
+      "url": "https://iriun.com/",
+      "qr": "phone_setup/qr/qr_windows_iriun.png",
+      "qr_exists": true
+    }
+  }
+}
